@@ -18,12 +18,14 @@ look when a retry misbehaves. The listener stays a thin routing step: it decides
 - Do not queue via `->onQueue()` / `->afterCommit()` on a listener, or via queued notification/mailable handling invoked directly from a listener body; route it through a
   job instead.
 - Set `public int $tries`, `public int $backoff`, and `public bool $failOnTimeout` explicitly on every job class.
+- Inline values on Laravel's queue configuration properties are self-documenting declarations and are an explicit exception to
+  [No Magic Values](./no-magic-values.md). Do not extract them into constants or configuration unless multiple jobs intentionally share one operational policy.
 - The `handle()` body is safe to run twice without doubling its effect — guard with `Cache::lock(...)->block(...)` or a state check before the mutation. See
   [Cache Lock over `lockForUpdate`](./cache-lock-over-lockforupdate.md).
 - Do not re-apply ambient context inside `handle()`; it is inherited from the dispatching context — see [Ambient Log Context](./ambient-log-context.md). A job that
   processes several tenants in one run is the exception and must scope the context per iteration.
-- Jobs may take an Eloquent model when they stay in the same logical context and the model contributes useful data. Prefer scalar identifiers when a job crosses tenants or
-  the model adds no value beyond its key; use a DTO for a durable external contract — see [Eloquent vs DTO](./eloquent-vs-dto.md).
+- Jobs take DTOs or primitive scalars — never an Eloquent model. Use scalars when an identifier fully expresses the contract, and map the required model fields into a DTO
+  for every other payload — see [Eloquent vs DTO](./eloquent-vs-dto.md).
 - Let failures throw so the retry/backoff machinery engages; do not catch-and-swallow inside `handle()` to force a false success.
 
 **Example:**
@@ -74,7 +76,7 @@ class SendWelcomeEmail
 {
     public function handle(UserRegistered $event): void
     {
-        SendWelcomeEmailJob::dispatch($event->user);
+        SendWelcomeEmailJob::dispatch(UserData::from($event->user));
     }
 }
 ```

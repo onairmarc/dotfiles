@@ -10,7 +10,8 @@ next to the code that serves it.
 **Rules:**
 
 - A component's JS-callable properties and methods are explicitly marked as exposed; nothing else is called from the front end.
-- TypeScript types for `$wire` are generated from those declarations and committed. Never hand-edit the generated artifact.
+- Generated TypeScript types for Livewire Wire Contracts are committed. Never hand-edit them. Other generated wire-contract artifacts stay untracked unless their own
+  policy explicitly declares them tracked.
 - Renaming or removing an exposed member is a contract change: regenerate the types and update the callers in the same change.
 - Front-end code accesses `$wire` through the generated type, never through an untyped cast.
 - {{GEN:name the exposure attribute/mechanism, the generation command, and the committed generated artifact path this project uses. Detect and confirm.}}

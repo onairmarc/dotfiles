@@ -66,6 +66,12 @@ published-surface working list; drop the clause entirely if that policy was not 
 | [Error Handling](./policies/error-handling.md)         | Errors are for exceptional cases; catch narrowly, never swallow; expected outcomes are return values. | BLOCK    |
 | [Input Validation](./policies/input-validation.md)     | Validate once at the boundary; internal callees assume validated input.                               | WARN     |
 
+## Concurrency and background work
+
+| Policy                                                  | Summary                                                                                                          | Severity |
+|---------------------------------------------------------|------------------------------------------------------------------------------------------------------------------|----------|
+| [Concurrency Guards](./policies/concurrency-guards.md) | Distributed locks protect idempotent work; transactions provide atomicity but are not concurrency guards.      | WARN     |
+
 ## Testing and documentation
 
 | Policy                                                         | Summary                                                                                                                                                      | Severity |

@@ -19,10 +19,6 @@ the attribute it actually cares about.
   namespaces. The attribute costs one line and makes the binding explicit and navigable.
 - Never use a `newFactory()` override to bind a model to its factory. It is the legacy form the attribute replaces, it hides the binding inside a method body, and it
   cannot be read without opening the model.
-- {{GEN:confirm `Illuminate\Database\Eloquent\Attributes\UseFactory` exists in the Laravel version this project has installed — read the lockfile, then verify the class
-  is present in `vendor/`. It is a recent addition. If the installed version does not ship it, replace the two `#[UseFactory]` rules above with a single rule requiring
-  the `$model` property on the factory plus a `newFactory()` override, and say plainly that the attribute is adopted on upgrade. Do not write the attribute into the
-  policy for a version that cannot use it.}}
 - Tests prefer a named state (`User::factory()->admin()->create()`) over an attribute bag (`User::factory()->create(['role' => 'admin'])`).
 - Factories create required relationships themselves via `for(...)` / `has(...)` / state methods. Tests wire relationships by hand only when the relationship is the
   subject of the test.

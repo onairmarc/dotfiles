@@ -52,9 +52,8 @@ everything that rule needs.
 `WARN` (the planner surfaces the conflict for human review). The tag appears both in the index row and in the policy file's footer line, and the two must agree.
 
 **Mandatory policy section.** The generated `policies.md` must include a `Mandatory policies (always read)` section before the task-specific policy tables. It always
-lists
-`code-comments`, `code-style`, `simplicity-first`, `version-control`, and `documentation`, with links and reasons for reading each policy. Add a policy to this section
-only when it is a generic requirement of every project scaffolded by this skill, not because it is required by one target repository.
+lists `code-comments`, `code-style`, `simplicity-first`, `version-control`, and `documentation`, with links and reasons for reading each policy. Add a policy to this
+section only when it is a generic requirement of every project scaffolded by this skill, not because it is required by one target repository.
 
 After policy selection, ask whether any other written policies with the same cross-cutting scope should also be mandatory. Present only policies scaffolded in the current
 run that are similar to the fixed five, such as `static-analysis`, `formatter-authority`, `naming-and-casing`, `strong-typing`, `testing`, and
@@ -143,6 +142,7 @@ Copied from `<skill_dir>/resources/docs/standards/policies/` for every project:
 - `naming-and-casing`
 - `simplicity-first`
 - `no-magic-values`
+- `concurrency-guards`
 - `strong-typing`
 - `data-transfer-objects`
 - `configuration-access`
@@ -170,8 +170,7 @@ concern it does have is a gap.
 | `schema-migrations.md`               | The project owns a schema and has migration tooling.                                                                                                                 |
 | `module-isolation.md`                | `{{MODULE_LAYOUT}}` has more than one module/package.                                                                                                                |
 | `background-jobs.md`                 | The project dispatches queued or scheduled background work.                                                                                                          |
-| `concurrency-guards.md`              | The project has concurrent writers to the same entity (workers, replicas).                                                                                           |
-| `cache-key-naming.md`                | The project uses a cache or distributed lock (`Cache`, Redis, or equivalent). Forced on when `concurrency-guards.md` (or a pack file that supersedes it) is written. |
+| `cache-key-naming.md`                | The project uses a cache or distributed lock (`Cache`, Redis, or equivalent).                                                                                        |
 | `immutable-value-types.md`           | `{{PRIMARY_LANGUAGE}}` has a mutable/immutable split worth mandating.                                                                                                |
 | `frontend-component-testing.md`      | The project ships a UI component layer with a component test runner.                                                                                                 |
 | `type-sealing.md`                    | `{{PRIMARY_LANGUAGE}}` has sealing keywords AND the user wants the default fixed.                                                                                    |
@@ -183,8 +182,9 @@ Packs live at `<skill_dir>/resources/policy-packs/<framework>/`, each with an `_
 [`resources/policy-packs/README.md`](resources/policy-packs/README.md) before using one. The flow:
 
 1. Check every pack's gate against the detected stack. The shipped **`laravel`** pack gates on `composer.json` requiring `laravel/framework` or an `illuminate/*`
-   package. The shipped **`react-inertia`** pack gates on `package.json` requiring `react` and an Inertia client adapter. The shipped **`csharp`** pack gates on a
-   `.sln` or `*.csproj` file. Read each matching manifest for its policy gates.
+   package **and** the resolved dependency tree providing `Illuminate\Database\Eloquent\Attributes\UseFactory`. The shipped **`react-inertia`** pack gates on
+   `package.json` requiring `react` and an Inertia client adapter. The shipped **`csharp`** pack gates on a `.sln` or `*.csproj` file. Read each matching manifest for
+   its policy gates.
 2. If a pack gates in, **confirm it with the user via `question` before adopting it.** A pack is never applied silently, and the user may decline it and keep the
    agnostic core policies instead.
 3. For each row in the manifest, evaluate that policy's own gate. Copy in only the ones that match.

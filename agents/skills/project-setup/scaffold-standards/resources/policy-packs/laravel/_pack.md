@@ -1,18 +1,19 @@
 # Laravel Policy Pack
 
-**Pack gate:** `composer.json` requires `laravel/framework` **or** any `illuminate/*` package (most commonly `illuminate/support`).
+**Pack gate:** `composer.json` requires `laravel/framework` **or** any `illuminate/*` package (most commonly `illuminate/support`), and the resolved Laravel version
+provides `Illuminate\Database\Eloquent\Attributes\UseFactory`.
 
-The second half of the gate matters: a Laravel **package** depends on the `illuminate/*` components it needs rather than on `laravel/framework`, so gating on the
-framework alone would skip the pack for exactly the repositories that most need it. Individual policies below still narrow further — a package with no `database/`
-directory or no HTTP surface gates those rows out on their own.
+The component-package half of the gate lets a modern Laravel **package** adopt the pack without requiring the framework meta-package. The `UseFactory` requirement is the
+pack's minimum supported Laravel surface, so older Laravel projects keep the language-agnostic core policies. Individual policies below still narrow further — a package
+with no persistent store or HTTP surface gates those rows out on its own.
 
 Policies in this pack state Laravel-specific mechanisms that the language-agnostic core templates deliberately leave open. Adopt the pack only after confirming it with
 the user; adopt each individual policy only when its own gate matches.
 
 | Policy file                          | Severity | Index category                       | Individual gate                                                | Supersedes core policy      |
 |--------------------------------------|----------|--------------------------------------|----------------------------------------------------------------|-----------------------------|
-| `no-raw-sql.md`                      | BLOCK    | Data, configuration, transfer shapes | Always (with pack)                                             | `data-access.md`            |
-| `no-db-facade.md`                    | BLOCK    | Data, configuration, transfer shapes | Always (with pack)                                             | —                           |
+| `no-raw-sql.md`                      | BLOCK    | Data, configuration, transfer shapes | Project reads or writes a database or other persistent store    | `data-access.md`            |
+| `no-db-facade.md`                    | BLOCK    | Data, configuration, transfer shapes | Project reads or writes a database or other persistent store    | —                           |
 | `laravel-migrations.md`              | WARN     | Data, configuration, transfer shapes | `database/migrations/` exists                                  | `schema-migrations.md`      |
 | `no-foreign-key-constraints.md`      | BLOCK    | Data, configuration, transfer shapes | User confirms the project enforces relations in Eloquent only  | —                           |
 | `eloquent-vs-dto.md`                 | WARN     | Data, configuration, transfer shapes | Always (with pack)                                             | `data-transfer-objects.md`  |
@@ -43,15 +44,16 @@ the user; adopt each individual policy only when its own gate matches.
   silently lost. Before adopting a supersession, diff the two rule lists and confirm nothing dropped out.
 - `pest-conventions.md` extends `testing.md` rather than replacing it; write both, and have `testing.md` link to it.
 - `test-suite-performance.md` supersedes the core file of the same name. Same severity (BLOCK). Restate every core rule in Laravel terms (`TestCase::$seeder`,
-  `RefreshDatabase`, `tests/Pest.php` fakes, `Model::query()->insert`, phpunit.xml pins). When `pest-conventions.md` gated out, rewrite this file's Pest Conventions links
-  to drop the reference and keep the dataset-merge rule inline. When `no-db-facade.md` gated out (it does not — always with pack), keep the Eloquent-insert rule.
+  `RefreshDatabase`, `tests/Pest.php` fakes, `Model::query()->insert`, phpunit.xml pins). When `pest-conventions.md` gates out, rewrite this file's Pest Conventions links
+  to drop the reference and keep the dataset-merge rule inline. When `no-db-facade.md` gates out, remove its link and the Eloquent-specific bulk-insert rule.
 - `ambient-log-context.md` extends `structured-logging.md` rather than replacing it; write both, and have `structured-logging.md`'s ambient-context `{{GEN}}` block name
   `Context` / `Log::shareContext()` and point at the pack file for the detail.
 - **Licensing stays in the core policy.** No pack file supersedes `dependency-licensing.md` — the GPL/AGPL/SSPL ban is stack-independent and states fine agnostically.
   What the pack contributes is the *mechanism*: resolve that policy's tooling `{{GEN}}` block to Composer's own reporting (`composer licenses`, and the `license` field in
   each manifest), and note that the resolved tree lives in the root `composer.lock` even for requirements declared in a module manifest.
-- `no-db-facade.md` and `no-raw-sql.md` together replace the agnostic `data-access.md`; write both pack files and skip the core file.
-- `eloquent-vs-dto.md` owns Laravel boundary contracts: Form Requests for HTTP input, API or JSON Resources for HTTP output, and `Data` objects for structured
+- When the project has a persistent store, `no-db-facade.md` and `no-raw-sql.md` together replace the agnostic `data-access.md`; write both pack files and skip the
+  core file.
+- `eloquent-vs-dto.md` owns Laravel boundary contracts: Form Requests for HTTP input, `JsonResource` subclasses for HTTP output, and `Data` objects for structured
   cross-module and serialization contracts.
 - When a pack policy is skipped by its individual gate but supersedes a core policy, write the **core** policy instead — the concern still applies, only the Laravel
   mechanism does not.
@@ -70,8 +72,8 @@ the user; adopt each individual policy only when its own gate matches.
     - `illuminate-over-stdlib.md` → core `dependencies.md` (always written) and pack `carbon-immutable-only.md`
     - `ambient-log-context.md` → core `structured-logging.md` (always written)
     - `module-monorepo-workflow.md` → core `documentation.md` and core `dependency-licensing.md` (both always written)
-    - `test-suite-performance.md` → pack `eloquent-factories-only.md`, pack `no-db-facade.md`, core `testing.md` (all written with the pack); pack `pest-conventions.md`
-      when Pest gated in
+    - `test-suite-performance.md` → pack `eloquent-factories-only.md`, core `testing.md` (always with the pack); pack `no-db-facade.md` when the project has a
+      persistent store; pack `pest-conventions.md` when Pest gates in
     - `pest-conventions.md` → pack `test-suite-performance.md` (always with pack)
     - `livewire-public-property-typing.md` → core `strong-typing.md` and `no-magic-values.md` (always written)
     - `eloquent-factories-only.md` → pack `carbon-immutable-only.md` (always with pack)

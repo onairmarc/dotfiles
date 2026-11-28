@@ -1,14 +1,14 @@
 # Request validation
 
-Every HTTP endpoint accepts user-supplied data through a dedicated Form Request. Controllers and component actions assume the input is already valid.
+Every controller endpoint accepts user-supplied data through a dedicated Form Request. Controllers and component actions assume the input is already valid.
 
-The boundary is the only place that knows the full rule set for an endpoint, including custom messages and authorization. Spreading rules across the controller, service,
-and model creates separate contracts that drift. A Form Request gives each endpoint one named input contract while keeping `spatie/laravel-data` `Data` objects available
-for cross-module and serialization contracts rather than HTTP input.
+The boundary is the only place that knows the full rule set for a controller endpoint, including custom messages and authorization. Spreading rules across the controller,
+service, and model creates separate contracts that drift. A Form Request gives each controller endpoint one named input contract while keeping
+`spatie/laravel-data` `Data` objects available for cross-module and serialization contracts rather than HTTP input.
 
 **Rules:**
 
-- Every HTTP endpoint that accepts input type-hints a concrete subclass of `Illuminate\Foundation\Http\FormRequest` in its action signature.
+- Every controller endpoint that accepts input type-hints a concrete subclass of `Illuminate\Foundation\Http\FormRequest` in its action signature.
 - Never accept HTTP input through a `spatie/laravel-data` `Data` object. `Data` objects are for structured cross-module and serialization contracts.
 - Controllers type-hint the Form Request. Never call `$request->validate(...)` or `Validator::make(...)` inline.
 - A Form Request owns `rules()`, `authorize()`, and custom messages.

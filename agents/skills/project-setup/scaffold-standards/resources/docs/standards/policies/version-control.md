@@ -11,7 +11,8 @@ mixed-concern commits tells you almost nothing.
 - Never commit directly to `{{DEFAULT_BRANCH}}`; branch, then open a pull request.
 - One concern per commit. Formatting sweeps and behavioral changes do not share a commit.
 - The message states the *why*, not a restatement of the diff.
-- Do not commit generated artifacts, credentials, or local environment files.
+- Do not commit generated build output, caches, credentials, or local environment files. Commit dependency lockfiles and only generated source or documentation artifacts
+  that this project's policies explicitly declare tracked; every other generated artifact stays untracked.
 - {{GEN:the branching model, commit-message convention, and required pull-request checks for this project. Detect from CI and any pull-request template; ask the user for
   the convention if it is unclear.}}
 

@@ -6,6 +6,9 @@ browser state, callbacks, route parameters, or presentation-only composition.
 Duplicating a server contract in TypeScript turns a server field change into a silent client drift. Keeping independently produced Inertia props separate also preserves
 the ownership boundary between middleware, controllers, and client state.
 
+{{GEN:add a sentence linking to `./eloquent-vs-dto.md` when that Laravel policy was written, otherwise to `./data-transfer-objects.md`. The link target must be the
+written server-side transfer-contract policy.}}
+
 **Rules:**
 
 - Use the generated or package-shipped type for every API request, API response, or Inertia prop that mirrors a server-owned contract. Never hand-write a duplicate
