@@ -83,6 +83,9 @@
                 "goals": false,
                 "workflow": {
                     "enforced": true
+                },
+                "shorthands": {
+                    "dni": "do not implement"
                 }
             }
         }
