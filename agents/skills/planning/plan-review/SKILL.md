@@ -191,9 +191,8 @@ The plan is now unambiguous and agent-ready. Key clarifications incorporated:
 - <bullet per major clarification>
 ```
 
-Then ask:
-
-> The updated plan has been written to `<path>`. Would you like me to do anything else with it?
+End after the completion summary. State clearly that the plan review is complete, name the reviewed file, and summarize the validation work and major clarifications
+made during the review. Do not ask a generic follow-up question.
 
 ---
 
