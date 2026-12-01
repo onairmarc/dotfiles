@@ -141,6 +141,7 @@ Copied from `<skill_dir>/resources/docs/standards/policies/` for every project:
 - `formatter-authority`
 - `naming-and-casing`
 - `simplicity-first`
+- `canonical-methods`
 - `forwarding-and-compatibility`
 - `no-magic-values`
 - `concurrency-guards`
