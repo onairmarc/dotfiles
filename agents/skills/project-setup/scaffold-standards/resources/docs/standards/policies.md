@@ -47,6 +47,7 @@ published-surface working list; drop the clause entirely if that policy was not 
 | [Formatter Authority](./policies/formatter-authority.md) | CI owns formatting and style linting; agents never run `{{FORMAT_COMMAND}}`, `--check` included.      | BLOCK    |
 | [Naming and Casing](./policies/naming-and-casing.md)     | {{GEN:one-line summary of the language's casing rules as fixed by this project.}}                     | BLOCK    |
 | [Simplicity First](./policies/simplicity-first.md)       | Simplest implementation that works; no speculative abstraction, flags, or shims.                      | WARN     |
+| [Forwarding and compatibility](./policies/forwarding-and-compatibility.md) | Prefer direct calls; keep entry points that own behavior, boundaries, or supported contracts. | WARN |
 | [No Magic Values](./policies/no-magic-values.md)         | Domain values (status, type, role, channel) live in an enum or named constant, never inline.          | WARN     |
 | [Strong Typing](./policies/strong-typing.md)             | Explicit declared types everywhere; no loosely-keyed maps as a data-transfer shape.                   | BLOCK    |
 
