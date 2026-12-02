@@ -22,6 +22,8 @@ task-specific policies from the tables further down. These override the "load on
 | [Version Control](./policies/version-control.md)   | Every task ends in a branch and commit that must follow the repository's rules.   |
 | [Documentation](./policies/documentation.md)       | Every task must keep agent guidance, technical docs, and project terms accurate. |
 
+{{GEN:append a linked row for each written policy an adopted pack manifest marks as mandatory reading. Use the reason from the manifest. Omit this block if none apply.}}
+
 {{GEN:append one row for each additional cross-cutting policy the user selected as mandatory during the interview. Only include policies scaffolded in this run and
 similar in scope to the five fixed policies, such as Static Analysis, Formatter Authority, Naming and Casing, Strong Typing, Testing, or Dependency Licensing.
 Do not include conditional, domain-specific, or framework-pack policies in this selection. If the user selected none, remove this block without adding a replacement.}}
@@ -72,7 +74,7 @@ published-surface working list; drop the clause entirely if that policy was not 
 
 | Policy                                                  | Summary                                                                                                          | Severity |
 |---------------------------------------------------------|------------------------------------------------------------------------------------------------------------------|----------|
-| [Concurrency Guards](./policies/concurrency-guards.md) | Distributed locks protect idempotent work; transactions provide atomicity but are not concurrency guards.      | WARN     |
+| [Concurrency Guards](./policies/concurrency-guards.md) | Scope distributed locks to the entity when workers in different processes need mutual exclusion.               | WARN     |
 
 ## Testing and documentation
 
@@ -93,7 +95,7 @@ published-surface working list; drop the clause entirely if that policy was not 
 | [Version Control](./policies/version-control.md)           | Branch off `{{DEFAULT_BRANCH}}`; focused commits that message the *why*. | WARN     |
 
 {{GEN:append one table section per additional policy group this project actually received. This covers every Tier 2 conditional policy that gated in — data access, schema
-migrations, module isolation (its own section, "Modules and boundaries"), background jobs, concurrency guards, cache key naming, immutable value types, frontend component
+migrations, module isolation (its own section, "Modules and boundaries"), background jobs, cache key naming, immutable value types, frontend component
 testing, type sealing, authorization identifier naming — and every framework-pack policy that was copied in. No Tier 2 policy is pre-listed above, so each one that landed
 needs a row written here. Each row follows the same shape: linked title, one-line summary, BLOCK/WARN severity matching that file's footer. Remove any row above whose
 policy file was not written.}}

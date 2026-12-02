@@ -81,10 +81,8 @@ none.}}
 
 ## Policies
 
-Coding standards live one policy per file under [`{{DOCS_PATH}}/policies/`]({{DOCS_PATH}}/policies/), routed by the index at [
-`{{DOCS_PATH}}/policies.md`]({{DOCS_PATH}}/policies.md). Open the index, find the row matching what you are about to change, and read that one policy file — you do not
-need to load the whole rule set. Each policy is tagged **BLOCK** (a plan that violates it must not proceed without an explicit override) or **WARN** (surface the conflict
-for human review).
+Open the [coding policy index]({{DOCS_PATH}}/policies.md) and read every policy in `Mandatory policies (always read)` before selecting the policies specific to your
+change. Each policy is tagged **BLOCK** (a plan that violates it must not proceed without an explicit override) or **WARN** (surface the conflict for human review).
 
 The load-bearing rules an agent must not violate:
 

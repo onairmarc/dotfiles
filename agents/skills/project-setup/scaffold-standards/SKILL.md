@@ -52,8 +52,8 @@ everything that rule needs.
 `WARN` (the planner surfaces the conflict for human review). The tag appears both in the index row and in the policy file's footer line, and the two must agree.
 
 **Mandatory policy section.** The generated `policies.md` must include a `Mandatory policies (always read)` section before the task-specific policy tables. It always
-lists `code-comments`, `code-style`, `simplicity-first`, `version-control`, and `documentation`, with links and reasons for reading each policy. Add a policy to this
-section only when it is a generic requirement of every project scaffolded by this skill, not because it is required by one target repository.
+lists `code-comments`, `code-style`, `simplicity-first`, `version-control`, and `documentation`, with links and reasons for reading each policy. When an adopted pack
+marks a written policy as mandatory reading in its manifest, add it to this section automatically. A `BLOCK` severity alone does not make a policy mandatory reading.
 
 After policy selection, ask whether any other written policies with the same cross-cutting scope should also be mandatory. Present only policies scaffolded in the current
 run that are similar to the fixed five, such as `static-analysis`, `formatter-authority`, `naming-and-casing`, `strong-typing`, `testing`, and
@@ -239,10 +239,8 @@ confirms. Batch into a small number of questions (the tool allows up to 4 per ca
 | `{{PLANNING_PATH}}`           | Default `docs/_planning` (confirmed in Pre-flight).                                                                                                                                                                                       |
 
 After the policy set is known, use `question` for the additional mandatory-policy decision described above. Include only candidates that were actually written in
-this run. Use one multi-select question when available: the first option must be `Keep only the five fixed policies (Recommended)`, and the remaining options must be the
-additional candidates. Tell the user to select the first option alone to keep the default, or one or more candidate options to promote them. Do not imply that any
-candidate
-is mandatory by default.
+this run. Use one multi-select question when available: the first option must be `Keep required policies only (Recommended)`. It keeps the five fixed policies and
+any mandatory reading from adopted packs. The remaining options add policies to that set; none is selected by default.
 
 Resolve `{{STATIC_ANALYSIS_COMMAND}}` and `{{FORMAT_COMMAND}}` to different tools and never emit a combined "lint" command. When a single `lint` script in
 `package.json`/`composer.json` runs both, split it: the analyzer half becomes `{{STATIC_ANALYSIS_COMMAND}}`, the style half becomes `{{FORMAT_COMMAND}}`, and the written
