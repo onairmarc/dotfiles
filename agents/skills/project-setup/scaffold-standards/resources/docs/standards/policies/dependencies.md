@@ -14,8 +14,7 @@ maintenance bill; one that saves a subsystem usually does.
 - A new dependency needs a reason that outweighs its maintenance, security, and supply-chain cost — state it in the pull request.
 - Pin and lock dependencies through the project's lockfile; never rely on a floating version resolving the same way twice.
 - Remove a dependency when its last consumer is deleted. An unused dependency is still an attack surface.
-- **Check the license before adding anything.** Viral copyleft — GPL, AGPL, SSPL — is forbidden outright, as is a package with no declared license. See
-  [Dependency Licensing](./dependency-licensing.md) for the full classification and the transitive-tree rule.
+- Apply [Dependency Licensing](./dependency-licensing.md) to each package in the resolved tree, including its publisher exemption and approval rules.
 - {{GEN:name the concrete framework-first ordering for {{STACK}} — the framework helper namespaces or modules that take precedence over their standard-library
   equivalents, with two or three real pairs. Author from the detected stack. Omit this bullet if the project has no framework beyond the language runtime.}}
 - {{GEN:any *other* dependency policy this project enforces beyond licensing — allowlist, minimum age, vendor trust, approval process. Ask the user; if there is none,

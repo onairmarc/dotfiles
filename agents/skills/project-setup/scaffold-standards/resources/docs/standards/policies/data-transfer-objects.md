@@ -13,8 +13,8 @@ of every field in a fixed positional order, which makes adding or reordering a f
 
 - Use the framework's native types for in-process work, including calls across a module boundary. Introduce a transfer object where the data leaves the process or must
   survive serialization: API request and response shapes, queued messages and queued event payloads, and external integration clients.
-- Do not introduce a transfer object for an in-process call merely because it crosses a module boundary — see
-  [Module Isolation](./module-isolation.md#exported-contracts-boundary-types).
+- Do not introduce a transfer object solely for an in-process module call unless an adopted pack explicitly requires a published transfer type for structured
+  cross-module traffic. {{GEN:if `module-isolation.md` was written, link here to its exported contracts section.}}
 - A transfer object's shape is its list of public typed fields. Do not write a constructor whose body only assigns its own parameters to fields.
 - Keep or add a constructor **only** when its body does real work — normalization, derived defaults, invariant checks.
 - Never widen a transfer object to a loosely-keyed map at the boundary — see [Strong Typing](./strong-typing.md).

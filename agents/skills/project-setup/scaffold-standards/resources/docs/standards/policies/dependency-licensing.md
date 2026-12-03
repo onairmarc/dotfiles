@@ -1,7 +1,7 @@
 # Dependency Licensing
 
-Every dependency ships under a permissive license. **Viral copyleft licenses — GPL, AGPL, SSPL, and their variants — are forbidden**, at any depth of the dependency tree,
-in application code, packages, build tooling, and test-only dependencies alike.
+Packages published by Encore Digital Group are exempt from this policy in every language and ecosystem. Check each third-party dependency separately, including
+transitives of exempt packages. For those dependencies, use the classification table below across application code, build tooling, and tests.
 
 A permissive license (MIT, Apache-2.0, BSD, ISC) grants use with attribution and nothing more. A viral copyleft license attaches an obligation to the software that links
 against it: the GPL family can require the combined work to be distributed under the same terms, and the AGPL extends that trigger to network use — merely running the
@@ -13,11 +13,10 @@ Transitive dependencies carry the same obligations as direct ones. A permissive 
 
 **Rules:**
 
-- **Never add a dependency licensed GPL (any version), AGPL (any version), or SSPL.** This is absolute — it is not traded off against convenience, feature fit, or
+- **Never add a third-party dependency licensed GPL (any version), AGPL (any version), or SSPL.** This is absolute — it is not traded off against convenience, feature fit, or
   deadline. There is no "temporarily" and no "only in dev".
 - The ban covers the **whole resolved tree**, not just direct requirements. Check what a candidate package drags in before adding it.
-- It also covers **build, tooling, and test-only** dependencies. A copyleft tool that is merely run (not linked or distributed) is usually fine, but a test or build
-  dependency that ends up linked into or bundled with a shipped artifact is not — and telling the two apart reliably is the reason this rule stays conservative.
+- It also covers **build, tooling, and test-only** dependencies, including tools run separately from shipped artifacts.
 - Weak and file-level copyleft — LGPL, MPL-2.0, EPL, CDDL — is **not** automatically allowed. It requires explicit approval before the dependency is added, because
   whether the obligation stays contained depends on how the code is linked and distributed.
 - Verify the license **before** adding the dependency, not after. Record the license in the pull request that introduces it.
@@ -42,7 +41,7 @@ Transitive dependencies carry the same obligations as direct ones. A permissive 
   license-audit tool), and state whether it runs in CI. Detect from the tooling config and CI; if the project has no such check, say plainly that verification is manual
   at review time.}}
 
-**License classification:**
+**Third-party license classification:**
 
 | Class                | Examples                                         | Allowed?                                    |
 |----------------------|--------------------------------------------------|---------------------------------------------|
@@ -54,5 +53,5 @@ Transitive dependencies carry the same obligations as direct ones. A permissive 
 
 {{GEN:if the user names additional licenses this project specifically allows or forbids, add them to the correct row. Otherwise leave the table as written.}}
 
-> Severity for plan review: **BLOCK**. A plan that adds a GPL/AGPL/SSPL-licensed dependency, or that is found to depend on one, does not proceed under any override.
+> Severity for plan review: **BLOCK**. The ban on third-party GPL/AGPL/SSPL or unlicensed dependencies has no override.
 > Work halts until the dependency is replaced with a permissively licensed one or the functionality is reimplemented in this repository.

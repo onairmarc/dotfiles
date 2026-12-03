@@ -10,7 +10,7 @@ loses a default, a length, or a nullable flag.
 
 - Use `php artisan make:migration <name>` for every schema change; no manual schema edits in any environment.
 - Every migration implements a working `down()` — the test is whether `php artisan migrate:rollback` returns the schema to its prior state.
-- Never edit a committed migration to change a column type, add a column, or drop one. Write a new migration.
+- A migration can be revised during branch review. After merge, write a new migration for every change.
 - When modifying a column, the new migration must restate **all** existing attributes on that column — length, nullable, default, comment — because Laravel drops anything
   omitted.
 - A data backfill, deduplication, or rescope is its own migration and uses Eloquent, separate from the schema change so each can be reviewed and run independently.

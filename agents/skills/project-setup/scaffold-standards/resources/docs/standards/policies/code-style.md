@@ -20,7 +20,9 @@ a file header — is stated below so it is a rule rather than a reviewer's prefe
 
 ## React JSX input formatting
 
-`tsfmt` remains the final authority for TypeScript and TSX output. Authors must still format JSX input to make the rendered tree clear before `tsfmt` runs. Readable input
+{{GEN:omit this entire section, including its example, unless the project authors React JSX. When it applies, name the actual configured formatter.}}
+
+The project's formatter remains the final authority for JSX output. Authors must still format JSX input to make the rendered tree clear before it runs. Readable input
 lets a human review nested forms, callbacks, conditions, and mapped children without reconstructing their structure from a dense line of code.
 
 **Rules:**
@@ -29,7 +31,7 @@ lets a human review nested forms, callbacks, conditions, and mapped children wit
 - Put a render callback on its own indented line. When it returns a JSX element, put that element and its children on their own lines rather than compressing them into the
   callback expression.
 - Put conditional and mapped child expressions on their own lines. Indent the callback body and multiline child element beneath the expression.
-- Keep a simple one-line element only when it has no nested children and remains easy to read. Do not manually run `tsfmt`, Prettier, ESLint, or any other style tool.
+- Keep a simple one-line element only when it has no nested children and remains easy to read. Follow [Formatter Authority](./formatter-authority.md).
 
 ```tsx
 <form.Field name="contactMethod">

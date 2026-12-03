@@ -1,13 +1,15 @@
 # Test suite performance
 
-Do not put per-test cost back into the suite. Seed shared fixtures once per worker, fake unused side effects at the suite binding, reuse factory parents, and keep
-pure-logic tests off the database-reset harness.
+Avoid repeating expensive setup per test. Use the lightest harness that exercises the behavior under test.
 
 A test that re-seeds a large graph, hashes a fresh secret, boots the UI framework for a model assertion, or creates hundreds of rows in a loop pays that cost on every
 worker, on every run, including CI. The fixtures, fakes, and runner pins that cut that cost are the contract — not optional tuning. See [Testing](./testing.md) for how
 the suite runs, and [Test Data Factories](./test-data-factories.md) for parent reuse and expensive-hash memoization.
 
 **Rules:**
+
+{{GEN:keep the following rules and examples only for capabilities the suite actually uses: database resets, persistence hooks, shared factories, runner bindings,
+parallel workers, UI harnesses, and cache pins. Use the runner's actual APIs and remove inapplicable names and examples throughout this policy.}}
 
 - Do not re-create the shared test fixture (tenant, account, role graph, or equivalent) inside a per-test setup. Seed it once per worker, before the per-test transaction
   or equivalent rollback boundary, so later tests on that worker keep the rows.
@@ -27,10 +29,7 @@ the suite runs, and [Test Data Factories](./test-data-factories.md) for parent r
   test-only config or route caches at the files a local `serve` process reads.
 - Factory parent reuse, expensive-hash memoization, and lazy factory defaults are part of this contract — see [Test Data Factories](./test-data-factories.md).
 - Near-duplicate tests that each boot HTTP or a UI harness belong in one dataset-driven test. Merge only when every assertion in the source survives in the destination.
-- {{GEN:name this project's once-per-worker seed hook (TestCase `$seeder`, a worker-level fixture, a transaction that starts after migrate), the suite-level fake binding
-  file, the runner config that lists collected test paths and env pins, and any test-only cache paths. Detect from phpunit.xml / pest.php / the base TestCase / the
-  equivalent; confirm with the user. If the project has no shared fixture or no suite-level fakes, say so plainly and keep the rules above as the bar for anything added
-  later.}}
+- {{GEN:name the actual runner discovery paths and, where present, fixture setup, suite-level fakes and cache isolation. Confirm from the runner config and test harness.}}
 
 **Example:**
 

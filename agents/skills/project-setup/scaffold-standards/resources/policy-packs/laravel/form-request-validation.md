@@ -8,6 +8,8 @@ service, and model creates separate contracts that drift. A Form Request gives e
 
 **Rules:**
 
+- Every external entry point, including imports, commands, and message consumers, has one named validation surface. Authorize there before doing work, keep custom
+  messages with their rules, and pass validated typed input downstream. Form Requests are the controller-specific mechanism.
 - Every controller endpoint that accepts input type-hints a concrete subclass of `Illuminate\Foundation\Http\FormRequest` in its action signature.
 - Never accept HTTP input through a `spatie/laravel-data` `Data` object. `Data` objects are for structured cross-module and serialization contracts.
 - Controllers type-hint the Form Request. Never call `$request->validate(...)` or `Validator::make(...)` inline.

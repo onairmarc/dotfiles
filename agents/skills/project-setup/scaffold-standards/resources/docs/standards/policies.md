@@ -7,7 +7,7 @@ of truth for its rule and carries its own statement, rationale, rules, and worke
 The concrete rules are written for **{{PRIMARY_LANGUAGE}}** on **{{STACK}}**.
 
 Policies are tagged `BLOCK` (a plan that violates the policy must not proceed without an explicit override) or `WARN` (the planner must surface the conflict for human
-review).
+review). A policy that expressly forbids an override takes precedence over the general `BLOCK` definition.
 
 ## Mandatory policies (always read)
 
@@ -81,7 +81,7 @@ published-surface working list; drop the clause entirely if that policy was not 
 | Policy                                                         | Summary                                                                                                                                                      | Severity |
 |----------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|
 | [Testing](./policies/testing.md)                               | Every behavioral change ships {{TEST_FRAMEWORK}} coverage; prefer data-driven tests for one contract with multiple inputs.                                   | BLOCK    |
-| [Test suite performance](./policies/test-suite-performance.md) | Do not put per-test cost back: seed once per worker, fake at the suite binding, reuse factory parents, keep pure-logic tests off the database-reset harness. | BLOCK    |
+| [Test suite performance](./policies/test-suite-performance.md) | Avoid repeated expensive setup; use the lightest harness that exercises the behavior under test. | BLOCK |
 | [Test Data Factories](./policies/test-data-factories.md)       | Test data comes from the shared factory/builder surface, not bespoke per-file helpers.                                                                       | BLOCK    |
 | [Test Helper Classes](./policies/test-helper-classes.md)       | Shared test logic lives on named helper types, never as file-level globals.                                                                                  | BLOCK    |
 | [Documentation](./policies/documentation.md)                   | Every change ships the doc and glossary updates that keep the standards accurate.                                                                            | BLOCK    |
@@ -90,7 +90,7 @@ published-surface working list; drop the clause entirely if that policy was not 
 
 | Policy                                                     | Summary                                                                  | Severity |
 |------------------------------------------------------------|--------------------------------------------------------------------------|----------|
-| [Dependency Licensing](./policies/dependency-licensing.md) | Permissive licenses only. GPL/AGPL/SSPL are forbidden and halt the work. | BLOCK    |
+| [Dependency Licensing](./policies/dependency-licensing.md) | Encore Digital Group packages are exempt. Classify third-party licenses; record required approvals and halt on forbidden licenses. | BLOCK |
 | [Dependencies](./policies/dependencies.md)                 | A new third-party dependency is a justified decision, not a reflex.      | WARN     |
 | [Version Control](./policies/version-control.md)           | Branch off `{{DEFAULT_BRANCH}}`; focused commits that message the *why*. | WARN     |
 

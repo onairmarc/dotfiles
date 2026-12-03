@@ -9,20 +9,20 @@ dangerous, because a recycled worker can pin the wrong value.
 
 **Rules:**
 
-- The handler body is safe to run twice without doubling its effect — guard with a lock or a state check before the mutation. See
-  [Concurrency Guards](./concurrency-guards.md).
+- A retry after a successful effect must not repeat it, even if the worker crashed before acknowledging the job. Use an atomic state transition or an operation
+  the recipient can safely replay. A [concurrency guard](./concurrency-guards.md) prevents overlap; it cannot deduplicate a later attempt.
 - Retry count, backoff, and timeout behavior are declared explicitly on every job rather than inherited from a framework default.
-- Do not re-establish ambient context inside the handler; it is inherited from the dispatching context.
+- Keep inherited context for work in the dispatching scope. When a job crosses scopes, set the correct context for each iteration and restore it afterward.
 - Jobs take typed transfer objects or primitive scalars as their payload — never a live, serialized domain object whose state will be stale on retry. See
   [Data Transfer Objects](./data-transfer-objects.md).
 - Let failures propagate so the retry machinery engages; do not catch-and-swallow to force a false success. See [Error Handling](./error-handling.md).
-- Log the start and terminal outcome of each job with the correlating identifiers in structured context.
+- Avoid routine job-start and job-completion logs. Report actionable failures once per [Error Handling](./error-handling.md); log business events where they occur.
 - {{GEN:name this project's background-work mechanism, where job types live given {{MODULE_LAYOUT}}, the exact properties/attributes that declare the retry policy, and
   how ambient context is propagated. Detect and confirm.}}
 
 **Example:**
 
-{{GEN:a short {{PRIMARY_LANGUAGE}} snippet contrasting a job with no retry policy that re-establishes context and mutates unguarded ("Bad") with the same job declaring
-its retry policy, inheriting context, and guarding the mutation ("Good").}}
+{{GEN:show how the same job behaves when retried after its first effect succeeds but before the worker acknowledges success. Contrast a repeated effect with a
+replay-safe operation; show the retry settings and inherited context. A lock alone is not a replay-safe example.}}
 
 > Severity for plan review: **WARN**.

@@ -16,3 +16,6 @@ list every component an agent must know.}}
 
 {{GEN:the run/test commands specific to this module when they differ from the root `{{TEST_COMMAND}}`. If they do not differ, state that the root commands apply and omit
 a separate command block.}}
+
+{{GEN:if this module has technical references, add a Documentation section linking to its actual architecture, contract, workflow, configuration, or integration docs.
+Omit the section if none exist.}}

@@ -92,7 +92,8 @@ keys: request_id/trace_id, user_id, error; plus domain keys the user names such 
 - Do not put personal data or secrets in the message or in context fields. Redact at the call site.
 - {{GEN:state the exact prefix vocabulary for this project — the bracketed token used for each module in {{MODULE_LAYOUT}}, and its casing — so every call site in a
   module writes the identical prefix. Author from the detected module list and confirm with the user.}}
-- Log an event **once**, at the layer that owns the outcome. Do not re-log the same event as it bubbles up the stack.
+- Log business events once at the layer that owns the outcome. For failures, the first handler with useful context reports once; later handlers and the framework
+  reporter must avoid reporting that same failure again. See [Error Handling](./error-handling.md).
 
 ### Log levels
 

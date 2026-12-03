@@ -1,7 +1,7 @@
-# Cache Lock over `lockForUpdate`
+# Distributed locks in Laravel
 
-Distributed mutex and idempotency guards use `Cache::lock(...)->block(...)`; `lockForUpdate()` is reserved for the narrow case of an atomic multi-row write inside a
-single transaction.
+For cross-process mutual exclusion, use `EncoreDigitalGroup\StdLib\Objects\Support\DistributedLock` from `encoredigitalgroup/stdlib`. Reserve `lockForUpdate()`
+for an atomic multi-row write inside a transaction.
 
 `lockForUpdate()` ties the mutex lifetime to a database transaction, so a queue worker holds an open connection for the entire critical section. On a busy fleet the
 connection pool exhausts quickly and throughput collapses. A cache lock is cheap, observable, and decouples the mutex from the storage write. Transactions still wrap the
@@ -9,28 +9,32 @@ actual write for atomicity; the concurrency guard is a separate layer above it.
 
 **Rules:**
 
-- Concurrency guards: `Cache::lock("scope:{$id}", $ttlSeconds)->block($waitSeconds, fn () => ...)`.
-- Lock keys are scoped to the entity (`invoice:charge:{$id}`, not `charge`) so unrelated entities do not contend. New keys
-  follow [Cache Key Naming](./cache-key-naming.md).
+- Give each logical lock one concrete subclass. Its `scope(int|string $scope): static` builds the entity-scoped key and returns `static::named($key)`.
+  The base class uses that exact string; it adds no class name or separator. Preserve existing keys across deployments. New keys follow [Cache Key Naming](./cache-key-naming.md).
+- Call the concrete lock's `scope(...)->execute($callback)`. Set the TTL and maximum wait for this operation on the lock type. The base defaults are 30 seconds
+  and zero seconds respectively; `withTtlSeconds()` and `withBlockSeconds()` override them on an instance. Account for `LockTimeoutException` on contention.
 - Atomic multi-row writes that must succeed-or-rollback together are wrapped in `DB::transaction(...)` — the right tool for atomicity, not for concurrency.
-- Do not combine `lockForUpdate()` with `Cache::lock()` on the same critical section; pick one, almost always the cache lock.
+- Do not combine a distributed lock and a row lock on the same critical section. Application code does not acquire cache locks directly.
 - Never hold a lock across an unbounded external call; keep the TTL above the call's own timeout and make the work idempotent regardless.
 
 **Example:**
 
 ```php
-// Bad — holds the DB connection for the duration of a slow HTTP call
-DB::transaction(function () use ($invoice) {
-    $invoice->lockForUpdate();
-    Http::post('https://billing.example/charge', ['amount' => $invoice->total]);
-    $invoice->update(['status' => InvoiceStatus::Paid]);
-});
+use EncoreDigitalGroup\StdLib\Objects\Support\DistributedLock;
 
-// Good — cache lock for concurrency, transaction only around the write
-Cache::lock("invoice:charge:{$invoice->id}", 60)->block(10, function () use ($invoice) {
-    $charge = Http::post('https://billing.example/charge', ['amount' => $invoice->total])->throw()->json();
-    DB::transaction(fn () => $invoice->update(['status' => InvoiceStatus::Paid, 'charge_id' => $charge['id']]));
-});
+class InvoiceRebuildLock extends DistributedLock
+{
+    private const PREFIX = 'invoice:rebuild:';
+    protected int $ttlSeconds = 60;
+    protected int $blockSeconds = 10;
+
+    public static function scope(int|string $scope): static
+    {
+        return static::named(self::PREFIX . $scope);
+    }
+}
+
+InvoiceRebuildLock::scope($invoiceId)->execute(fn () => $summary->rebuildFromLedger($invoiceId));
 ```
 
 > Severity for plan review: **WARN**.

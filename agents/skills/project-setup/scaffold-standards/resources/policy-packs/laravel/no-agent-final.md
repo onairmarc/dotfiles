@@ -9,7 +9,7 @@ invariant without closing the type's extension surface, so it is the right defau
 **Rules:**
 
 - Agents do not add `final`, including when an Artisan or Filament generator emits it by default. Remove generator-added `final` before committing.
-- A human developer may add `final` when they deliberately close a type and own the consequences for its consumers.
+- A human developer may close a type deliberately; state the reason in the pull request. Do not change a type's sealing during unrelated work.
 - Use `readonly` properties or classes when values must not change after construction, especially for value objects, request data, and explicit invariants.
 - Do not add `readonly` during an unrelated refactor without an immutability reason.
 - {{GEN:name any classes that must remain mutable because the framework hydrates or mutates them. Omit this bullet when the project has no such exception.}}

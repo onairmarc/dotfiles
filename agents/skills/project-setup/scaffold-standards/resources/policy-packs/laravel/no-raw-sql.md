@@ -1,6 +1,6 @@
 # No Raw SQL
 
-Database access goes through the Eloquent query builder, relationships, scopes, and collection methods — never hand-written SQL fragments.
+Relational database access goes through the Eloquent query builder, relationships, scopes, and collection methods — never hand-written SQL fragments.
 
 Raw SQL fragments bypass Eloquent's attribute casting, global scopes, and soft-delete handling; they are unportable across database engines; and they are invisible to
 static analysis, which cannot type a raw column alias, so callers fall back to magic-property access that then trips its own findings. Expressing the same intent through
@@ -14,6 +14,8 @@ the builder keeps the scopes and casts intact and keeps the code analyzable.
 - When a calculation genuinely cannot be expressed in the builder, fetch the rows with Eloquent and compute in PHP over the resulting Collection, accepting the in-memory
   pass for bounded result sets only.
 - Passing a table-qualified column name (`"tickets.assignee_id"`) to `where` / `groupBy` / `orderBy` is allowed — that is a column identifier, not raw SQL.
+- Bound every read of a growing table. Filter to a bounded result, paginate, or aggregate in the database.
+- {{GEN:if the project also has non-relational stores, name their approved data-access APIs and bounded-read rules from `data-access.md`. Otherwise omit this bullet.}}
 
 **Example:**
 

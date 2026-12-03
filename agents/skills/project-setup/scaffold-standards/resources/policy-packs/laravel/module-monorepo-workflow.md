@@ -12,7 +12,7 @@ on a developer machine — usually days later, in an unrelated pull request.
 - Never hand-edit the root `replace` block, the merged `require` entries, or the path-repository list.
 - A module's own `composer.json` is the source of truth for its dependencies; add a requirement there, then regenerate.
 - A requirement added to a module manifest lands in the **root** `composer.lock` and therefore in the shipped application. Check its license — and its transitive tree —
-  before adding it: GPL, AGPL, and SSPL packages are forbidden and halt the work, per [Dependency Licensing](./dependency-licensing.md). `composer licenses` reports the
+   before adding it under the classifications and publisher exemption in [Dependency Licensing](./dependency-licensing.md). `composer licenses` reports the
   resolved tree for the root install; a module's own manifest does not show what it drags in.
 - Register the module's service provider through the project's module discovery mechanism, not by appending to a hard-coded list.
 - A new module ships with its own `AGENTS.md` and `README.md` and is reachable from the root documentation index — see [Documentation](./documentation.md).

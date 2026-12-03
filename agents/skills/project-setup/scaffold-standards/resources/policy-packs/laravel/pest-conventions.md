@@ -39,6 +39,7 @@ test('rejects empty email', function () {
 // Good — one request and assertion shape, with each invalid value visible as a dataset row.
 test('rejects invalid email', function (string $email) {
     $this->post('/users', ['email' => $email])->assertSessionHasErrors('email');
+    assertDatabaseMissing(User::class, ['email' => $email]);
 })->with([
     'empty email' => '',
     'malformed email' => 'not-an-email',

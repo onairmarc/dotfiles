@@ -27,8 +27,8 @@ A pack states the *mechanism* a rule is enforced by. It does not get to change w
 
 - **Severity is inherited.** A pack policy carries the same `BLOCK`/`WARN` severity as the core policy it supersedes. A project does not acquire a stricter rule because
   of the framework it happens to be built on; severity changes only when the user says the project treats that rule differently.
-- **Rules are carried forward.** The superseded core file is never written, so any rule it owned that the pack file omits disappears from the project entirely. A pack
-  policy must restate every rule of the file it replaces, in the framework's own terms.
+- **Rules are carried forward.** Restate every applicable core rule. A manifest can settle an explicitly delegated framework or project choice; it cannot silently
+  discard the rest of the core policy. If the pack policy gates out, retain the core file only when its own concern applies.
 
 Pack files are still templates: they carry `{{PROJECT_NAME}}`, `{{MODULE_LAYOUT}}`, and similar tokens, and are filled by the same Fill and Write phase as everything
 else. A written pack file must contain no `{{` token and no `TODO`, exactly like a core policy.

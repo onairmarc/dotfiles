@@ -12,6 +12,9 @@ for parent reuse and password-hash memoization.
 
 **Rules:**
 
+{{GEN:retain only guidance for the suite's actual infrastructure. Omit database seeding, factory inserts, Filament/Livewire setup, third-party services, custom
+actions, parallel-worker pins and their examples wherever the corresponding mechanism is absent, including from the opening summary and generated examples.}}
+
 - Do not re-create the shared test fixture inside a per-test `setUp` / `beforeEach`. Seed it once per worker with `protected string $seeder` on `Tests\TestCase`, which
   Laravel passes to `migrate:fresh --seeder` after migrate and **before** `beginDatabaseTransaction()`, inside the `$migrated` guard. Later tests on that worker roll back
   only their own writes.
@@ -36,7 +39,7 @@ for parent reuse and password-hash memoization.
   see [Eloquent Factories Only](./eloquent-factories-only.md).
 - Near-duplicate tests that each boot HTTP or Livewire belong in one dataset-driven test — see [Pest Conventions](./pest-conventions.md). Merge only when every assertion
   in the source survives in the destination.
-- {{GEN:name this project's parallel test command, `$seeder` class (or say the project has none yet and `$seeder` is the required hook for anything added), the
+- {{GEN:name the project's actual test command and, when present, parallel flags, `$seeder` class, the
   `tests/Pest.php` fake bindings and how a test opts back in, the phpunit.xml testsuite discovery globs and `<env>` pins, and any test-only cache paths under
   `bootstrap/cache/`. Detect from `tests/TestCase.php`, `tests/Pest.php`, `phpunit.xml`, package scripts, and CI; confirm with the user.}}
 

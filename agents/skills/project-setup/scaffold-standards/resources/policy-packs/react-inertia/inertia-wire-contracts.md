@@ -6,8 +6,8 @@ browser state, callbacks, route parameters, or presentation-only composition.
 Duplicating a server contract in TypeScript turns a server field change into a silent client drift. Keeping independently produced Inertia props separate also preserves
 the ownership boundary between middleware, controllers, and client state.
 
-{{GEN:add a sentence linking to `./eloquent-vs-dto.md` when that Laravel policy was written, otherwise to `./data-transfer-objects.md`. The link target must be the
-written server-side transfer-contract policy.}}
+{{GEN:when `eloquent-vs-dto.md` was written, link to it and state that Laravel `JsonResource` owns the representation of application records in JSON responses and
+Inertia props; Inertia owns the page envelope. Otherwise link to `./data-transfer-objects.md` for the server-side transfer contract.}}
 
 **Rules:**
 
@@ -18,7 +18,7 @@ written server-side transfer-contract policy.}}
 - Keep separately produced Inertia props separate. Middleware and controllers each own their props; Inertia combines them in the final response.
 - When one response combines several server facts, define narrow server-owned fragments and compose them at the controller or renderer that owns the response. TypeScript
   may compose those generated fragments but must not redeclare their fields.
-- Inertia bootstraps the page. TanStack Query owns later mutable and refreshable API state.
+- {{GEN:if `react-domain-state-composition.md` was written, link to it for ownership of mutable API state after Inertia bootstraps the page. Otherwise omit this rule.}}
 - {{GEN:name the contract generator or package-owned declaration path, its command, whether generated output is committed, and the app-owned source directories it scans.
 Detect the pipeline and confirm with the user.}}
 

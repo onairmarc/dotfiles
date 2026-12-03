@@ -11,7 +11,7 @@ bypassing anything, so it stays available and is the correct tool for an atomic 
 
 - No `DB::table`, `DB::select`, `DB::insert`, `DB::update`, `DB::delete`, `DB::statement`, `DB::scalar`, `DB::cursor`, or `DB()` helper in application or module code.
 - `DB::transaction(fn () => ...)` is permitted and is the correct wrapper for an atomic multi-row write. See
-  [Cache Lock over `lockForUpdate`](./cache-lock-over-lockforupdate.md) for why it is not a concurrency guard.
+  [Distributed locks in Laravel](./cache-lock-over-lockforupdate.md) for cross-process mutual exclusion.
 - Bulk operations use Eloquent's own bulk paths (`Model::query()->upsert(...)`, `->insert(...)`, chunked writes), not the facade.
 - Use `belongsToMany` operations or a dedicated Pivot/Eloquent model for pivot rows, never `DB::table('..._pivot')`.
 - A table without a model needs a model; the `DB` facade is not an escape hatch.

@@ -15,8 +15,8 @@ which is why running one is barred by [Formatter Authority](./formatter-authorit
 
 - Warnings are treated as errors. A change that introduces a new finding does not merge.
 - Every finding is resolved at its **root cause** — correct the contract, narrow the type, or add the missing annotation.
-- **Never suppress a finding to make the build pass.** No blanket ignore comments, no lowering the ruleset, no excluding files, no new baseline entries. A suppression is
-  allowed only with an inline justification approved in review, and only when the finding is a proven false positive. A human must approve the suppression, not an agent.
+- **Never suppress a finding**, including a false positive. Do not add ignore comments or baseline entries, exclude files, or lower the ruleset. Correct the code,
+  type information, or analyzer defect so the check passes without a suppression.
 - Fix pre-existing analysis failures you encounter — the build blocks on them regardless of who introduced them. Do not label a failure "pre-existing" and move on.
 - Running `{{STATIC_ANALYSIS_COMMAND}}` is expected of agents and humans alike before a change is considered done. It only reads; it never rewrites your files.
 - {{GEN:the exact local invocation an agent should use to check its own work before the build runs — including whether it must be scoped to changed files rather than the

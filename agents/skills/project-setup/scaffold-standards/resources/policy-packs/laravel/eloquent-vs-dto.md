@@ -1,7 +1,7 @@
 # Eloquent, Form Requests, JsonResources, and DTOs
 
 Within a module, in-process work passes Eloquent models and framework primitives. When the project exposes controller endpoints, their input enters through Form
-Requests and their output leaves through `JsonResource` subclasses. A DTO appears at structured cross-module and serialization boundaries. A DTO's shape is its list of
+Requests and `JsonResource` subclasses represent outgoing application data. A DTO appears at structured cross-module and serialization boundaries. A DTO's shape is its list of
 public typed properties, not a promoted-and-assigned constructor.
 
 An Eloquent model belongs to its owning module and is not a stable external contract. At an HTTP boundary, a Form Request owns validation and authorization, and a
@@ -14,7 +14,8 @@ constructor that exists solely to promote and assign parameters is a second enum
 - Within a module, in-process work passes Eloquent models, collections, and enums directly. Do not introduce a DTO solely for an internal call.
 - {{GEN:if the project exposes controller endpoints, add this rule: "Every controller endpoint that accepts input type-hints a concrete `FormRequest`. A DTO is never
   the HTTP request contract — see [Request validation](./form-request-validation.md)." Otherwise omit this rule entirely.}}
-- Every HTTP response that returns application data is represented by a `JsonResource`. A DTO is never returned as the HTTP response contract.
+- Return application data from JSON API endpoints through `JsonResource`. For an Inertia page, use resources to represent application records in props; middleware
+  and controllers supply their respective props, and Inertia owns the page envelope. Never substitute a DTO for the resource at either output boundary.
 - Use a DTO for structured data crossing a module boundary, including public service arguments and returns, emitted events, and other published contracts. Primitive
   identifiers and enums may cross a boundary when they fully express the contract.
 - Use a DTO at serialization boundaries: queued job payloads and external integration clients.

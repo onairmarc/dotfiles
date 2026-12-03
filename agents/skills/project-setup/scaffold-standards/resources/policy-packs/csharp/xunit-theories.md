@@ -14,7 +14,7 @@ every scenario visible as `[InlineData]` or `MemberData`.
 - Keep `[Fact]` or an existing specialized test attribute when a case differs in fixture state, asynchronous sequencing, cancellation, collection, timeout, platform
   requirement, resource lifetime, or asserted behavior.
 - Keep existing shared builders and fixtures. Do not add a helper only to package theory data.
-- {{GEN:name the xUnit version, test-project locations, test command, and existing `MemberData` pattern. Detect them from project files and tests, then confirm them
+- {{GEN:link to `../technology-stack.md` for the xUnit version. Name the test-project locations, test command, and existing `MemberData` pattern, then confirm them
   with the user.}}
 
 **Example:**

@@ -25,7 +25,7 @@ than a handful. Author from detection; confirm the module list with the user.}}
 
 ### Prerequisites
 
-{{GEN:the tools and versions needed to build and run the project (language runtime/SDK version, database, any services) — detected from manifests and CI.}}
+{{GEN:name the tools and services needed to build and run the project. Link to the technology stack reference for their versions.}}
 
 ### Build
 

@@ -183,22 +183,17 @@ concern it does have is a gap.
 Packs live at `<skill_dir>/resources/policy-packs/<framework>/`, each with an `_pack.md` manifest. Read
 [`resources/policy-packs/README.md`](resources/policy-packs/README.md) before using one. The flow:
 
-1. Check every pack's gate against the detected stack. The shipped **`laravel`** pack gates on `composer.json` requiring `laravel/framework` or an `illuminate/*`
-   package **and** the resolved dependency tree providing `Illuminate\Database\Eloquent\Attributes\UseFactory`. The shipped **`react-inertia`** pack gates on
-   `package.json` requiring `react` and an Inertia client adapter. The shipped **`csharp`** pack gates on a `.sln` or `*.csproj` file. Read each matching manifest for
-   its policy gates.
+1. Check every pack's manifest against the detected stack. The manifest owns both the pack gate and its individual policy gates.
 2. If a pack gates in, **confirm it with the user via `question` before adopting it.** A pack is never applied silently, and the user may decline it and keep the
    agnostic core policies instead.
 3. For each row in the manifest, evaluate that policy's own gate. Copy in only the ones that match.
 4. Honor the manifest's `Supersedes` column: when a pack policy is written, the core policy it supersedes is **not**
-   written — the pack file takes its place, including its row in the index. When a pack policy is *skipped* by its own gate, write the core policy it would have
-   superseded instead, because the concern still applies even though the framework mechanism does not.
-5. Respect the manifest's cross-file dependency notes — a pack policy that links to a Tier 2 policy forces that Tier 2 policy to be written, or the link must be rewritten
-   to drop the reference. Also rewrite **inbound** links: a surviving core policy that links to a superseded one is repointed at the pack file that replaced it, per the
-   manifest's inbound-link list.
-6. Supersession swaps a mechanism, not a rule's weight or its scope. A pack policy must carry the **same severity** as the core policy it supersedes, and must restate
-   **every rule** that core policy owned — the core file is never written, so an omitted rule is lost from the project. If the manifest violates either invariant, fix the
-   manifest rather than writing the mismatch.
+   written — the pack file takes its place, including its row in the index. If the replacement gates out, keep the Tier 1 or selected Tier 2 counterpart.
+   When neither gate matches, write neither file.
+5. Resolve links against the selected set. Repoint references to the replacement that was written, or remove an optional reference when neither file applies.
+   A link alone never activates a policy.
+6. Preserve severity and every applicable core rule. Where core delegates a decision to the stack or project, an adopted pack may settle it explicitly in its
+   manifest. Keep unrelated requirements intact.
 
 **Where a rule belongs.** Keep a policy agnostic whenever the rule survives being stated in terms of "the project's data-access layer" or "the project's validation
 surface" — then let a `{{GEN:…}}` block name the mechanism. Move it into a pack only when stating it agnostically would blunt it. Anything narrower still — a rule true
@@ -242,6 +237,9 @@ After the policy set is known, use `question` for the additional mandatory-polic
 this run. Use one multi-select question when available: the first option must be `Keep required policies only (Recommended)`. It keeps the five fixed policies and
 any mandatory reading from adopted packs. The remaining options add policies to that set; none is selected by default.
 
+For mixed stacks, scope language conventions, test frameworks, and commands to the language or module they govern. Expand command blocks and tables to cover each
+active stack; keep a shared command only when it actually runs all relevant checks.
+
 Resolve `{{STATIC_ANALYSIS_COMMAND}}` and `{{FORMAT_COMMAND}}` to different tools and never emit a combined "lint" command. When a single `lint` script in
 `package.json`/`composer.json` runs both, split it: the analyzer half becomes `{{STATIC_ANALYSIS_COMMAND}}`, the style half becomes `{{FORMAT_COMMAND}}`, and the written
 docs name both.
@@ -269,10 +267,11 @@ table:
    path change.
 5. **Honor the per-file collision decision** from Pre-flight (skip / overwrite / merge). Only the Write and Edit tools write files — never shell redirection.
 
-**Policy files carry a severity.** Every policy file ends with `> Severity for plan review: **BLOCK**.` or `**WARN**.`
+**Policy files carry a severity.** Each policy declares one plan-review severity, `BLOCK` or `WARN`, before any bundled reference material.
 The templates ship a default; change it only when the user says the project treats that rule differently, and change the index row to match in the same edit.
 
-**One rule is not negotiable per project.** `formatter-authority.md` ships the fixed stance that **CI owns formatting and style linting entirely, and a coding agent never
+**Fixed rules.** Preserve the publisher exemption, approval requirements, and non-overridable bans in `dependency-licensing.md`. `formatter-authority.md` requires that
+**CI owns formatting and style linting entirely, and a coding agent never
 runs those tools in any mode, `--check` and `--dry-run` included**. Do not interview the user about who runs the formatter, do not soften the rule, do not add a read-only
 carve-out for it, and do not drop it below BLOCK. Resolve `{{FORMAT_COMMAND}}` to this project's real formatter/style-linter command and leave the stance as written. The
 mirror rule also holds: `static-analysis.md` **requires** the agent to run `{{STATIC_ANALYSIS_COMMAND}}`, and that must not be softened either. Keep the two straight —
@@ -295,13 +294,12 @@ Create the destination directories as needed (via the Write tool writing into th
 
 After the files land, make them cohere:
 
-1. **Policy index accuracy.** `policies.md` carries exactly one row per policy file that was written — no row for a policy that was skipped or superseded, no policy file
-   missing from the index. Each row's severity matches the footer inside the file it links to. Remove any category section left with no rows; add a section for any pack
-   category (e.g. authorization, frontend) that received a policy.
+1. **Policy index accuracy.** Write one category row per written policy with its declared severity. Mandatory-reading links are additional references. Remove empty
+   categories and add a category only when a selected policy needs it.
 2. **Policy-to-policy links.** Open every written policy file and confirm each `./<name>.md` link points at a file that was actually written. A link to a skipped policy
-   is either fixed by writing that policy or by removing the reference — never left dangling.
-3. **AGENTS.md reference index.** Ensure the root `AGENTS.md` "Reference Files" table links to every standards doc that was actually written (skip rows for artifacts the
-   user chose to skip), routes to `policies.md` as the policy index rather than listing individual policies, and links to `technology-stack.md` and `decisions/README.md`.
+   is repointed to its replacement or removed.
+3. **AGENTS.md reference index.** Link to the policy index, sibling standards docs, and task-specific shortcuts required by the templates and adopted manifests.
+   Omit links to artifacts that do not exist.
 4. **README.md "Further Documentation".** Ensure the root `README.md` points at `AGENTS.md`, the standards directory, and the technology stack reference.
 5. **Planning lifecycle pointer.** Ensure `AGENTS.md` carries the "before touching a plan, read the planning README"
    pointer, matching the planning `README.md` that was written.
@@ -350,8 +348,7 @@ checklist — each round drives concrete edits, then re-runs every lens.
 - **Lens A — Completeness.** Every discovered module has paired `AGENTS.md` + `README.md` (skeleton at minimum). Every policy that landed has a `policies.md` index row
   and, where load-bearing, an `AGENTS.md` rules bullet. Every sibling standards artifact promised in the templates exists and is non-empty, including technology-stack and
   the ADR guide.
-- **Lens B — Specificity.** Every policy carries a concrete `BLOCK`/`WARN` footer, and its statement is true of *this* project and false of some other project of the same
-  stack. Generic platitudes are tightened or removed.
+- **Lens B — Specificity.** Preserve fixed rules. Check each generated rule, command, and example against the project's actual capabilities.
 - **Lens C — Stack-fit.** Every invoked command, tool name, file extension, and config path matches the detected stack — no `.csproj` in a Laravel doc, no `composer.json`
   in a .NET doc, no combined "lint" command where the analyzer and the formatter must stay split.
 - **Lens D — Agent-readiness.** An agent can open the root `AGENTS.md` cold and follow the Reference Files table to the right sub-doc or module for any domain. Every
@@ -389,15 +386,15 @@ Report, in a short summary (not by dumping file contents):
 - [ ] Every `{{GEN:…}}` block that the agent authored from stack knowledge (not from an explicit user answer) was confirmed with the user before it was written.
 - [ ] Every Tier 2 conditional policy was decided explicitly — gated in or out against its stated gate, with the decision confirmed by the user rather than assumed.
 - [ ] Any policy pack was confirmed with the user before adoption, its `Supersedes` column was honored (superseded core policies not written, skipped pack policies
-  replaced by their core counterpart), and its cross-file dependency notes were satisfied — including the inbound links from surviving core policies into superseded ones.
+   replaced only by applicable core counterparts), and links resolve against the selected set.
 - [ ] Every supersession preserved severity and rule coverage: the pack file's footer severity equals the superseded core policy's, and no rule the core policy owned was
   dropped on the way into the pack file.
-- [ ] `policies.md` has exactly one row per written policy file, each severity matching that file's footer, and no row pointing at a file that was not written. No Tier 2
+- [ ] The category tables have exactly one row per written policy file, each severity matching its declaration. Mandatory-reading references match the required set. No Tier 2
   policy is pre-listed in the template, so every conditional policy that gated in has a row authored for it.
 - [ ] `{{FORMAT_COMMAND}}` and `{{STATIC_ANALYSIS_COMMAND}}` resolved to **different tools** — the style rewriter and the defect analyzer — with no combined "lint"
   command emitted anywhere. `formatter-authority.md` still bars the first at BLOCK in every mode, and `static-analysis.md` still requires the second.
 - [ ] All internal cross-links resolve against the chosen docs/planning paths — including every `./<name>.md` link between policy files.
-- [ ] The `AGENTS.md` reference index lists exactly the standards docs that were written and routes to the policy index, not to individual policy files.
+- [ ] Root guidance routes to the policy index and includes the required direct shortcuts; every target exists.
 - [ ] Every discovered sub-project has paired `AGENTS.md` + `README.md` (skeleton at minimum), each `{{ROOT_RELATIVE}}` link resolves, and every module is wired into the
   root `AGENTS.md` Reference Files table and root `README.md` Architecture section. (Skipped only for a genuinely single-project repo.)
 - [ ] The five review lenses ran as an iterate-until-clean loop, every surfaced issue was fixed on disk before the next question, and a full final pass found nothing — no

@@ -92,8 +92,8 @@ The load-bearing rules an agent must not violate:
   [`{{DOCS_PATH}}/policies/formatter-authority.md`]({{DOCS_PATH}}/policies/formatter-authority.md). This does not apply to
   `{{STATIC_ANALYSIS_COMMAND}}`, which you are required to run.
 - **Structured logging only** via {{LOG_LIBRARY}}; no `print`/stdout logging in committed code.
-- **Never add a GPL, AGPL, or SSPL dependency**, at any depth of the tree. Discovering one halts the work until it is replaced with a permissively licensed package or
-  reimplemented here — see [`{{DOCS_PATH}}/policies/dependency-licensing.md`]({{DOCS_PATH}}/policies/dependency-licensing.md).
+- **Check third-party licenses throughout the resolved tree.** Encore Digital Group packages are exempt in all ecosystems. Forbidden third-party licenses halt the work
+  without override — see [Dependency licensing]({{DOCS_PATH}}/policies/dependency-licensing.md).
 
 {{GEN:add the bullet "**Do not put per-test cost back into the suite**" linking to `test-suite-performance.md` (always written). If `module-isolation.md` was written, add
 the bullet "**Every cross-module read and write goes through a service method on the owning module** — never query or mutate another module's models directly, even for a

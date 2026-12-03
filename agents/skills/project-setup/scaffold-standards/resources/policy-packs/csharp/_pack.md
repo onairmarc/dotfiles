@@ -1,6 +1,6 @@
 # C# Policy Pack
 
-**Pack gate:** The repository contains a `.sln` file or one or more `*.csproj` files.
+**Pack gate:** The repository contains a C# project (`*.csproj`), standalone or referenced by a solution. A solution file alone is insufficient.
 
 Policies in this pack state .NET-specific mechanisms that the language-agnostic core templates leave open. Adopt the pack only after confirming it with the user;
 apply each policy only when its individual gate matches.

@@ -8,6 +8,9 @@ the field it actually cares about, leaving everything else to a valid default.
 
 **Rules:**
 
+{{GEN:include the parent-row reuse, rollback, hash memoization, lazy persistence rules and related examples below only for mechanisms this project uses. For
+in-memory builders, show a real builder example without adding a database or persistence requirement.}}
+
 - Every entity that appears in a test has a factory/builder in the shared factory surface, with named states for its meaningful variants.
 - Tests prefer a named state over passing a bag of field overrides.
 - Factories create required relationships themselves; tests wire relationships by hand only when the relationship is the subject of the test.

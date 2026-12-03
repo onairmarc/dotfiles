@@ -18,8 +18,8 @@ once means every new key reads the same way. Multi-word segments join with one j
 - Existing keys in an older convention are grandfathered. Convert one only as part of a deliberate, coordinated rename of every reader and writer of that key — a lock or
   remember-entry that changes spelling mid-flight is a missed mutex or a stale hit.
 - When forgetting a key another call site already wrote, use that existing string verbatim — do not "fix" a grandfathered key on the forget side only.
-- {{GEN:name this project's cache API (`Cache::lock` / `Cache::remember`, a Redis client, etc.), any framework-owned key wrapper that must not be restyled (e.g. a
-  tenant-prefix helper), and where a shared prefix constant would live given {{MODULE_LAYOUT}}. Detect and confirm.}}
+- {{GEN:name the project's cache API and any existing key wrapper. When the Laravel distributed-lock policy applies, show the concrete lock's `scope()` as the
+  key's owner, not a cache-facade call. Identify where shared cache prefixes live given {{MODULE_LAYOUT}}.}}
 
 **Example:**
 
