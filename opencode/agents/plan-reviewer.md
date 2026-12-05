@@ -1,7 +1,6 @@
 ---
 description: Faithfully improves implementation plans through the plan-review workflow. Use to review or stress-test a plan before handing it to an agent.
 mode: all
-model: openai/gpt-6.1-terra
 color: "#2563eb"
 permissions:
     -   action: edit

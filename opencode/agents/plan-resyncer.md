@@ -1,7 +1,6 @@
 ---
 description: Faithfully reconciles an implementation plan with the current codebase through the plan-resync workflow. Use after code changes make a plan stale or partially complete.
 mode: all
-model: openai/gpt-6.1-terra
 color: "#2563eb"
 permissions:
     -   action: edit

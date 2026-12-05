@@ -1,7 +1,6 @@
 ---
 description: Faithfully splits implementation plans into dependency-ordered sub-plans through the plan-split workflow. Use to break an approved master plan into executable slices.
 mode: all
-model: openai/gpt-6.1-terra
 color: "#2563eb"
 permissions:
     -   action: edit

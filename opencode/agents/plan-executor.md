@@ -1,7 +1,6 @@
 ---
 description: Faithfully executes dependency-ordered sub-plans through the plan-execute workflow. Use to implement every sub-plan in an approved plan directory.
 mode: all
-model: openai/gpt-6.1-terra
 color: "#2563eb"
 permissions:
     -   action: edit
