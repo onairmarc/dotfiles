@@ -1,4 +1,5 @@
 import {generateEntrypoints} from "./generate-entrypoints";
+import {configureRaycast} from "./configure-raycast";
 
 await generateEntrypoints(import.meta.dir + "/..");
 
@@ -44,3 +45,5 @@ await development.exited;
 if (!built) {
     throw new Error("Raycast did not register the local DF Controller extension");
 }
+
+await configureRaycast();

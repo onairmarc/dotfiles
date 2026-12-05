@@ -24,18 +24,38 @@ For manual installation:
 
    ```sh
    bun install
-   bun run install-local
+   bun run local:install
    ```
 
-3. Wait for the initial development build to finish. The commands remain available after the process exits.
-4. Open **Raycast Settings → Extensions → DF Controller** and assign hotkeys, for example:
+3. Wait for the initial development build and Raycast settings setup to finish. The commands remain available after the process exits.
+   On first setup, enter your existing Raycast export passphrase when prompted and grant macOS Accessibility access if requested.
+4. Open **Raycast Settings → Extensions → DF Controller** and assign wallpaper hotkeys, for example:
    - **Next Background:** ⌃⌥⌘→
    - **Previous Background:** ⌃⌥⌘←
 5. Run either command. If macOS asks, allow Raycast to control **System Events**. This permission is under
    **System Settings → Privacy & Security → Automation**.
-6. Run **Function Key Status** in Raycast to add the indicator to the menu bar. If background refresh is disabled, enable it in the command's settings.
-7. To use **Toggle Function Keys**, remove the existing ⌘⇧Space shortcut from Toggle Fn, then assign it to **Toggle Function Keys** in Raycast settings.
-   Raycast doesn't expose an API to assign global shortcuts automatically.
+6. Setup assigns ⌘⇧Space to **Toggle Function Keys** and enables **Function Key Status** with background refresh. If another command owns
+   ⌘⇧Space, resolve the conflict in Raycast and run setup again.
+
+The setup exports current Raycast settings, prepares a modified encrypted copy, and imports only **Settings, Aliases & Hotkeys** through Raycast's UI.
+It exports again to verify the shortcut and indicator settings, then deletes the temporary files. If setup fails, it reports the temporary backup
+location. Raycast must be allowed in **System Settings → Menu Bar → Allow in the Menu Bar** for the indicator to appear.
+
+### Prepare a settings import
+
+As an alternative to assigning the shortcut manually, export your current Raycast settings to `~/Documents` and run:
+
+```sh
+bun run settings:prepare
+```
+
+The script selects the most recently modified `.rayconfig` in `~/Documents`, excluding its own prepared imports. On the first run, it prompts for the
+existing export passphrase, verifies it, and saves it in macOS Keychain as `com.dotfiles.raycast-export`. Later runs read it from Keychain. The script
+preserves the original file and creates a new encrypted export beside it with ⌘⇧Space assigned to
+**Toggle Function Keys** and **Function Key Status** activated with background refresh. It stops if another command owns the shortcut or the toggle
+already has a different shortcut. Import the new file through Raycast, selecting only **Settings, Aliases & Hotkeys**. Raycast's export and import
+screens are automated by `bun run local:install` and `bun run settings:configure`; this separate command only prepares the file. To use other paths,
+pass the input and output paths as two arguments. Exports contain private data; keep both files outside the repository.
 
 This is a local, unpublished extension. No Raycast team subscription or Store publication is needed. `private: true` prevents npm publication;
 local installation is what keeps it out of the Raycast Store.
@@ -67,7 +87,7 @@ the command names in `package.json`. Keep each command implementation in a conce
 with a filename matching its command name. Generation fails if an implementation is missing or duplicated, or if it would overwrite a hand-written entry point.
 
 Keep this extension inside the dotfiles checkout: it imports `provision/lib/mac_background.ts`. Raycast bundles that shared module during the build.
-Run `bun run install-local` after source changes to refresh the local extension. It starts development mode only until Raycast imports the initial build. Use
+Run `bun run local:install` after source changes to refresh the local extension. It starts development mode only until Raycast imports the initial build. Use
 `bun run dev` to keep the watcher running while editing. `bun run build` writes a validation build to `dist/` without updating the local extension.
 
 ```sh

@@ -21,6 +21,7 @@
     "include": [
         "src/**/*.ts",
         "src/**/*.tsx",
+        "scripts/**/*.ts",
         "raycast-env.d.ts"
     ]
 }

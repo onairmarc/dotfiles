@@ -52,7 +52,9 @@
     "scripts": {
         "dev": "bun scripts/generate-entrypoints.ts && ray develop",
         "build": "bun scripts/generate-entrypoints.ts && ray build -e dist -o dist",
-        "install-local": "bun scripts/install-local.ts",
+        "local:install": "bun scripts/install-local.ts",
+        "settings:prepare": "bun scripts/prepare-raycast-settings.ts",
+        "settings:configure": "bun scripts/configure-raycast.ts",
         "typecheck": "tsc --noEmit",
         "test": "bun test src scripts",
         "test:wallpaper": "bun scripts/verify-wallpaper.ts"
@@ -64,6 +66,7 @@
         "@types/bun": "^1.4.0",
         "@types/node": "^22.0.0",
         "@types/react": "^19.0.0",
-        "typescript": "^5.9.0"
+        "typescript": "^5.9.0",
+        "zod": "^4.6.7"
     }
 }

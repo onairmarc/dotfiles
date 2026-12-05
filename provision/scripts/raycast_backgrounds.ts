@@ -19,7 +19,7 @@ runAssert(
     "Raycast must be installed before registering the local backgrounds extension",
 );
 
-for (const args of [["install", "--frozen-lockfile"], ["run", "install-local"]]) {
+for (const args of [["install", "--frozen-lockfile"], ["run", "local:install"]]) {
     const result = run([process.execPath, ...args], {cwd: directory});
     process.stdout.write(result.stdout);
     process.stderr.write(result.stderr);
