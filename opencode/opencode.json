@@ -80,7 +80,7 @@
         {
             "package": "@encoredigitalgroup/opencode@latest",
             "options": {
-                "goals": true,
+                "goals": false,
                 "workflow": {
                     "enforced": true
                 },
