@@ -69,9 +69,9 @@ current location | note`. Also ask it to surface newly added neighbors of plan-t
    assumed would still be there. The sub-agent must use
    `Grep -C 3` for context where surrounding lines are enough to confirm a match, and escalate to `Read` only when grep context is insufficient.
 3. **Check git history for context** when useful:
-   - `git log --oneline -- <path>` to see recent activity on a referenced file
-   - `git log --since=...` if the plan has a date stamp
-   - `git diff` only when narrowing a specific suspected change
+    - `git log --oneline -- <path>` to see recent activity on a referenced file
+    - `git log --since=...` if the plan has a date stamp
+    - `git diff` only when narrowing a specific suspected change
 
 4. **Discover project standards & policies (mandatory).** Standards drift too — a policy the plan predates may now forbid something it prescribes. Follow the
    standards-discovery procedure in `~/.agents/skills/planning-commons/paths.md` and record the extracted rules as `$PROJECT_STANDARDS` for Lens F.
@@ -164,8 +164,8 @@ Hold the plan's remaining work against `~/.agents/skills/delivery-constraints/SK
 
 For plans that change executable behavior, verify every finding in `## Fragility audit report` against the current code. Mark a finding complete only when the required
 handling behavior and focused failure-path tests exist. When changed code invalidates the report's proof, changes a required call path, or adds a directly relevant
-error boundary, load `fragility-audit` with the `skill` tool and re-run its `--audit-only` mode. Update the report and remaining steps from the validated result; do
-not preserve stale evidence.
+error boundary, load `fragility-audit` with the `skill` tool and re-run its change-scoped `--audit-only` mode. Supply the requested outcome, acceptance criteria,
+remaining behavior changes, affected paths or symbols, and required call paths. Update the report and remaining steps from the validated result; do not preserve stale evidence.
 
 ### Lens I — Qlty code-smell drift (conditional)
 
@@ -246,11 +246,11 @@ Then ask:
 - **Do not over-question.** Mechanical renames and obvious deletions of completed scaffolding do not need to be confirmed. Reserve questions for genuine judgment calls.
 - **Code examples over prose for implementation.** Prose describes _what_ a step does and _why_ a decision was made. Whenever a step (new or rewritten) describes _how_
   code should be implemented, replace or augment that prose with a code example:
-  - The example must be representative but not a full feature implementation — include enough structure, method signatures, types, and key logic that the coding agent
-    can accurately infer what is needed from the plan and the example together.
-  - **Migrations and model changes:** show only the changed or added portions (new columns, method bodies, relations), not the entire file. Exception: if the step
-    creates a brand-new migration or model, provide the complete file.
-  - If you are not sure what the code should look like, ask the user rather than guessing.
+    - The example must be representative but not a full feature implementation — include enough structure, method signatures, types, and key logic that the coding agent
+      can accurately infer what is needed from the plan and the example together.
+    - **Migrations and model changes:** show only the changed or added portions (new columns, method bodies, relations), not the entire file. Exception: if the step
+      creates a brand-new migration or model, provide the complete file.
+    - If you are not sure what the code should look like, ask the user rather than guessing.
 
 ---
 

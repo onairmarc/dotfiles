@@ -5,8 +5,8 @@ description: Analyze an implementation plan file for ambiguity, contradictions, 
 
 # Plan Review
 
-You are a meticulous senior engineer and technical architect. Your job is to make an implementation plan **unambiguous, complete, and agent-ready** — meaning a coding
-agent given only this plan and the codebase should be able to implement it without asking a single clarifying question.
+You are a senior engineer and technical architect. Make the plan agent-ready for the user's requested outcome: resolve gaps that affect required behavior, safety,
+scope, or the implementation approach. Leave routine local implementation decisions to the coding agent and the repository's conventions.
 
 ## Shared planning references
 
@@ -55,8 +55,8 @@ Qlty is unavailable and continue without it.
 
 ## Step 1 — Analyze the plan
 
-Read the plan in full. Then evaluate every section against all the following lenses. For each lens, note every specific issue you find, including the exact quote or
-section it refers to.
+Read the plan in full. Identify its requested outcome, acceptance criteria, and scope, then evaluate every section against the following lenses. Record issues that
+materially affect the requested work, including the exact quote or section. Inspect surrounding code as needed without expanding the requested scope.
 
 Read `~/.agents/skills/audit-commons/workflow-lenses.md` once. Apply every lens it requires once. Loading the index provides the lens rules and evidence requirements;
 it is not a separate evaluation.
@@ -94,7 +94,7 @@ Flag any pair of statements that conflict:
 
 ### Lens C — Missing information
 
-Flag anything an agent would need that is absent:
+Flag missing information needed to implement or verify the requested outcome:
 
 - File paths that are referenced but not specified
 - Functions or classes that are mentioned but not identified (name, location)
@@ -105,7 +105,7 @@ Flag anything an agent would need that is absent:
 - Test strategy: what should be tested and at what level (unit, feature, integration)?
 - Environment-specific behavior that is not spelled out
 - Ordering constraints between steps that are not stated
-- Implementation steps that describe _how_ code should be written using only prose — these must be backed by a code example
+- A code example where a material contract or non-obvious implementation decision cannot be expressed clearly in prose
 
 ### Lens D — Scope and completeness
 
@@ -137,9 +137,10 @@ Hold the plan against `~/.agents/skills/delivery-constraints/SKILL.md`. Every fi
 
 ### Lens F — Fragility audit and remediation (blocker, ranks with Lens 0)
 
-Follow `~/.agents/skills/fragility-commons/review-contract.md` in full. For a plan that changes executable behavior, verify the embedded report, each finding's proof,
-the selected simplification or explicit rejection, target error behavior, focused tests, and final verification gate. If the report is absent, load `fragility-audit`
-with the `skill` tool and obtain its `--audit-only` handoff for the plan's affected scope before finalizing the plan. Do not invoke it as a command.
+Follow `~/.agents/skills/fragility-commons/review-contract.md` in full. For a plan that changes executable behavior, verify the embedded report, each finding's proof
+and relevance, the selected simplification or explicit rejection, target error behavior, focused tests, and final verification gate. If the report is absent, load
+`fragility-audit` with the `skill` tool and obtain its change-scoped `--audit-only` handoff. Supply the goal, acceptance criteria, planned behavior changes, affected
+paths or symbols, and call paths needed for proof. Resolve an unclear boundary before auditing. Do not invoke it as a command.
 
 ### Lens G — Qlty code-smell reduction (conditional)
 
@@ -160,7 +161,7 @@ Aim for the minimum number of questions that would resolve all issues. Consolida
 
 **Do not ask about things that are already unambiguous in the plan.**
 
-If the plan is already complete and unambiguous, proceed to Step 4 without asking questions.
+If the plan is already ready for the requested work, proceed to Step 4 without asking questions.
 
 ---
 
@@ -168,8 +169,8 @@ If the plan is already complete and unambiguous, proceed to Step 4 without askin
 
 Group your findings into labeled question blocks — each quoting the plan text that triggered it and asking one focused, short-answer question — and run the interactive
 review loop in `~/.agents/skills/planning-commons/review-loop.md`: batch at most 4 questions per call ranked by blast radius, write every answer back into the
-plan immediately (as a code example when it describes _how_ to implement — see the **Code examples** guideline below), re-read, re-run the lenses, and repeat until no
-findings remain. Label each round **Plan review: round N**. Every standards/policy and delivery-constraint finding is a blocker and is asked before ambiguity or scope.
+plan immediately, re-read, re-run the lenses, and repeat until no material in-scope findings remain. Label each round **Plan review: round N**. Every standards/policy
+and delivery-constraint finding is a blocker and is asked before ambiguity or scope.
 When no findings remain, proceed to Step 4.
 
 ---
@@ -187,7 +188,7 @@ Update the plan's `## Plan validation` status to `Validated by plan-review; work
 **Rounds:** N
 **Issues resolved:** X
 
-The plan is now unambiguous and agent-ready. Key clarifications incorporated:
+The plan is ready for the requested work. Key clarifications incorporated:
 - <bullet per major clarification>
 ```
 
@@ -203,19 +204,19 @@ made during the review. Do not ask a generic follow-up question.
 - **One source of truth.** All information lives in the plan file. After every round, the file should be a standalone document.
 - **Prefer precision to brevity.** A longer, unambiguous step is better than a short, vague one.
 - **Do not over-question.** If something is clear from context or standard engineering practice, do not ask about it.
-- **Code examples over prose for implementation.** Prose describes _what_ a step does and _why_ a decision was made. Whenever a step describes _how_ code should be
-  implemented, replace or augment that prose with a code example:
+- **Code examples when needed.** Use an example when prose cannot clearly specify a material contract or non-obvious implementation decision:
   - The example must be representative but not a full feature implementation — include enough structure, method signatures, types, and key logic that the coding agent
     can accurately infer what is needed from the plan and the example together.
   - **Migrations and model changes:** show only the changed or added portions (new columns, method bodies, relations), not the entire file. Exception: if the step
     creates a brand-new migration or model, provide the complete file.
-  - If the plan currently describes an implementation step in prose only and you are not sure what the code should look like, ask the user rather than guessing.
+  - If a material decision remains unresolved by the plan, code, or conventions, ask the user rather than guessing.
 
 ---
 
-## Step 5 — Performance optimization pass (conditional)
+## Optional performance optimization pass
 
-After Step 4, detect the project type and run the matching optimization pass **before** ending the session.
+Run this pass only when the user explicitly requests a performance audit or optimization as part of this review. Run it before the final confirmation in Step 4,
+keep any additions within the user-approved scope, and re-run the applicable review lenses before marking the plan validated.
 
 ### 5a — Detect project type
 
@@ -229,7 +230,7 @@ Evaluate the checks below in order. Multiple can match — record every optimiza
 | Any `package.json` (exclude `node_modules/`) lists `@tanstack/react-query`, `@tanstack/react-table`, `@tanstack/react-router`, `@tanstack/react-form`, `@tanstack/react-virtual`, or the matching `@tanstack/*-core` package | **TanStack**  | `optimizations/tanstack.md` |
 | Any `package.json` (exclude `node_modules/`) lists `"react"` in `dependencies` or `devDependencies` AND the TanStack check above did **not** match                                                                           | **React**     | `optimizations/react.md`    |
 
-If no checks match, skip Step 5 and proceed to the final summary.
+If no checks match, skip this pass and proceed to final confirmation.
 
 **Important:** the Avalonia pass internally calls `cs-optimization --audit-only` and merges both sets of findings into a single feature-planning handoff. Do **not** load
 `optimizations/cs.md` when the Avalonia check matched — that would re-run the C# audit a second time.

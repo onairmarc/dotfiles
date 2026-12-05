@@ -68,7 +68,7 @@ After each round of answers:
 
 1. **Write the answers into the file immediately** with `Edit` (or `Write` when a full rewrite is cleaner). Integrate each answer into the relevant section — never append
    a raw Q&A block. Rewrite sentences to be declarative and unambiguous. When an answer describes *how*
-   code should be implemented, express it as a code example, not prose.
+   code should be implemented, use a code example when needed to clarify a material contract or non-obvious decision.
 2. **Re-read** the updated file.
 3. **Run every lens again** on the updated content — resolving obvious issues often surfaces new ones.
 4. If findings remain, compile the next round and repeat. If none remain, proceed to the skill's final-confirmation step.

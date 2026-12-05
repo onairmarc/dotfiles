@@ -50,7 +50,7 @@ have been enriching and incorporate the performance findings directly into it â€
 **How to incorporate:**
 
 1. Locate the implementation steps section of the reviewed plan.
-2. For each `{{OPTIMIZATION_SKILL}}` finding that applies to code touched by the plan:
+2. For each `{{OPTIMIZATION_SKILL}}` finding within the user-approved optimization scope:
     - If the plan already has a step that modifies the affected file/method, **annotate that step** with a `> âš  Performance note:`
       blockquote describing the issue and the required fix (e.g. {{FIX_EXAMPLES}}).
     - If no existing step covers the affected code, **add a new numbered step** in the appropriate phase that addresses the finding. Follow the same step format used

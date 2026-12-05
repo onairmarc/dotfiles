@@ -115,8 +115,9 @@ materially useful simplifications, implement every accepted fix, and confirm all
 
 **2. Fragility-verification sub-plan:** create the final sub-plan before plan-directory cleanup as the fragility-verification gate. It is blocked only by the
 change-audit sub-plan and blocks nothing except plan deletion. It loads `fragility-audit` with the `skill` tool and runs its `--verify-changes` mode, following
-`~/.agents/skills/fragility-commons/verification-contract.md`. If verification finds a proved issue, remediate it within this sub-plan, run the focused tests, and
-re-verify until clean. Do not create or request another plan. Stop before plan deletion only when remediation needs a user decision.
+`~/.agents/skills/fragility-commons/verification-contract.md`. Carry the requested outcome and acceptance criteria into this sub-plan. If verification finds an eligible
+proved issue, remediate it within this sub-plan, run the focused tests, and re-verify until clean. Do not create or request another plan. Stop before plan deletion only
+when remediation needs a user decision.
 
 Always create these two dedicated sub-plans in this order. If the master plan omits either gate, add it before presenting the proposed split.
 
@@ -125,7 +126,7 @@ Always create these two dedicated sub-plans in this order. If the master plan om
 For each sub-plan, determine:
 
 | Field        | Meaning                                                                                          |
-| ------------ | ------------------------------------------------------------------------------------------------ |
+|--------------|--------------------------------------------------------------------------------------------------|
 | `sequence`   | Two-digit zero-padded number (01, 02, …) reflecting execution order                              |
 | `slug`       | Short kebab-case name describing the deliverable (e.g. `create-user-model`)                      |
 | `title`      | Human-readable title                                                                             |
@@ -150,11 +151,11 @@ Before writing any files, present the proposed split to the user via `question`:
 
 **Proposed split — N sub-plans**
 
-| #   | File         | Title | Blocked by | Blocks |
-| --- | ------------ | ----- | ---------- | ------ |
-| 01  | `01-slug.md` | Title | —          | 02, 03 |
-| 02  | `02-slug.md` | Title | 01         | 04     |
-| …   | …            | …     | …          | …      |
+| #  | File         | Title | Blocked by | Blocks |
+|----|--------------|-------|------------|--------|
+| 01 | `01-slug.md` | Title | —          | 02, 03 |
+| 02 | `02-slug.md` | Title | 01         | 04     |
+| …  | …            | …     | …          | …      |
 
 > Does this split look right? Reply with:
 >

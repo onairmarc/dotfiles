@@ -153,8 +153,9 @@ every available source, then asking the user **only** about what none of those s
 
 ## Step 0.5 — Audit fragility
 
-If the plan changes executable behavior, identify the intended affected code and required adjacent call paths from Step 0. Load `fragility-audit` with the `skill` tool,
-then run its `--audit-only` mode and retain the validated report as `$FRAGILITY_REPORT`. If a `fragility-audit` skill handoff supplied a validated report, consume it
+If the plan changes executable behavior, identify the requested outcome, acceptance criteria, intended behavior changes, affected paths or symbols, and required call
+paths from Step 0. Supply this boundary when loading `fragility-audit` with the `skill` tool, then run its change-scoped `--audit-only` mode and retain the validated
+report as `$FRAGILITY_REPORT`. If a standalone `fragility-audit` skill handoff supplied a validated report for its requested audit scope, consume it
 instead of running a second audit. If the plan changes no executable behavior, record why the audit does not apply. Never pass `--audit-only` to OpenCode itself.
 
 When the Qlty prerequisites hold, run `qlty smells --all` from the repository root and record findings relevant to the intended affected code as `$QLTY_BASELINE`.

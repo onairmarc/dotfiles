@@ -84,7 +84,7 @@ If shared groundwork genuinely cannot live inside the first slice (e.g. a migrat
 
 Each step must be:
 
-- Specific enough that an agent can execute it without asking questions
+- Specific enough to settle material behavior, safety, scope, and implementation decisions; routine local choices follow repository conventions
 - Scoped to one logical unit of work (one class, one migration, one endpoint)
 - Explicit about file paths
 
@@ -94,7 +94,7 @@ This step runs after all behavioral slices are complete and all tests pass. Stat
 files on this branch for data-structure, state-representation, and control-flow simplifications, implement the accepted fixes, and ensure all tests pass."
 
 The **second-to-last step** of every plan must load `fragility-audit` with the `skill` tool, then run its `--verify-changes` mode after `change-audit`. Follow
-`~/.agents/skills/fragility-commons/verification-contract.md`. Never invoke the skill as an OpenCode, shell, or slash command. If it finds a proved issue, remediate it
+`~/.agents/skills/fragility-commons/verification-contract.md`. Never invoke the skill as an OpenCode, shell, or slash command. If it finds an eligible proved issue, remediate it
 in the current verification sub-plan, run the focused tests, and re-verify until clean. Do not create or request another remediation plan.
 
 When the plan's Pre-flight found an already-installed, already-configured Qlty CLI, each behavioral slice that owns a baseline smell must run

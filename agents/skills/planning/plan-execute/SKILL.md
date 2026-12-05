@@ -209,9 +209,10 @@ planning cycle:
 ```markdown
 ## Fragility verification
 
-When this sub-plan runs `fragility-audit --verify-changes`, remediation is part of this sub-plan. For every accepted finding, make the smallest correct code and test
-change, run the focused tests, and repeat verification until no proved finding remains. Do not create, request, or hand off to a new remediation plan, and do not invoke
-`feature-planning`, `plan-review`, `plan-resync`, or `plan-split`. Stop before plan deletion only if remediation needs a user decision; ask that decision directly.
+When this sub-plan runs `fragility-audit --verify-changes`, apply the change-scoped relevance gate in `fragility-commons/proof-contract.md`. For every accepted finding,
+make the smallest correct code and test change, run the focused tests, and repeat verification until no eligible proved finding remains. Do not create, request, or hand off
+to a new remediation plan, and do not invoke `feature-planning`, `plan-review`, `plan-resync`, or `plan-split`. Stop before plan deletion only if remediation needs a user
+decision; ask that decision directly.
 ```
 
 When Qlty is available, also include this block:

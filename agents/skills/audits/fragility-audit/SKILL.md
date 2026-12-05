@@ -5,7 +5,8 @@ description: Audit a codebase or supplied path for proven unhandled failure path
 
 # Fragility audit
 
-Audit the repository root by default, or the file or directory supplied in `$ARGUMENTS`. Review existing and newly changed code equally.
+For a standalone audit, audit the repository root by default, or the file or directory supplied in `$ARGUMENTS`. Review existing and newly changed code equally.
+When called by a planning or execution workflow, use the change-scoped handoff below instead of the repository-root default.
 
 The default and `--audit-only` modes are read-only. Do not edit application code, run tests, commit, or push. Read-only inspection commands are allowed.
 `--verify-changes` is the execution gate: it may remediate proved findings and run the focused tests needed to prove the remediation.
@@ -18,12 +19,20 @@ Read `~/.agents/skills/fragility-commons/proof-contract.md` before reviewing a f
 - **Default:** perform the audit, load `feature-planning` with the `skill` tool, and create a remediation plan that embeds the report.
 - **`--audit-only`:** perform the audit and return the validated report to the calling planning skill. Do not create a plan.
 - **`--verify-changes`:** inspect branch changes and directly affected call paths after implementation. Remediate every accepted finding in the
-  current execution, run its focused tests, then re-verify until no proved finding remains. Follow
+  current execution, run its focused tests, then re-verify until no eligible proved finding remains. Follow
   `~/.agents/skills/fragility-commons/verification-contract.md`.
+
+## Change-scoped handoff
+
+For planning or verification, identify the requested outcome, acceptance criteria, planned or implemented behavior changes, affected paths or symbols, and call paths
+needed to trace them. Use the plan and code to resolve missing details; if the boundary remains unclear, ask the caller or user before auditing. Never default this
+handoff to the repository root. Apply the relevance gate in `fragility-commons/proof-contract.md` in addition to proving each failure chain. The inspection boundary
+may include callers and dependencies without making their unrelated failures remediation candidates.
 
 ## 1. Establish coverage
 
-Inventory every identifiable subsystem within the ownership scope. Read `audit-commons/inventory.md` for the inventory and scratchpad contract.
+For standalone audits, inventory every identifiable subsystem within the requested ownership scope. For a change-scoped handoff, inventory only the affected behavior
+and call paths needed to prove eligible failure chains. Read `audit-commons/inventory.md` for the inventory and scratchpad contract.
 
 For each subsystem, record its entry points, public interfaces, error-producing dependencies, error boundaries, callers, framework registrations, and tests.
 Read code outside the ownership scope when needed to prove a caller, callee, registration, or observed outcome. Do not report findings outside the ownership scope.
@@ -43,15 +52,17 @@ smallest remediation scope, focused tests, severity, confidence, and dependencie
 Independently retrace every finding. Reject, narrow, or merge findings that are speculative, duplicate another chain, misunderstand intentional behavior, or lack a
 concrete outcome. Record explicit skips and rejected candidates as completed coverage.
 
-Read `audit-commons/workflow-lenses.md`. Apply each required lens once for every scoped subsystem and record its result as an accepted finding or explicit skip. A
-simpler design that removes a proved failure path takes precedence over adding recovery complexity.
+Read `audit-commons/workflow-lenses.md`. Apply each required lens once for every scoped subsystem and record its result as an accepted finding or explicit skip. For
+change-scoped handoffs, apply the lenses to the requested behavior and eligible failure paths, not general improvements to surrounding code. A simpler design that
+removes a proved failure path takes precedence over adding recovery complexity without materially expanding the change.
 
 Rank accepted findings by impact, reachability, confidence, blast radius, remediation effort, and dependencies.
 
 ## 4. Audit the audit
 
 Use fresh independent passes to check missing subsystem boundaries, framework registrations, duplicate chains, proof gaps, report completeness, and ranking.
-Add a distinct inventory row for every proved omission and review it before finalizing.
+Add a distinct inventory row for every proved omission within the established scope and review it before finalizing. Do not expand scope solely because inspection
+revealed another subsystem.
 
 ## 5. Report and hand off
 
