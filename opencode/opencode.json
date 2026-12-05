@@ -4,16 +4,16 @@
     "default_agent": "build",
     "agents": {
         "title": {
-            "model": "openai/gpt-6.1-luna"
+            "model": "openai/gpt-6.1-terra#low"
         },
         "general": {
-            "model": "openai/gpt-6.1-luna#high"
+            "model": "openai/gpt-6.1-terra#medium"
         },
         "explore": {
             "model": "openai/gpt-6.1-terra"
         },
         "scout": {
-            "model": "openai/gpt-6.1-luna"
+            "model": "openai/gpt-6.1-terra#low"
         }
     },
     "experimental": {
