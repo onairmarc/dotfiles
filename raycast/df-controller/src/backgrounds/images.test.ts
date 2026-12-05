@@ -22,7 +22,7 @@ describe("background rotation", () => {
     });
 
     test("discovers the actual bundled backgrounds in filename order", async () => {
-        const directory = fileURLToPath(new URL("../../../backgrounds/", import.meta.url));
+        const directory = fileURLToPath(new URL("../../../../backgrounds/", import.meta.url));
         const found = await listImages(directory);
         expect(found.length).toBeGreaterThan(0);
         expect(found).toEqual([...found].sort());
@@ -30,7 +30,7 @@ describe("background rotation", () => {
     });
 
     test("reports a directory without images", async () => {
-        const directory = fileURLToPath(new URL("../src/", import.meta.url));
+        const directory = fileURLToPath(new URL(".", import.meta.url));
         expect(listImages(directory)).rejects.toThrow("No supported images found");
     });
 });

@@ -1,6 +1,6 @@
 import {MenuBarExtra} from "@raycast/api";
 import {useEffect, useState} from "react";
-import {readKeyMode, type KeyMode} from "./function-key-mode";
+import {readKeyMode, type KeyMode} from "./function_key_mode";
 
 export default function FunctionKeyStatus() {
     const [mode, setMode] = useState<KeyMode>("unknown");

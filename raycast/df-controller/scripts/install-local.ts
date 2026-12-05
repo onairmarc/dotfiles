@@ -1,3 +1,7 @@
+import {generateEntrypoints} from "./generate-entrypoints";
+
+await generateEntrypoints(import.meta.dir + "/..");
+
 const development = Bun.spawn(["./node_modules/.bin/ray", "develop", "--non-interactive"], {
     cwd: import.meta.dir + "/..",
     stdout: "pipe",

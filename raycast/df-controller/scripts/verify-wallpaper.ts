@@ -4,7 +4,7 @@ import {execFileSync} from "node:child_process";
 import {basename} from "node:path";
 import {fileURLToPath} from "node:url";
 import {macBackgroundCommands} from "../../../provision/lib/mac_background.ts";
-import {listImages} from "../src/images.ts";
+import {listImages} from "../src/backgrounds/images.ts";
 
 interface Desktop {
     image: string;

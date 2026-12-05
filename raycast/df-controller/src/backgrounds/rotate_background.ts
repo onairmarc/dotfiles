@@ -3,7 +3,7 @@ import {execFile} from "node:child_process";
 import {homedir} from "node:os";
 import {basename, join, resolve} from "node:path";
 import {promisify} from "node:util";
-import {macBackgroundCommands} from "../../../provision/lib/mac_background.ts";
+import {macBackgroundCommands} from "../../../../provision/lib/mac_background.ts";
 import {listImages, selectImage} from "./images";
 
 const execute = promisify(execFile);

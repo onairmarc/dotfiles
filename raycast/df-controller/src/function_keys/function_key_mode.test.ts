@@ -1,5 +1,5 @@
 import {describe, expect, test} from "bun:test";
-import {readKeyMode, toggleKeyMode} from "./function-key-mode";
+import {readKeyMode, toggleKeyMode} from "./function_key_mode";
 
 describe("function key mode", () => {
     test("reads standard function keys and special keys", async () => {

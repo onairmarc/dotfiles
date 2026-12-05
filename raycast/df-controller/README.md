@@ -62,6 +62,10 @@ scheduled refreshes. The indicator reads the macOS setting without changing it.
 
 ## Development
 
+Raycast requires command entry points at the root of `src/`. The installer, `bun run dev`, and `bun run build` generate these Git-ignored files from
+the command names in `package.json`. Keep each command implementation in a concern directory such as `src/backgrounds/` or `src/function_keys/`,
+with a filename matching its command name. Generation fails if an implementation is missing or duplicated, or if it would overwrite a hand-written entry point.
+
 Keep this extension inside the dotfiles checkout: it imports `provision/lib/mac_background.ts`. Raycast bundles that shared module during the build.
 Run `bun run install-local` after source changes to refresh the local extension. It starts development mode only until Raycast imports the initial build. Use
 `bun run dev` to keep the watcher running while editing. `bun run build` writes a validation build to `dist/` without updating the local extension.

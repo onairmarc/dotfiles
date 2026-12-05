@@ -1,11 +1,11 @@
 import {launchCommand, LaunchType, showHUD} from "@raycast/api";
-import {toggleKeyMode} from "./function-key-mode";
+import {toggleKeyMode} from "./function_key_mode";
 
 export default async function ToggleFunctionKeys(): Promise<void> {
     try {
         const mode = await toggleKeyMode();
         try {
-            await launchCommand({name: "function-key-status", type: LaunchType.Background});
+            await launchCommand({name: "function_key_status", type: LaunchType.Background});
         } catch (error) {
             console.error("Could not refresh function key status", error);
         }

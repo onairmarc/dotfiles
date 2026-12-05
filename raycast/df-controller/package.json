@@ -15,25 +15,25 @@
     "private": true,
     "commands": [
         {
-            "name": "next-background",
+            "name": "next_background",
             "title": "Next Background",
             "description": "Set the next image in filename order on every desktop, stretched to fill.",
             "mode": "no-view"
         },
         {
-            "name": "previous-background",
+            "name": "previous_background",
             "title": "Previous Background",
             "description": "Set the previous image in filename order on every desktop, stretched to fill.",
             "mode": "no-view"
         },
         {
-            "name": "toggle-function-keys",
+            "name": "toggle_function_keys",
             "title": "Toggle Function Keys",
             "description": "Switch between standard function keys and special keys.",
             "mode": "no-view"
         },
         {
-            "name": "function-key-status",
+            "name": "function_key_status",
             "title": "Function Key Status",
             "description": "Show whether standard function keys or special keys are active.",
             "mode": "menu-bar",
@@ -50,11 +50,11 @@
         }
     ],
     "scripts": {
-        "dev": "ray develop",
-        "build": "ray build -e dist -o dist",
+        "dev": "bun scripts/generate-entrypoints.ts && ray develop",
+        "build": "bun scripts/generate-entrypoints.ts && ray build -e dist -o dist",
         "install-local": "bun scripts/install-local.ts",
         "typecheck": "tsc --noEmit",
-        "test": "bun test src",
+        "test": "bun test src scripts",
         "test:wallpaper": "bun scripts/verify-wallpaper.ts"
     },
     "dependencies": {
