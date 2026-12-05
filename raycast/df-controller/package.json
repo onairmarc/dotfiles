@@ -27,6 +27,12 @@
             "mode": "no-view"
         },
         {
+            "name": "toggle-function-keys",
+            "title": "Toggle Function Keys",
+            "description": "Switch between standard function keys and special keys.",
+            "mode": "no-view"
+        },
+        {
             "name": "function-key-status",
             "title": "Function Key Status",
             "description": "Show whether standard function keys or special keys are active.",

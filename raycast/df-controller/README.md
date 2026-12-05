@@ -1,6 +1,6 @@
 # DF Controller for Raycast
 
-DF Controller brings dotfiles controls into Raycast. This local macOS extension has wallpaper commands and a function key status indicator.
+DF Controller brings dotfiles controls into Raycast. This local macOS extension has wallpaper commands and function key controls.
 Assign hotkeys to change wallpaper without opening a picker.
 
 ## Install locally
@@ -34,6 +34,8 @@ For manual installation:
 5. Run either command. If macOS asks, allow Raycast to control **System Events**. This permission is under
    **System Settings → Privacy & Security → Automation**.
 6. Run **Function Key Status** in Raycast to add the indicator to the menu bar. If background refresh is disabled, enable it in the command's settings.
+7. To use **Toggle Function Keys**, remove the existing ⌘⇧Space shortcut from Toggle Fn, then assign it to **Toggle Function Keys** in Raycast settings.
+   Raycast doesn't expose an API to assign global shortcuts automatically.
 
 This is a local, unpublished extension. No Raycast team subscription or Store publication is needed. `private: true` prevents npm publication;
 local installation is what keeps it out of the Raycast Store.
@@ -53,9 +55,10 @@ The image and stretch setting are applied together through Apple's `NSWorkspace`
 
 ## Function key status
 
+On macOS 26 or later, **Toggle Function Keys** switches between standard function keys and special keys and requests an immediate indicator refresh.
 The menu bar shows **F1** when standard function keys are enabled, **Media** when special keys are enabled, and **?** if the setting can't be read.
 Click the indicator to refresh it and see the full status. Raycast also refreshes it in the background at a 10-second interval, though macOS may delay
-scheduled refreshes. The indicator reads the macOS setting and doesn't change it or alter the existing Raycast shortcut.
+scheduled refreshes. The indicator reads the macOS setting without changing it.
 
 ## Development
 
