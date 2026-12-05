@@ -2,7 +2,7 @@ import {join} from "node:path";
 import {dotfilesRoot} from "../lib/platform.ts";
 import {run, runAssert} from "../lib/shell.ts";
 
-const directory = join(dotfilesRoot(), "raycast", "desktop-background");
+const directory = join(dotfilesRoot(), "raycast", "df-controller");
 const node = run(["node", "-p", "process.versions.node"]);
 const [major, minor] = node.stdout.trim().split(".").map(Number);
 

@@ -1,12 +1,17 @@
 {
     "$schema": "https://www.raycast.com/schemas/extension.json",
+    "license": "proprietary",
     "name": "dotfiles-desktop-background",
-    "title": "Dotfiles Backgrounds",
-    "description": "Rotate through local dotfiles desktop backgrounds with keyboard shortcuts.",
+    "title": "DF Controller",
+    "description": "Control dotfiles features from Raycast.",
     "icon": "icon.png",
     "author": "marcbeinder",
-    "platforms": ["macOS"],
-    "categories": ["System"],
+    "platforms": [
+        "macOS"
+    ],
+    "categories": [
+        "System"
+    ],
     "private": true,
     "commands": [
         {
@@ -20,6 +25,13 @@
             "title": "Previous Background",
             "description": "Set the previous image in filename order on every desktop, stretched to fill.",
             "mode": "no-view"
+        },
+        {
+            "name": "function-key-status",
+            "title": "Function Key Status",
+            "description": "Show whether standard function keys or special keys are active.",
+            "mode": "menu-bar",
+            "interval": "10s"
         }
     ],
     "preferences": [

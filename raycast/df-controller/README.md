@@ -1,6 +1,7 @@
-# Dotfiles backgrounds for Raycast
+# DF Controller for Raycast
 
-Local macOS extension with two commands: **Next Background** and **Previous Background**. Assign hotkeys to change wallpaper without opening a picker.
+DF Controller brings dotfiles controls into Raycast. This local macOS extension has wallpaper commands and a function key status indicator.
+Assign hotkeys to change wallpaper without opening a picker.
 
 ## Install locally
 
@@ -27,11 +28,12 @@ For manual installation:
    ```
 
 3. Wait for the initial development build to finish. The commands remain available after the process exits.
-4. Open **Raycast Settings → Extensions → Dotfiles Backgrounds** and assign hotkeys, for example:
+4. Open **Raycast Settings → Extensions → DF Controller** and assign hotkeys, for example:
    - **Next Background:** ⌃⌥⌘→
    - **Previous Background:** ⌃⌥⌘←
 5. Run either command. If macOS asks, allow Raycast to control **System Events**. This permission is under
    **System Settings → Privacy & Security → Automation**.
+6. Run **Function Key Status** in Raycast to add the indicator to the menu bar. If background refresh is disabled, enable it in the command's settings.
 
 This is a local, unpublished extension. No Raycast team subscription or Store publication is needed. `private: true` prevents npm publication;
 local installation is what keeps it out of the Raycast Store.
@@ -48,6 +50,12 @@ local installation is what keeps it out of the Raycast Store.
 - Shows a short confirmation or error message. No browser, image picker, or background timer is involved.
 
 The image and stretch setting are applied together through Apple's `NSWorkspace` API, then read back to verify the change.
+
+## Function key status
+
+The menu bar shows **F1** when standard function keys are enabled, **Media** when special keys are enabled, and **?** if the setting can't be read.
+Click the indicator to refresh it and see the full status. Raycast also refreshes it in the background at a 10-second interval, though macOS may delay
+scheduled refreshes. The indicator reads the macOS setting and doesn't change it or alter the existing Raycast shortcut.
 
 ## Development
 

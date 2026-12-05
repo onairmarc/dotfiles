@@ -193,6 +193,7 @@ copies them to the correct JetBrains IDE config directories.
 
 ## Raycast backgrounds
 
-The [local Raycast extension](raycast/desktop-background/README.md) adds **Next Background** and **Previous Background** commands for macOS.
+The [DF Controller Raycast extension](raycast/df-controller/README.md) adds dotfiles controls for macOS, including **Next Background** and
+**Previous Background**.
 `bash install.sh` registers and refreshes it from source during the scripts phase. Assign hotkeys in Raycast to rotate through `backgrounds/`, using the same
 stretch-to-fill settings as provisioning. To register or update only the extension, run `bun provision/scripts/raycast_backgrounds.ts` from the repository root.

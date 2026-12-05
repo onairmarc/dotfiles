@@ -1,4 +1,4 @@
-const development = Bun.spawn([process.execPath, "run", "dev", "--", "--non-interactive"], {
+const development = Bun.spawn(["./node_modules/.bin/ray", "develop", "--non-interactive"], {
     cwd: import.meta.dir + "/..",
     stdout: "pipe",
     stderr: "pipe",
@@ -38,5 +38,5 @@ clearTimeout(timeout);
 await development.exited;
 
 if (!built) {
-    throw new Error("Raycast did not register the local desktop-background extension");
+    throw new Error("Raycast did not register the local DF Controller extension");
 }
