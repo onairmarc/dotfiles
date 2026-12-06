@@ -94,11 +94,11 @@ This step runs after all behavioral slices are complete and all tests pass. Stat
 files on this branch for data-structure, state-representation, and control-flow simplifications, implement the accepted fixes, and ensure all tests pass."
 
 The **second-to-last step** of every plan must load `fragility-audit` with the `skill` tool, then run its `--verify-changes` mode after `change-audit`. Follow
-`~/.agents/skills/fragility-commons/verification-contract.md`. Never invoke the skill as an OpenCode, shell, or slash command. If it finds an eligible proved issue, remediate it
-in the current verification sub-plan, run the focused tests, and re-verify until clean. Do not create or request another remediation plan.
+`~/.agents/skills/fragility-commons/verification-contract.md`. Never invoke the skill as an OpenCode, shell, or slash command. If it finds an eligible proved issue,
+remediate it in the current verification sub-plan, run the focused tests, and re-verify until clean. Do not create or request another remediation plan.
 
 When the plan's Pre-flight found an already-installed, already-configured Qlty CLI, each behavioral slice that owns a baseline smell must run
-`qlty smells --all <affected paths>` after its repository-native tests. The final verification step must also run `qlty smells --all` from the repository root, compare
+`qlty smells <affected paths>` after its repository-native tests. The final verification step must also run `qlty smells --all` from the repository root, compare
 the result with the baseline, and remediate every assigned baseline smell. Do not include a Qlty step when the prerequisites were unavailable.
 
 The **final step** of every plan must hand plan-directory deletion to the agent running `plan-execute`, because plans are throwaway scaffolding (see
