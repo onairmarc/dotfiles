@@ -41,7 +41,7 @@ const SKILLS: SkillInstall[] = [
     },
     {
         repository: "JuliusBrussee/caveman",
-        enabled: false
+        enabled: true
     },
     {
         repository: "coreyhaines31/makerskills",

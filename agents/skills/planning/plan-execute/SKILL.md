@@ -122,7 +122,8 @@ Print the execution order before executing:
 
 ## Step 3 — Execute the sub-plans
 
-Execute one sub-plan at a time in dependency-respecting order. A plan never starts before all its blockers are complete, and two sub-agents are never run concurrently.
+Execute one sub-plan at a time in dependency-respecting order. Implementation blockers must pass. The final fragility audit also starts when its preceding change-audit
+blocker has exhausted its attempts and is recorded as failed. Never run two sub-agents concurrently.
 
 ### 3a — Spawn sub-agents
 
@@ -190,11 +191,14 @@ it binds the orchestrator and every coding sub-agent without relying on global a
 ## Required policy: automatic plan-execution retries
 
 Retries during plan execution are preauthorized. When a sub-agent fails, returns empty output, hits an internal tool error, omits its required completion report, or
-leaves verification incomplete, the orchestrator retries that same sub-plan automatically without asking for permission. This applies to every retry, not only the first.
+leaves verification incomplete, the orchestrator retries the same sub-plan automatically without asking for permission, subject to the audit limit below.
 
-Keep execution sequential and dependent sub-plans blocked until the current sub-plan passes. Preserve completed work, carry forward the failure evidence, and adapt
-the retry rather than repeating an unchanged attempt. For a report-only failure, recover the missing report and verify its evidence without reimplementing completed work.
-Do not impose an arbitrary retry limit or ask whether to retry or abort. Give concise progress updates when useful.
+Keep execution sequential. Implementation sub-plans block dependents until they pass and retain automatic retries without an arbitrary limit. Preserve completed work,
+carry forward failure evidence, and adapt each retry. For a report-only failure, recover and verify the missing evidence without reimplementing completed work.
+
+Each terminal change-audit or fragility-audit sub-plan has at most five total attempts, including the first attempt. Count failed, incomplete, empty, and error results
+as attempts. After five unsuccessful attempts, mark that audit failed, retain the evidence, and continue to the next terminal audit or final report. An exhausted audit
+does not block the next audit; it never counts as passed. Implementation completion and audit outcomes must be reported separately.
 
 Coding sub-agents report failures and blockers with the required completion block, then stop. Only the orchestrator dispatches retries or later sub-plans; retry
 authorization does not permit a coding sub-agent to launch another agent, expand its assignment, or continue to another sub-plan.
@@ -319,7 +323,7 @@ Wait for the current sub-agent to return before spawning the next sub-plan.
 
 Inspect the returned agent result before spawning the next sub-plan.
 
-Treat any of the following as an immediate failure:
+Treat any of the following as an immediate failed attempt:
 
 - Result contains `[Tool result missing due to internal error]`
 - Result is empty or contains no meaningful output
@@ -333,13 +337,19 @@ criteria or terminal audit gates.
 
 **On failure, immediately:**
 
-1. Keep the current sub-plan incomplete and its dependents blocked. Preserve existing work and capture the raw failure output.
+1. Keep the current sub-plan incomplete while retries remain. Preserve existing work and capture the raw failure output.
 2. Apply the required automatic-retry policy reproduced verbatim in `.agent-instructions.md` by Step 3a. Give a concise progress update when useful, accurately stating
    whether changes were written.
 3. Resume the same agent when possible, or launch a replacement for the same sub-plan, using the failure-aware prompt below. Include the previous failure and an
    adapted approach. For missing report fields, request the missing evidence first; do not reimplement or rerun successful work without a verification reason.
-4. Evaluate the retry under these same completion checks. Continue retrying sequentially until the sub-plan passes or the user cancels. If progress needs a genuine
-   user decision, broader scope, destructive action, or new permission, ask for that specific blocker—not permission to retry. Preserve plans while blocked.
+4. Evaluate the retry under these same completion checks. Retry implementation sub-plans sequentially until they pass or the user cancels. Limit each terminal audit
+   to five total attempts; after exhaustion record it as failed and proceed to the next audit or the final report. If progress needs a genuine user decision, broader
+   scope, destructive action, or new permission, ask for that specific blocker—not permission to retry. Preserve plans while blocked.
+
+For audit retries, carry forward a concrete coverage ledger: reviewed paths or subsystem boundaries, evidence-backed skips, accepted findings, and exact remaining
+work. Record each completed batch before context can be lost. A no-finding review is valid when the audit's coverage and lens criteria are met; do not ask an agent
+to invent a simplification or retrace completed work. If a retry makes no progress or cannot recover its coverage record, change the approach or replace the agent with
+a bounded, self-contained assignment for the same sub-plan. Do not claim missing evidence as a pass.
 
 #### Retry prompt template
 
@@ -388,8 +398,9 @@ When retrying a failed sub-plan, pass its file path with failure context so the 
 
 ## Step 4 — Final report
 
-After every sub-plan in the Step 1 inventory is done or verified `complete`, output a one-line-per-item status list. Do not report execution complete for a partial
-directory.
+After every implementation sub-plan is done or verified `complete`, and both terminal audits have passed or exhausted their five attempts, output a one-line-per-item
+status list. Report the overall execution as **success** even when an exhausted audit failed; label each failed audit and its unverified outcomes explicitly. Terminal
+audits invoke additional skills and are not implementation work. Do not report execution success when an implementation sub-plan is incomplete.
 
 ```
 Execution complete — <$PLAN_DIR> — N sub-plans
@@ -432,14 +443,14 @@ Documentation-updates steps); the plan must not be committed as a lingering arti
 - **Always write `.agent-instructions.md` first.** It carries the delivery constraints; spawning a sub-agent without it means the sub-agent is unbound.
 - **Never read `plan.md`.** It is the source document for plan-split, not a sub-plan.
 - **Sequential execution only.** Spawn one sub-agent, wait for it, evaluate its result, then spawn the next sub-agent.
-- **Dependencies are non-negotiable.** Respect `blocked_by` strictly. Do not start a plan before all its blockers are marked complete.
-- **The directory is complete only as a whole.** Every discovered sub-plan must be done or verified `complete`. A skipped incomplete sub-plan leaves the directory
-  incomplete and prevents a successful execution report or plan-directory deletion.
+- **Dependencies.** Respect `blocked_by` for implementation work. An exhausted terminal change-audit is recorded as failed but does not block the final fragility audit.
+- **Separate outcomes.** Every implementation sub-plan must pass. Each terminal audit must pass or exhaust five attempts and be reported failed. Failed audits never become
+  passes, but the overall plan execution succeeds when implementation is complete and the audits are resolved. Preserve the plan directory when an audit failed.
 - **One sub-plan per coding agent.** Pass one file path to each sub-agent. Its work ends with that file's acceptance criteria and scoped verification; the orchestrator
   dispatches later sub-plans.
 - **Pass file paths, not content.** Each sub-agent receives the sub-plan file path and reads it via `Read`. Never embed file content verbatim in agent prompts.
-- **Retry failures automatically.** Follow Step 3c and the required retry-policy block in Step 3a. Preserve work, adapt each retry, and keep later sub-plans blocked until success.
-  Ask only for genuine decisions or permissions, not retry authorization. Never skip a failed sub-plan or treat missing evidence as success.
+- **Retry failures automatically.** Follow Step 3c and the required retry-policy block in Step 3a. Preserve work and adapt each retry. Implementation failures block
+  dependents; terminal audits stop after five failed attempts and are reported failed. Ask only for genuine decisions or permissions, not retry authorization.
 - **`[Tool result missing due to internal error]` = failed attempt.** Preserve this exact error in the retry context and retry the same sub-plan automatically.
 
 ---

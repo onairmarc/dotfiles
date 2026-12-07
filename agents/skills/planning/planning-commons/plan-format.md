@@ -90,6 +90,8 @@ Each step must be:
 
 The **third-to-last step** of every plan must run a change-audit pass on the branch. Load the `change-audit` skill with the `skill` tool
 (`~/.agents/skills/change-audit/SKILL.md`) to audit every file changed on the branch for materially useful simplifications and implement accepted fixes.
+Account for each changed file and allow an evidence-backed skip when no material candidate exists. Require full impact tracing for accepted edits, not speculative
+recursive tracing to justify a no-finding review; applicable repository instructions still govern.
 This step runs after all behavioral slices are complete and all tests pass. State it explicitly, e.g.: "Load `change-audit` with the `skill` tool. Audit all changed
 files on this branch for data-structure, state-representation, and control-flow simplifications, implement the accepted fixes, and ensure all tests pass."
 

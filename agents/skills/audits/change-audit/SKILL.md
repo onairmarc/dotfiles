@@ -32,6 +32,10 @@ From the changed-file list, inventory every affected subsystem.
 Read [`audit-commons/inventory.md`](../audit-commons/inventory.md) for the subsystem fields, status values, and scratchpad structure. Scope ownership boundaries to the
 changed files, but read unchanged neighbors for context.
 
+Account for each changed file, with a reason for files skipped as non-source. Review changed source for material candidates; a file with no candidate is complete.
+Record reviewed paths and skip reasons as work proceeds so a retry can resume without guessing. The full impact trace in Step 5 applies before editing an accepted
+candidate; a no-finding review does not require speculative recursive tracing. Follow any stricter repository instructions that apply.
+
 # 2. Run bounded subsystem reviews
 
 Read [`audit-commons/worker-brief.md`](../audit-commons/worker-brief.md) for dispatch rules, the worker brief, and the output schema.
@@ -45,6 +49,9 @@ Read [`audit-commons/validation.md`](../audit-commons/validation.md) and follow 
 
 Read [`audit-commons/workflow-lenses.md`](../audit-commons/workflow-lenses.md). Apply each required lens once for every changed subsystem and record its result as a
 recommendation or explicit skip.
+
+Evaluate each lens against the changed behavior and available evidence. An evidence-backed skip completes a lens when no material candidate emerges. Investigate a
+concrete risk or proposed edit as far as needed to establish its impact; do not invent findings or demand proof of unrelated behavior.
 
 # 4. Audit the audit
 

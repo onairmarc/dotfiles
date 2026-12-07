@@ -112,6 +112,7 @@ slice. Anything that _can_ live inside the first slice must.
 **1. Change-audit sub-plan:** create the second-to-last sub-plan before plan-directory cleanup as the change-audit gate. It is blocked by every behavioral sub-plan and
 blocks the final fragility-verification sub-plan. It invokes `change-audit` (`~/.agents/skills/change-audit/SKILL.md`) to audit every file changed on the branch for
 materially useful simplifications, implement every accepted fix, and confirm all scoped tests pass after those fixes.
+Use the change-audit coverage and skip contract from `planning-commons/plan-format.md`: preserve evidence-backed skips and avoid adding speculative tracing requirements.
 
 **2. Fragility-verification sub-plan:** create the final sub-plan before plan-directory cleanup as the fragility-verification gate. It is blocked only by the
 change-audit sub-plan and blocks nothing except plan deletion. It loads `fragility-audit` with the `skill` tool and runs its `--verify-changes` mode, following
