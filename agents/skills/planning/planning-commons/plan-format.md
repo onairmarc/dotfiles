@@ -95,7 +95,7 @@ recursive tracing to justify a no-finding review; applicable repository instruct
 This step runs after all behavioral slices are complete and all tests pass. State it explicitly, e.g.: "Load `change-audit` with the `skill` tool. Audit all changed
 files on this branch for data-structure, state-representation, and control-flow simplifications, implement the accepted fixes, and ensure all tests pass."
 
-The **second-to-last step** of every plan must load `fragility-audit` with the `skill` tool, then run its `--verify-changes` mode after `change-audit`. Follow
+The **second-to-last step** of every plan must load `fragility-verify-changes` with the `skill` tool after `change-audit`. Follow
 `~/.agents/skills/fragility-commons/verification-contract.md`. Never invoke the skill as an OpenCode, shell, or slash command. If it finds an eligible proved issue,
 remediate it in the current verification sub-plan, run the focused tests, and re-verify until clean. Do not create or request another remediation plan.
 

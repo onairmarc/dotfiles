@@ -99,7 +99,7 @@ Guiding principles are the heart of the northstar. The `feature-planning` skill 
 is only useful if it is specific enough to cause a real plan to fail.
 
 When a product needs specific failure or recovery behavior, capture it in an applicable guiding principle. `feature-planning` carries that requirement into its
-`fragility-audit` skill handoff; a northstar does not itself prove code failure paths.
+`fragility-plan-audit` skill handoff; a northstar does not itself prove code failure paths.
 
 Ask in a **single `question` call**:
 

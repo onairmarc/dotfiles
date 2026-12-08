@@ -164,7 +164,7 @@ Hold the plan's remaining work against `~/.agents/skills/delivery-constraints/SK
 
 For plans that change executable behavior, verify every finding in `## Fragility audit report` against the current code. Mark a finding complete only when the required
 handling behavior and focused failure-path tests exist. When changed code invalidates the report's proof, changes a required call path, or adds a directly relevant
-error boundary, load `fragility-audit` with the `skill` tool and re-run its change-scoped `--audit-only` mode. Supply the requested outcome, acceptance criteria,
+error boundary, load `fragility-plan-audit` with the `skill` tool and run its change-scoped audit. Supply the requested outcome, acceptance criteria,
 remaining behavior changes, affected paths or symbols, and required call paths. Update the report and remaining steps from the validated result; do not preserve stale evidence.
 
 ### Lens I — Qlty code-smell drift (conditional)

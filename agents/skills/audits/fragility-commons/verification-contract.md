@@ -1,8 +1,8 @@
 # Fragility verification contract
 
-After all behavioral slices and `change-audit` fixes pass their scoped tests, load `fragility-audit` with the `skill` tool and run its `--verify-changes` mode over
+After all behavioral slices pass and `change-audit` passes or exhausts its execution attempts, load `fragility-verify-changes` with the `skill` tool over
 every branch change and directly affected call path. Never invoke it through OpenCode, a shell command, or a slash command.
-Supply the requested outcome, acceptance criteria, implemented changes, and relevant call paths. Apply the change-scoped relevance gate in `proof-contract.md`;
+Supply the requested outcome, acceptance criteria, implemented changes, and relevant call paths. Apply the change-scoped relevance gate in `change-relevance.md`;
 inspection of a caller or callee does not make an unrelated pre-existing failure eligible for remediation.
 
 The verification confirms:

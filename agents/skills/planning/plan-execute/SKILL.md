@@ -33,7 +33,7 @@ when your branch check shows main is checked out — and verified with the repos
 ## Fragility contracts
 
 Under the indexed fragility contracts, confirm the execution set ends with the `change-audit` skill
-followed by the `fragility-audit` skill in `--verify-changes` mode. The final verification sub-plan must remediate accepted findings, run focused tests, and re-verify
+followed by the `fragility-verify-changes` skill. The final verification sub-plan must remediate accepted findings, run focused tests, and re-verify
 until clean; it must not create another plan. Do not delete the plan directory after a failed final verification.
 
 ## Qlty code-smell reduction
@@ -61,7 +61,7 @@ filename lists from its `## Dependencies` section, empty when `none`), and `cont
 
 Every discovered sub-plan belongs to the execution set. Do not select one file from it or silently omit a discovered sub-plan.
 
-Verify the final two sub-plans load the `change-audit` skill, then load the `fragility-audit` skill and run its `--verify-changes` mode. Verify the latter remediates
+Verify the final two sub-plans load the `change-audit` skill, then load the `fragility-verify-changes` skill. Verify the latter remediates
 accepted findings in the same sub-plan, runs focused tests, re-verifies until clean, and does not create another plan. Stop and report a malformed plan set when either
 gate is missing, ordered incorrectly, or lacks its required acceptance criteria.
 
@@ -196,7 +196,7 @@ leaves verification incomplete, the orchestrator retries the same sub-plan autom
 Keep execution sequential. Implementation sub-plans block dependents until they pass and retain automatic retries without an arbitrary limit. Preserve completed work,
 carry forward failure evidence, and adapt each retry. For a report-only failure, recover and verify the missing evidence without reimplementing completed work.
 
-Each terminal change-audit or fragility-audit sub-plan has at most five total attempts, including the first attempt. Count failed, incomplete, empty, and error results
+Each terminal change-audit or fragility-verify-changes sub-plan has at most five total attempts, including the first attempt. Count failed, incomplete, empty, and error results
 as attempts. After five unsuccessful attempts, mark that audit failed, retain the evidence, and continue to the next terminal audit or final report. An exhausted audit
 does not block the next audit; it never counts as passed. Implementation completion and audit outcomes must be reported separately.
 
@@ -213,7 +213,7 @@ planning cycle:
 ```markdown
 ## Fragility verification
 
-When this sub-plan runs `fragility-audit --verify-changes`, apply the change-scoped relevance gate in `fragility-commons/proof-contract.md`. For every accepted finding,
+When this sub-plan runs `fragility-verify-changes`, apply the change-scoped relevance gate in `fragility-commons/change-relevance.md`. For every accepted finding,
 make the smallest correct code and test change, run the focused tests, and repeat verification until no eligible proved finding remains. Do not create, request, or hand off
 to a new remediation plan, and do not invoke `feature-planning`, `plan-review`, `plan-resync`, or `plan-split`. Stop before plan deletion only if remediation needs a user
 decision; ask that decision directly.
@@ -328,12 +328,13 @@ Treat any of the following as an immediate failed attempt:
 - Result contains `[Tool result missing due to internal error]`
 - Result is empty or contains no meaningful output
 - Result explicitly reports an error, exception, or states it could not proceed
-- Agent appears to have taken no action (no files created, no changes described)
+- Agent provides no evidence of work. A no-finding audit with complete coverage, explicit skips, required verification, and a completion report is valid even when no
+  files changed.
 - Result omits the required `RESULT`, `FILES`, or `TESTS` block, reports a result other than `done`, or reports failed or unrun required tests
 
 For a reported success, compare `FILES` with the current `git diff --name-only` output and the sub-plan's expected changed files. Stop if the agent reports a changed file
-that is absent, or reports `none` for a sub-plan that requires a code or documentation change. This is a completion check, not a replacement for the sub-plan's acceptance
-criteria or terminal audit gates.
+that is absent, or reports `none` for a sub-plan that requires a code or documentation change. A terminal audit with no accepted findings may report `none` when its
+coverage and verification evidence is complete. This check does not replace the sub-plan's acceptance criteria or terminal audit gates.
 
 **On failure, immediately:**
 

@@ -16,13 +16,3 @@ For dependencies and frameworks, read the installed source. If source is unavail
 
 Complexity can cause fragility. Assess the smallest simplification that removes contradictory state, duplicated branching, unclear ownership, or lost propagation.
 Keep the existing shape when simplification does not make failure behavior clearer and safer.
-
-## Relevance to a planned change
-
-When an audit supports a plan or verifies its implementation, a proved failure is eligible for remediation only if the planned change introduces or worsens it,
-it blocks an acceptance criterion, or fixing it is necessary to implement the requested change safely. Record the specific causal link for each accepted finding.
-Reading a caller, dependency, or neighboring code to prove a chain does not make its unrelated failures eligible. Exclude proved pre-existing failures that do not
-meet this test from the plan and its verification gate; surface one separately only when it needs an immediate user decision.
-
-For a standalone fragility audit requested by the user, the requested audit scope defines eligibility instead. A remediation plan produced from that audit may
-address its validated findings.

@@ -36,12 +36,18 @@ Account for each changed file, with a reason for files skipped as non-source. Re
 Record reviewed paths and skip reasons as work proceeds so a retry can resume without guessing. The full impact trace in Step 5 applies before editing an accepted
 candidate; a no-finding review does not require speculative recursive tracing. Follow any stricter repository instructions that apply.
 
+An eligible finding originates in source already changed on the branch. Reading unchanged code does not make it eligible for a finding. Before accepting a fix, identify
+the smallest complete set of edits and tests needed to implement that finding safely. An unchanged file may be edited only for those supporting changes.
+Inspecting or editing a supporting file does not bring the rest of that file, its callers, or its subsystem into audit scope. Do not add cleanup, refactoring, or
+independent findings discovered through a supporting edit. Do not chain supporting edits into independently motivated changes. Reject or narrow a proposed
+simplification if it requires a cascading refactor or work beyond its bounded implementation and verification.
+
 # 2. Run bounded subsystem reviews
 
 Read [`audit-commons/worker-brief.md`](../audit-commons/worker-brief.md) for dispatch rules, the worker brief, and the output schema.
 
-**Scope qualifier — prepend to each worker's brief:** "Focus on the changed files. Read unchanged neighboring files for context, but only recommend changes to code that
-was already modified on this branch."
+**Scope qualifier — prepend to each worker's brief:** "Find candidates in branch-changed source only. Read unchanged files for context. Identify the minimum supporting
+edits and tests needed for each candidate; supporting files do not become new audit scope. Reject candidates that require cascading refactors or unrelated work."
 
 # 3. Validate and synthesize
 
@@ -85,6 +91,6 @@ The audit is complete only when:
 - every changed subsystem has been reviewed;
 - every subsystem has a recommendation with an applied fix or explicit skip;
 - every finding has complete evidence, scope, risk, and validation fields;
-- duplicates and weak abstractions have been removed;
+- accepted in-scope duplicates and weak abstractions have been addressed without cascading work;
 - priorities and dependencies are internally consistent;
 - all tests and static analysis pass.

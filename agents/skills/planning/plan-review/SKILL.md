@@ -139,7 +139,7 @@ Hold the plan against `~/.agents/skills/delivery-constraints/SKILL.md`. Every fi
 
 Follow `~/.agents/skills/fragility-commons/review-contract.md` in full. For a plan that changes executable behavior, verify the embedded report, each finding's proof
 and relevance, the selected simplification or explicit rejection, target error behavior, focused tests, and final verification gate. If the report is absent, load
-`fragility-audit` with the `skill` tool and obtain its change-scoped `--audit-only` handoff. Supply the goal, acceptance criteria, planned behavior changes, affected
+`fragility-plan-audit` with the `skill` tool and obtain its change-scoped handoff. Supply the goal, acceptance criteria, planned behavior changes, affected
 paths or symbols, and call paths needed for proof. Resolve an unclear boundary before auditing. Do not invoke it as a command.
 
 ### Lens G — Qlty code-smell reduction (conditional)

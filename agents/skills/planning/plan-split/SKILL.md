@@ -115,7 +115,7 @@ materially useful simplifications, implement every accepted fix, and confirm all
 Use the change-audit coverage and skip contract from `planning-commons/plan-format.md`: preserve evidence-backed skips and avoid adding speculative tracing requirements.
 
 **2. Fragility-verification sub-plan:** create the final sub-plan before plan-directory cleanup as the fragility-verification gate. It is blocked only by the
-change-audit sub-plan and blocks nothing except plan deletion. It loads `fragility-audit` with the `skill` tool and runs its `--verify-changes` mode, following
+change-audit sub-plan and blocks nothing except plan deletion. It loads `fragility-verify-changes` with the `skill` tool, following
 `~/.agents/skills/fragility-commons/verification-contract.md`. Carry the requested outcome and acceptance criteria into this sub-plan. If verification finds an eligible
 proved issue, remediate it within this sub-plan, run the focused tests, and re-verify until clean. Do not create or request another plan. Stop before plan deletion only
 when remediation needs a user decision.

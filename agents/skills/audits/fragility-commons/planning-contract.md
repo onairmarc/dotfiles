@@ -1,6 +1,6 @@
 # Fragility planning contract
 
-Apply the relevance gate in `proof-contract.md` to findings for a requested change. For every accepted finding, a plan must define the remediation before
+Apply the relevance gate in `change-relevance.md` to findings for a requested change. For every accepted finding, a plan must define the remediation before
 implementation begins:
 
 - Concrete files, types, methods, interfaces, and control flow to change.
