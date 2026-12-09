@@ -1,5 +1,9 @@
 # Global Agent Instructions
 
+## Policy overrides
+
+The user may explicitly override a policy for the current task. Follow the policy unless the user grants that specific override; never override a policy on your own.
+
 ## Git Worktrees
 
 **Never use git worktrees.** Do not create them, do not delegate work into them, and do not launch agents with
