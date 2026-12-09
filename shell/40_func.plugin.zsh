@@ -250,13 +250,28 @@ is_linux() {
 }
 
 install() {
-  if [ -f "package.json" ]; then
-    bun install --frozen-lockfile || bun install
-  fi
+    local fresh_flag=false
 
-  if [ -f "composer.json" ]; then
-    composer install --ignore-platform-reqs
-  fi
+    # Check for --clean flag
+    for arg in "$@"; do
+        if [ "$arg" = "--fresh" ]; then
+            fresh_flag=true
+            break
+        fi
+    done
+
+    if [ "$fresh_flag" = true ]; then
+        echo -e "${COL_GREEN}Cleaning before install...${COL_RESET}"
+        rmd
+      fi
+
+    if [ -f "package.json" ]; then
+        bun install --frozen-lockfile || bun install
+    fi
+
+    if [ -f "composer.json" ]; then
+        composer install --ignore-platform-reqs
+    fi
 }
 
 loc() {
