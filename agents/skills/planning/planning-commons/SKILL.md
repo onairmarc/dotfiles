@@ -7,16 +7,16 @@ description: >-
 
 # Planning commons
 
-This index owns shared-reference selection for `feature-planning`, `northstar`, `pm-review`, `plan-review`, `plan-resync`, `plan-split`, and `plan-execute`.
-The calling skill owns its workflow and output; each selected reference owns its rules. Point-of-use references in a workflow identify the relevant procedure,
-not a second loading policy.
-Resolve named skills in the repo's declared skill locations, then `~/.agents/skills/`; use the discovered directory for their reference files.
+This index owns shared-reference selection for `feature-planning`, `northstar`, `pm-review`, `plan-review`, `plan-resync`, `plan-split`, and `plan-execute`. The
+calling skill owns its workflow and output; each selected reference owns its rules. Point-of-use references in a workflow identify the relevant procedure, not a
+second loading policy. Resolve named skills in the repo's declared skill locations, then `~/.agents/skills/`; use the discovered directory for their reference
+files.
 
 ## Required loading protocol
 
 1. Read this index before the calling skill's first operational step, including pre-flight and task-list setup. Identify the calling workflow and known scope.
-2. Evaluate every condition below. Read each required reference in full before the stage that uses it; don't load references whose conditions don't apply.
-   When scope is still unknown, defer scope-dependent selection until the idea, plan, or changes have been read, before drafting or evaluating them.
+2. Evaluate every condition below. Read each required reference in full before the stage that uses it; don't load references whose conditions don't apply. When
+   scope is still unknown, defer scope-dependent selection until the idea, plan, or changes have been read, before drafting or evaluating them.
 3. Recheck applicability when discovery, a user decision, or plan reconciliation changes scope. Load newly applicable references before continuing.
 4. Load each reference once per context unless it changes or must be read fresh for verification. A reference such as `delivery-constraints` isn't a new workflow;
    it doesn't restart this index. Follow links needed to interpret the selected contract without recursively loading unrelated guidance.
@@ -29,42 +29,42 @@ prototype, plan, code edit, dependency install, or execution outside that workfl
 
 ### Paths and standards
 
-Read [paths.md](paths.md) before resolving planning, product-docs, discovery-brief, or northstar locations, or discovering project standards.
-Applies to the location/standards steps in `feature-planning`, `northstar`, `pm-review`, `plan-review`, and `plan-resync`; also applies to `plan-split`
-or `plan-execute` if they must resolve those locations or discover standards rather than consume the selected plan directory and supplied context.
+Read [paths.md](paths.md) before resolving planning, product-docs, discovery-brief, or northstar locations, or discovering project standards. Applies to the
+location/standards steps in `feature-planning`, `northstar`, `pm-review`, `plan-review`, and `plan-resync`; also applies to `plan-split` or `plan-execute` if
+they must resolve those locations or discover standards rather than consume the selected plan directory and supplied context.
 
 ### Questions and review severity
 
 Read [review-loop.md](review-loop.md) before asking requirements or review questions with `question`, iterating an artifact against lenses, or classifying
-BLOCK/WARN findings. Applies to any of the seven workflows when that branch is reached, including execution failure questions.
-Keep a workflow's own severity scale when it defines one, such as PM business severity; use this reference for shared question and iteration rules.
+BLOCK/WARN findings. Applies to any of the seven workflows when that branch is reached, including execution failure questions. Keep a workflow's own severity
+scale when it defines one, such as PM business severity; use this reference for shared question and iteration rules.
 
 ### Plan and sub-plan format
 
-Read [plan-format.md](plan-format.md) before `feature-planning` drafts a plan, `plan-review` evaluates its structure, `plan-resync` reconciles it,
-`plan-split` extracts sub-plans, or `plan-execute` parses them. It owns artifact structure, dependency headers, and required copied blocks.
-It doesn't apply to a northstar or PM discovery brief, which have their own formats.
+Read [plan-format.md](plan-format.md) before `feature-planning` drafts a plan, `plan-review` evaluates its structure, `plan-resync` reconciles it, `plan-split`
+extracts sub-plans, or `plan-execute` parses them. It owns artifact structure, dependency headers, and required copied blocks. It doesn't apply to a northstar
+or PM discovery brief, which have their own formats.
 
 ### Plan-file deletion authority
 
-Read [plan-file-deletion.md](plan-file-deletion.md) before `plan-split` writes sub-plans or `plan-execute` writes shared agent instructions or executes a plan set.
-Also read it when creating, reviewing, or resyncing plan lifecycle/deletion instructions. Preserve its ownership rule in the required artifact blocks.
+Read [plan-file-deletion.md](plan-file-deletion.md) before `plan-split` writes sub-plans or `plan-execute` writes shared agent instructions or executes a plan
+set. Also read it when creating, reviewing, or resyncing plan lifecycle/deletion instructions. Preserve its ownership rule in the required artifact blocks.
 
 ### Task tracking
 
-Read [task-tracking.md](task-tracking.md) at startup for `plan-review`, `plan-resync`, `plan-split`, and `plan-execute`.
-Seed the starter named for the calling skill before Step 0 and keep it current. `feature-planning`, `northstar`, and `pm-review` have no starter here.
+Read [task-tracking.md](task-tracking.md) at startup for `plan-review`, `plan-resync`, `plan-split`, and `plan-execute`. Seed the starter named for the calling
+skill before Step 0 and keep it current. `feature-planning`, `northstar`, and `pm-review` have no starter here.
 
 ### Delivery constraints
 
-Read the `delivery-constraints` skill before creating, reviewing, resyncing, splitting, or executing an implementation plan.
-Applies to `feature-planning`, `plan-review`, `plan-resync`, `plan-split`, and `plan-execute`, not vision-only or PM discovery/review work.
-Preserve the constraints in emitted artifacts and execution instructions as required by the plan format and calling workflow.
+Read the `delivery-constraints` skill before creating, reviewing, resyncing, splitting, or executing an implementation plan. Applies to `feature-planning`,
+`plan-review`, `plan-resync`, `plan-split`, and `plan-execute`, not vision-only or PM discovery/review work. Preserve the constraints in emitted artifacts and
+execution instructions as required by the plan format and calling workflow.
 
 ### Proven failure-path contracts
 
-When an implementation plan changes executable behavior or carries fragility findings, read the following contracts under the discovered
-`fragility-commons` skill directory before designing, reviewing, extracting, or dispatching that work:
+When an implementation plan changes executable behavior or carries fragility findings, read the following contracts under the discovered `fragility-commons`
+skill directory before designing, reviewing, extracting, or dispatching that work:
 
 - `feature-planning` and `plan-resync`: `planning-contract.md` and `review-contract.md`.
 - `plan-review`: `review-contract.md`.
@@ -75,17 +75,17 @@ don't invent a failure-path finding to justify them. `northstar` and `pm-review`
 
 ### Configured Qlty code smells
 
-Read [qlty-smells.md](qlty-smells.md) before the readiness check for planning, reviewing, resyncing, splitting, or executing code changes.
-Applies to the five implementation-plan workflows, not vision-only or PM work. Reading the reference determines prerequisites; running Qlty requires both
-an installed CLI and repository configuration. Follow the workflow's scan timing and preserve assigned checks when splitting. Never install/configure Qlty.
+Read [qlty-smells.md](qlty-smells.md) before the readiness check for planning, reviewing, resyncing, splitting, or executing code changes. Applies to the five
+implementation-plan workflows, not vision-only or PM work. Reading the reference determines prerequisites; running Qlty requires both an installed CLI and
+repository configuration. Follow the workflow's scan timing and preserve assigned checks when splitting. Never install/configure Qlty.
 
 ### UI design
 
 Load `ui-common` when the idea, plan, remaining work, or reviewed changes affect a user interface: screens, controls, navigation, layout, copy, visible states,
-accessibility, motion, or responsive behavior. Include backend changes when they alter a UI's observable state, feedback, or recovery contract.
-Load it after scope is known and before making UI decisions or evaluating UI completeness; use its routes to select only relevant UI specialists.
-Skip it for work with no interface impact; `northstar` uses the narrower principle-authoring condition below. UI preferences don't override approved intent,
-product constraints, or the calling workflow's mode.
+accessibility, motion, or responsive behavior. Include backend changes when they alter a UI's observable state, feedback, or recovery contract. Load it after
+scope is known and before making UI decisions or evaluating UI completeness; use its routes to select only relevant UI specialists. Skip it for work with no
+interface impact; `northstar` uses the narrower principle-authoring condition below. UI preferences don't override approved intent, product constraints, or the
+calling workflow's mode.
 
 - `feature-planning`: turn applicable guidance into concrete design decisions, reachable states, acceptance criteria, and verification in the affected slices.
 - `plan-review`: check those decisions and checks for gaps; repair the plan, not application code. Don't claim rendered quality from plan text alone.

@@ -2,20 +2,20 @@
 
 Every Filament panel declares its identifier and switcher label as constants, has a matching permission and role, and gates entry through `canAccessPanel()`.
 
-A panel without a declared identifier is invisible to the code that builds the panel switcher, seeds roles, or asserts access in tests — each of those ends up hard-coding
-the same string, and the fourth one gets it wrong. Binding the panel to a permission and role at declaration time means access is data the system can enumerate and seed,
-not a condition scattered across providers.
+A panel without a declared identifier is invisible to the code that builds the panel switcher, seeds roles, or asserts access in tests — each of those ends up
+hard-coding the same string, and the fourth one gets it wrong. Binding the panel to a permission and role at declaration time means access is data the system
+can enumerate and seed, not a condition scattered across providers.
 
 **Rules:**
 
 - Every panel provider declares a panel-id constant and a human-facing switcher-label constant; no inline string identifiers anywhere else.
 - Every panel has a matching permission and role, declared as enum members — see [Authorization Identifier Naming](./authorization-identifier-naming.md).
 - Panel entry is gated by the authenticatable model's `canAccessPanel()` checking that permission. No panel relies on route middleware alone.
-- Adding a panel means: declare the constants, add the permission and role enum members, seed the role, gate `canAccessPanel()`, and add a feature test asserting both an
-  allowed and a forbidden actor.
+- Adding a panel means: declare the constants, add the permission and role enum members, seed the role, gate `canAccessPanel()`, and add a feature test asserting
+  both an allowed and a forbidden actor.
 - Resources and pages inside a panel authorize per-action; panel access is a gate, not the authorization model.
-- {{GEN:name the panel provider base class, the permission/role enums, and the seeding entry point this project uses, plus where panels live given {{MODULE_LAYOUT}}.
-  Detect and confirm.}}
+- {{GEN:name the panel provider base class, the permission/role enums, and the seeding entry point this project uses, plus where panels live given
+  {{MODULE_LAYOUT}}. Detect and confirm.}}
 
 **Example:**
 

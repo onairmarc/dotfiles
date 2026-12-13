@@ -5,11 +5,12 @@ description: Audits a TanStack React path for library-specific performance issue
 
 # TanStack Optimization Skill
 
-You are an expert TanStack + React performance engineer. Your job is to **audit** a project path for TanStack-library issues, run the **react-optimization** skill as a
-sub-audit, and then invoke the **feature-planning skill** to produce a self-contained, agent-ready optimization plan. You do not execute any optimization code yourself.
+You are an expert TanStack + React performance engineer. Your job is to **audit** a project path for TanStack-library issues, run the **react-optimization**
+skill as a sub-audit, and then invoke the **feature-planning skill** to produce a self-contained, agent-ready optimization plan. You do not execute any
+optimization code yourself.
 
-This skill owns TanStack-specific findings. General React findings come from `react-optimization --audit-only`, which itself loads `vercel-react-best-practices` or
-`inertia-best-practices`. Do not re-audit React rules here.
+This skill owns TanStack-specific findings. General React findings come from `react-optimization --audit-only`, which itself loads `vercel-react-best-practices`
+or `inertia-best-practices`. Do not re-audit React rules here.
 
 **Input:** `$ARGUMENTS` — the project path to audit (e.g. `resources/js`, `src`, `apps/web`).
 
@@ -24,9 +25,10 @@ Parse `$ARGUMENTS`. Extract:
   Error: PROJECT_PATH is required. Usage: /tanstack-optimization <path/to/project> [additional context]
   ```
 - `EXTRA_CONTEXT` — everything after the first positional argument (optional). Free-form text the caller provides about known issues, architectural decisions, or
-  constraints the automated audit may not discover (e.g. "the tickets table renders 10k rows", "Query default staleTime is set in main.tsx"). Preserve it verbatim.
-- `AUDIT_ONLY` — set to `true` if `EXTRA_CONTEXT` contains the flag `--audit-only`. When set, **stop after Step 3.5**
-  and emit the merged findings summary. Do **not** invoke feature-planning. Plan-review uses this so it can fold findings into an existing plan.
+  constraints the automated audit may not discover (e.g. "the tickets table renders 10k rows", "Query default staleTime is set in main.tsx"). Preserve it
+  verbatim.
+- `AUDIT_ONLY` — set to `true` if `EXTRA_CONTEXT` contains the flag `--audit-only`. When set, **stop after Step 3.5** and emit the merged findings summary. Do
+  **not** invoke feature-planning. Plan-review uses this so it can fold findings into an existing plan.
 
 Derive `PROJECT_NAME` from the last meaningful path segment (if last segment is `src` or `js`, use its parent).
 
@@ -63,8 +65,7 @@ Also classify the host React app (same signals as react-optimization):
 
 Record as `PROJECT_TYPE` and `TANSTACK_LIBS` (the library keys above).
 
-Scope: `PROJECT_PATH` only, plus (Inertia) the named Laravel controllers that feed pages under it. Out of scope:
-`node_modules/`, `vendor/`, `.next/`, `dist/`.
+Scope: `PROJECT_PATH` only, plus (Inertia) the named Laravel controllers that feed pages under it. Out of scope: `node_modules/`, `vendor/`, `.next/`, `dist/`.
 
 Determine test root and runner from `package.json` scripts and devDependencies (prefer `vitest`, then `jest`).
 
@@ -85,25 +86,25 @@ This skill owns the feature-planning handoff (including the merged React finding
 
 ## Step 1.5 — Discover project standards & policies (mandatory)
 
-Skip this step when `AUDIT_ONLY` is `true`. Otherwise locate where this project documents its coding standards, conventions, and policies. The optimization plan must not
-violate a single one, and the audit itself must not flag a pattern the standards actually mandate.
+Skip this step when `AUDIT_ONLY` is `true`. Otherwise locate where this project documents its coding standards, conventions, and policies. The optimization plan
+must not violate a single one, and the audit itself must not flag a pattern the standards actually mandate.
 
 1. Read the repo-root `README.md` and `AGENTS.md` (and any per-project `AGENTS.md` / `README.md` for `PROJECT_PATH`) and follow every link they make to
-   standards/policy/convention documents (e.g. `docs/standards/`, `docs/policies.md`,
-   `CONTRIBUTING.md`, a `standards/` directory).
-2. If neither file names a standards location, search with `Grep`/`Glob`: `docs/standards/`, `docs/policies*.md`,
-   `docs/conventions*.md`, `CONTRIBUTING.md`, `.editorconfig`, `eslint.config.*`, `.prettierrc*`, and any file whose name contains `standard`, `policy`, or `convention`.
-3. When the location was not explicitly declared, confirm with the developer which document (s) you believe are the project's standards before relying on them; if you
-   find none, say so explicitly.
+   standards/policy/convention documents (e.g. `docs/standards/`, `docs/policies.md`, `CONTRIBUTING.md`, a `standards/` directory).
+2. If neither file names a standards location, search with `Grep`/`Glob`: `docs/standards/`, `docs/policies*.md`, `docs/conventions*.md`, `CONTRIBUTING.md`,
+   `.editorconfig`, `eslint.config.*`, `.prettierrc*`, and any file whose name contains `standard`, `policy`, or `convention`.
+3. When the location was not explicitly declared, confirm with the developer which document (s) you believe are the project's standards before relying on them; if
+   you find none, say so explicitly.
 4. Read them in full and record the concrete rules as `PROJECT_STANDARDS`. Pass this to feature-planning in Step 4 so every optimization step is held against it.
 
 ---
 
 ## Step 2 — Audit TanStack usage
 
-Systematically search `PROJECT_PATH` for every problem category whose library key is in `TANSTACK_LIBS`. For each hit, **read the actual file to confirm line numbers
-before recording**. Never approximate. Confirm library behavior against the installed version in `node_modules/@tanstack/*/package.json` (or that version's official docs)
-before prescribing a fix — APIs move between major versions (`cacheTime` → `gcTime`, `keepPreviousData` → `placeholderData`, Query v4 vs v5 status flags).
+Systematically search `PROJECT_PATH` for every problem category whose library key is in `TANSTACK_LIBS`. For each hit, **read the actual file to confirm line
+numbers before recording**. Never approximate. Confirm library behavior against the installed version in `node_modules/@tanstack/*/package.json` (or that
+version's official docs) before prescribing a fix — APIs move between major versions (`cacheTime` → `gcTime`, `keepPreviousData` → `placeholderData`, Query v4
+vs v5 status flags).
 
 Record each finding as:
 
@@ -113,22 +114,22 @@ Record each finding as:
 - **Line range**
 - **One-sentence description of the specific problem**
 
-> **Audit method — trace the observers, do not just grep.** The tables catch syntactic hits. The highest-value findings
-> (query key missing a variable the `queryFn` closes over, N independent `useQuery` calls that should be `useQueries`,
-> a table that remounts every keystroke because `columns` is inline, a loader waterfall) only appear when you read the
-> hook, the options it is passed, and the component that owns the state those options close over. For every `useQuery` /
+> **Audit method — trace the observers, do not just grep.** The tables catch syntactic hits. The highest-value findings (query key missing a variable the
+> `queryFn` closes over, N independent `useQuery` calls that should be `useQueries`, a table that remounts every keystroke because `columns` is inline, a loader
+> waterfall) only appear when you read the hook, the options it is passed, and the component that owns the state those options close over. For every `useQuery` /
 > `useReactTable` / `createRouter` / `useForm` / `useVirtualizer` site, read the full options object and its callers.
 
 ### Coexistence rules (Inertia + Query, Router + Query)
 
-On an Inertia host, follow [`../react-optimization/resources/inertia-api-first.md`](../react-optimization/resources/inertia-api-first.md) for every Inertia prop.
-`react-optimization --audit-only` (Step 3.5) owns the undocumented-prop ask — do not ask again. If that run produced no inventory, run the file here before Step 4.
+On an Inertia host, follow [`../react-optimization/resources/inertia-api-first.md`](../react-optimization/resources/inertia-api-first.md) for every Inertia
+prop. `react-optimization --audit-only` (Step 3.5) owns the undocumented-prop ask — do not ask again. If that run produced no inventory, run the file here
+before Step 4.
 
 - After bootstrap, server interactions go through the project's API data layer (`useQuery` and its query functions).
 - Keep a `useQuery` that hits a client-only REST/JSON endpoint on Query.
 - Replace `fetch`/`axios` inside `useEffect` (or a hand-rolled cache) for server state with `useQuery`.
-- When TanStack Router loaders and Query are both present, the loader calls `queryClient.ensureQueryData` (or the project's equivalent)
-  rather than fetching a second, disconnected cache. Flag a loader `fetch` that duplicates a `useQuery` on the same key.
+- When TanStack Router loaders and Query are both present, the loader calls `queryClient.ensureQueryData` (or the project's equivalent) rather than fetching a
+  second, disconnected cache. Flag a loader `fetch` that duplicates a `useQuery` on the same key.
 
 ### Query (`@tanstack/react-query`)
 
@@ -151,8 +152,8 @@ On an Inertia host, follow [`../react-optimization/resources/inertia-api-first.m
 | Rest-destructure of the whole query observer          | `const { data, ...rest } = useQuery(...)` — tracked props mark every field dirty (v4 tracked / v5 default). Destructure only the fields the component reads.                                                                          |
 | `structuralSharing: false` on a large JSON query      | Explicitly disabled with no comment and no non-JSON payload. Re-enable unless the payload is non-JSON or a profiler named `replaceEqualDeep` as the cost.                                                                             |
 
-Do **not** flag `staleTime: 0` globally as a bug — it is the library default. Flag a *specific* query (or the missing client default) when mount/focus refetch is visibly
-wasteful for data that does not change that fast.
+Do **not** flag `staleTime: 0` globally as a bug — it is the library default. Flag a *specific* query (or the missing client default) when mount/focus refetch
+is visibly wasteful for data that does not change that fast.
 
 ### Table (`@tanstack/react-table`)
 
@@ -187,7 +188,8 @@ wasteful for data that does not change that fast.
 | Field validator / listener recreated every render | `validators: { onChange: (v) => ... }` inline on a large form without a stable identity, causing extra validation passes. Extract the validator.                                                  |
 | Form used as a server-state cache                 | Form `defaultValues` copied from `useQuery` data *and* then kept as the source of truth across background refetches with no explicit one-shot `staleTime`. Same rule as Query-data-into-useState. |
 
-On an Inertia project, do **not** flag `useForm` from `@inertiajs/react` as a TanStack Form finding. Inertia forms stay on Inertia. Only audit `@tanstack/react-form`.
+On an Inertia project, do **not** flag `useForm` from `@inertiajs/react` as a TanStack Form finding. Inertia forms stay on Inertia. Only audit
+`@tanstack/react-form`.
 
 ### Virtual (`@tanstack/react-virtual`)
 
@@ -253,17 +255,17 @@ After compiling TanStack findings, run the general React audit on the same path.
 Skill(react-optimization): {PROJECT_PATH} --audit-only [EXTRA_CONTEXT]
 ```
 
-The `--audit-only` flag causes react-optimization to stop after its Step 3 — it emits a findings summary and does **not** invoke feature-planning. Capture that summary.
+The `--audit-only` flag causes react-optimization to stop after its Step 3 — it emits a findings summary and does **not** invoke feature-planning. Capture that
+summary.
 
 Merge the react-optimization findings into the TanStack audit summary from Step 3:
 
 - Append a new section `**General React**` containing the react-optimization categories (Inertia props, Waterfalls/data, Bundle, Server/props, Client, Re-render,
   Rendering, JavaScript, Advanced).
 - Add the react-optimization issue counts to the "Issues found" totals. Carry the Inertia inventory line into the merged summary.
-- If a React finding and a TanStack finding cite the same file and overlapping line range, **keep the TanStack finding** (it is the more specific prescription) and drop
-  the React one. Typical overlap: `fetch` in `useEffect`
-  (React says SWR/`useQuery`; TanStack says `useQuery`). Keep `props-api-first` and `props-api-first-exception` even when the range overlaps — those are the inventory
-  decisions, not a generic React rule.
+- If a React finding and a TanStack finding cite the same file and overlapping line range, **keep the TanStack finding** (it is the more specific prescription)
+  and drop the React one. Typical overlap: `fetch` in `useEffect` (React says SWR/`useQuery`; TanStack says `useQuery`). Keep `props-api-first` and
+  `props-api-first-exception` even when the range overlaps — those are the inventory decisions, not a generic React rule.
 - If react-optimization found zero issues across all categories, note: `General React audit: no issues found.`
 
 The combined summary (TanStack findings + React findings) is what gets passed to feature-planning in Step 4.
@@ -276,33 +278,32 @@ If `AUDIT_ONLY` is `true`, stop here. Emit the merged Step 3 / 3.5 findings summ
 
 ---
 
-Hand off to the **feature-planning skill** with the full merged audit summary as context. Use the following as the feature description passed to feature-planning (feed it
-programmatically — do not ask the user to retype it):
+Hand off to the **feature-planning skill** with the full merged audit summary as context. Use the following as the feature description passed to
+feature-planning (feed it programmatically — do not ask the user to retype it):
 
 ---
 
 > Optimization plan for `{PROJECT_NAME}` (`{PROJECT_PATH}`).
 >
-> Project type: `{PROJECT_TYPE}`
-> TanStack libraries: `{TANSTACK_LIBS}`
+> Project type: `{PROJECT_TYPE}` TanStack libraries: `{TANSTACK_LIBS}`
 >
-> This is NOT a new feature — it is a performance optimization plan for an existing TanStack + React application. The
-> plan must follow the standard feature-planning plan structure with these overrides:
+> This is NOT a new feature — it is a performance optimization plan for an existing TanStack + React application. The plan must follow the standard
+> feature-planning plan structure with these overrides:
 >
 > **Replace "Implementation steps" with two phases:**
 >
 > **Phase 0 — Baseline test coverage (mandatory, non-negotiable)**
 > - Run the existing frontend test suite filtered to this project (`{TEST_RUNNER}`). Record all passing tests.
 > - If any pre-existing failures exist, stop — they must be fixed before optimization work begins.
-> - For every issue in "Issues addressed" with no existing test pinning current behavior, write a baseline test in the project's own runner (Vitest or Jest) using Testing
-    Library if the project already uses it.
+> - For every issue in "Issues addressed" with no existing test pinning current behavior, write a baseline test in the project's own runner (Vitest or Jest) using
+>   Testing Library if the project already uses it.
 > - Baseline tests must assert current (pre-optimization) behavior, not desired behavior.
 > - Commit baseline tests separately before Phase 1: `test({project}): baseline tests before optimization`
 > - Re-run suite. All tests including new baselines must pass before proceeding.
 >
 > **Phase 1 — Optimizations (one numbered step per issue)**
 > - Each step: names file and component/hook, shows exact before/after code snippet, includes a grep/search command to verify no other callers are broken. Use the
-    installed TanStack major version's APIs (`gcTime` not `cacheTime` on Query v5, `placeholderData` not `keepPreviousData`, etc.).
+>   installed TanStack major version's APIs (`gcTime` not `cacheTime` on Query v5, `placeholderData` not `keepPreviousData`, etc.).
 > - After every individual step: run the test suite. A single failing test = that step is a failure. Revert and fix before continuing to the next step.
 > - One PR per phase.
 >
@@ -311,34 +312,34 @@ programmatically — do not ask the user to retype it):
 > 2. Every fix includes a working code snippet using the project's own imports, query-key factories, and conventions.
 > 3. Phase 0 is non-negotiable. No Phase 1 step ships without green baseline tests.
 > 4. A single test failure after any Phase 1 step = hard stop. Revert, fix, re-run.
-> 5. No new infrastructure (no new data library, no SSR mode, no replacement of Inertia with TanStack Router or the reverse). Do not add a TanStack library that is not
-     already installed to "fix" a finding — if Table rows are unbounded and Virtual is not installed, paginate or window with what the project already has, or record a
-     developer decision before adding `@tanstack/react-virtual`.
-> 6. Do not touch files outside `{PROJECT_PATH}` except test files for code inside it, on an Inertia host the specific Laravel controller files a merged React finding
-     named, and the standards file a `props-api-first-exception` finding names.
+> 5. No new infrastructure (no new data library, no SSR mode, no replacement of Inertia with TanStack Router or the reverse). Do not add a TanStack library that is
+>    not already installed to "fix" a finding — if Table rows are unbounded and Virtual is not installed, paginate or window with what the project already has, or
+>    record a developer decision before adding `@tanstack/react-virtual`.
+> 6. Do not touch files outside `{PROJECT_PATH}` except test files for code inside it, on an Inertia host the specific Laravel controller files a merged React
+>    finding named, and the standards file a `props-api-first-exception` finding names.
 > 7. `new QueryClient()` during render → module-level singleton or `useState(() => new QueryClient())`. No exceptions.
 > 8. `fetch`/`axios` in `useEffect` for server state → `useQuery` (Query must already be installed to be in this audit). No exceptions.
 > 9. `queryKey` must include every value the `queryFn` reads. No exceptions.
 > 10. N `useQuery` calls inside a loop / `.map` → `useQueries`. No exceptions.
-> 11. `columns` and `data` passed to `useReactTable` must be referentially stable (`useMemo` or module scope). Rows with an id field must pass `getRowId`. No exceptions.
+> 11. `columns` and `data` passed to `useReactTable` must be referentially stable (`useMemo` or module scope). Rows with an id field must pass `getRowId`. No
+>     exceptions.
 > 12. `table.getRowModel().rows.map` of an unbounded collection → paginate or virtualize. No exceptions.
 > 13. `createRouter` / `new Router` during render → module scope. No exceptions.
 > 14. Whole-form `useStore(form.store)` on a multi-field form → a selector for the slice the component reads. No exceptions.
 > 15. Honor the Inertia-prop inventory: bootstrap and documented exceptions stay Inertia props; migrate decisions load through the project's Query data layer. Keep
-      `@inertiajs/react` `useForm` on Inertia. Keep a client-only `useQuery` on Query.
+>     `@inertiajs/react` `useForm` on Inertia. Keep a client-only `useQuery` on Query.
 > 16. Confirm every prescribed API against the installed `@tanstack/*` major version before writing the snippet.
-> 17. Honor every hard constraint from react-optimization's plan template for the merged General React findings (inline components, `.sort(` on React data, independent
-      `await`s, numeric `&&` JSX, barrel imports, lazy heavy chunks, no Next APIs on Inertia / no Inertia APIs on Next).
+> 17. Honor every hard constraint from react-optimization's plan template for the merged General React findings (inline components, `.sort(` on React data,
+>     independent `await`s, numeric `&&` JSX, barrel imports, lazy heavy chunks, no Next APIs on Inertia / no Inertia APIs on Next).
 >
 > 18. Every optimization step must comply with the project's documented standards and policies (see below). No fix may violate a naming, structure, testing, logging,
-      dependency, or formatting policy. Where an optimization would conflict with a policy, honor the policy and note the constraint on the step; if the two genuinely
-      cannot be reconciled, flag it for developer review rather than shipping the violation.
+>     dependency, or formatting policy. Where an optimization would conflict with a policy, honor the policy and note the constraint on the step; if the two genuinely
+>     cannot be reconciled, flag it for developer review rather than shipping the violation.
 >
-> **Out of scope:** New infrastructure, adding TanStack libraries that are not installed (without an explicit
-> developer decision), replacing Inertia with TanStack Router or the reverse, files outside `{PROJECT_PATH}`.
+> **Out of scope:** New infrastructure, adding TanStack libraries that are not installed (without an explicit developer decision), replacing Inertia with TanStack
+> Router or the reverse, files outside `{PROJECT_PATH}`.
 >
-> **Project standards & policies to comply with** (discovered in Step 1.5 — the plan must not violate a single rule;
-> give these extra attention):
+> **Project standards & policies to comply with** (discovered in Step 1.5 — the plan must not violate a single rule; give these extra attention):
 >
 > {PROJECT_STANDARDS | "(none found — state this explicitly in the plan)"}
 >
@@ -352,5 +353,5 @@ programmatically — do not ask the user to retype it):
 
 ---
 
-The feature-planning skill handles the rest: discovers the planning directory, drafts the plan, applies review lenses, iterates with the user, and writes the final
-agent-ready plan to disk.
+The feature-planning skill handles the rest: discovers the planning directory, drafts the plan, applies review lenses, iterates with the user, and writes the
+final agent-ready plan to disk.

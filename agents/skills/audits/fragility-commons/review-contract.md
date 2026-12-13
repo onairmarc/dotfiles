@@ -11,5 +11,5 @@ Treat every failed check below as a BLOCK:
 - A planned test covers only the happy path or asserts no behavior for the proved failure.
 - A claim is speculative rather than proved under [`proof-contract.md`](proof-contract.md).
 
-For a plan that did not originate in the `fragility-audit` skill, require a `fragility-plan-audit` handoff before finalizing it whenever the plan changes executable
-behavior. Supply the requested outcome, acceptance criteria, planned changes, affected paths or symbols, and required call paths.
+For a plan that did not originate in the `fragility-audit` skill, require a `fragility-plan-audit` handoff before finalizing it whenever the plan changes
+executable behavior. Supply the requested outcome, acceptance criteria, planned changes, affected paths or symbols, and required call paths.

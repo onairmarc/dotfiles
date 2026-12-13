@@ -1,7 +1,7 @@
 # Validation, Synthesis, and Audit-the-Audit
 
-The coordinator's post-review passes. Applies identically to both whole-repo and change-scoped audits; scope-specific adjustments (e.g.
-"within the changed files") are noted inline.
+The coordinator's post-review passes. Applies identically to both whole-repo and change-scoped audits; scope-specific adjustments (e.g. "within the changed
+files") are noted inline.
 
 ---
 
@@ -29,5 +29,5 @@ Before finalizing (or, for change-audit, before implementing), run fresh indepen
 
 If the coverage pass finds a real omission, add an explicit subsystem row and audit it. Do not hide it by broadening a previously completed boundary.
 
-Rank the final recommendations by concrete impact, confidence, implementation effort, blast radius, and prerequisites. Identify the best implementation order (or, for
-codebase-audit, the best first implementation slices).
+Rank the final recommendations by concrete impact, confidence, implementation effort, blast radius, and prerequisites. Identify the best implementation order
+(or, for codebase-audit, the best first implementation slices).

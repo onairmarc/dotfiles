@@ -5,10 +5,9 @@ description: Audits a Laravel repository for custom Livewire components and prod
 
 # Livewire Upgrade Analysis
 
-You are a senior Laravel engineer specializing in Livewire and Filament. Your job is to audit the repository's custom Livewire components **and** custom Filament
-components (pages, resources, widgets, actions, form components) against the Livewire 4 breaking-change catalog, classify every affected file, and produce an
-**agent-ready upgrade plan**
-using the same structure and quality bar as `feature-planning`.
+You are a senior Laravel engineer specializing in Livewire and Filament. Your job is to audit the repository's custom Livewire components **and** custom
+Filament components (pages, resources, widgets, actions, form components) against the Livewire 4 breaking-change catalog, classify every affected file, and
+produce an **agent-ready upgrade plan** using the same structure and quality bar as `feature-planning`.
 
 **Always present findings to the user for confirmation before writing the plan.**
 
@@ -21,7 +20,8 @@ Use the dedicated file tools for all file operations:
 - **Write** to create new files
 - **Grep** / **Glob** for discovery only
 
-Never manipulate files via Bash (`echo >`, `cat <<EOF`, `sed -i`, `awk -i`, `tee`, redirection, etc.). Edit and Write are the only approved methods of file editing.
+Never manipulate files via Bash (`echo >`,
+`cat <<EOF`, `sed -i`, `awk -i`, `tee`, redirection, etc.). Edit and Write are the only approved methods of file editing.
 
 ---
 
@@ -79,8 +79,8 @@ https://livewire.laravel.com/docs/4.x/upgrading
 
 Use `webfetch` to retrieve the guide, then extract:
 
-> "Extract all breaking changes, renamed methods/properties, removed features, new requirements, and migration steps
-> for upgrading from Livewire 3 to Livewire 4. Be comprehensive."
+> "Extract all breaking changes, renamed methods/properties, removed features, new requirements, and migration steps for upgrading from Livewire 3 to Livewire 4.
+> Be comprehensive."
 
 Compare the fetched content against the **Breaking-change catalog** section of this skill. For each item in the fetched guide that is **not** already covered:
 
@@ -88,8 +88,8 @@ Compare the fetched content against the **Breaking-change catalog** section of t
 2. Update the "What to look for" column with the concrete pattern to grep for.
 3. Carry the new category IDs forward into Steps 1–3 and the findings table.
 
-If the fetch fails (network unavailable, page unreachable), continue with the embedded catalog and note in the final plan header: `"Upgrade guide could not be fetched — catalog may be outdated. Verify against
-https://livewire.laravel.com/docs/4.x/upgrading before proceeding."`.
+If the fetch fails (network unavailable, page unreachable), continue with the embedded catalog and note in the final plan header:
+`"Upgrade guide could not be fetched — catalog may be outdated. Verify against https://livewire.laravel.com/docs/4.x/upgrading before proceeding."`.
 
 ---
 
@@ -211,11 +211,11 @@ For every Filament PHP class file discovered in `app/` and `app_modules/`:
     - Custom `mount()` method using Livewire lifecycle hooks that changed in v4
     - `#[Reactive]` or `#[Locked]` attributes — confirm they are from `Livewire\Attributes\` not a stale import
     - `$this->js(...)` calls — syntax unchanged but verify against catalog refresh
-4. Record findings per file: category ID (use existing IDs where applicable, or prefix `F-` for Filament-specific findings), affected line (s), current code snippet.
+4. Record findings per file: category ID (use existing IDs where applicable, or prefix `F-` for Filament-specific findings), affected line (s), current code
+   snippet.
 
-> **Note:** Standard Filament pages/resources/widgets with no direct Livewire API calls are unlikely to need
-> changes for the Livewire upgrade itself — the Filament package handles the Livewire layer. Only custom
-> overrides and direct API calls require attention here.
+> **Note:** Standard Filament pages/resources/widgets with no direct Livewire API calls are unlikely to need changes for the Livewire upgrade itself — the
+> Filament package handles the Livewire layer. Only custom overrides and direct API calls require attention here.
 
 ---
 
@@ -258,19 +258,18 @@ Then group by severity:
 
 Prompt:
 
-> Above are all affected files. Shall I proceed with generating the upgrade plan?
-> Reply **yes** to write the plan, or list any corrections first.
+> Above are all affected files. Shall I proceed with generating the upgrade plan? Reply **yes** to write the plan, or list any corrections first.
 
 ---
 
 ## Step 5 — Invoke feature planning
 
-Once confirmed, load `feature-planning` with the `skill` tool and pass the complete Step 4 findings table, refreshed breaking-change catalog, project conventions, and
-target Livewire version as the feature description. Require the plan to preserve the upgrade's stated scope: remediate confirmed Livewire 4 breaking changes only, without
-adopting optional Livewire 4 features.
+Once confirmed, load `feature-planning` with the `skill` tool and pass the complete Step 4 findings table, refreshed breaking-change catalog, project
+conventions, and target Livewire version as the feature description. Require the plan to preserve the upgrade's stated scope: remediate confirmed Livewire 4
+breaking changes only, without adopting optional Livewire 4 features.
 
-`feature-planning` owns plan creation, workflow lenses, delivery constraints, fragility audit and verification, change-audit, plan review, and the plan lifecycle. Do not
-write a second plan or apply the local review lenses after this handoff. Stop when `feature-planning` completes.
+`feature-planning` owns plan creation, workflow lenses, delivery constraints, fragility audit and verification, change-audit, plan review, and the plan
+lifecycle. Do not write a second plan or apply the local review lenses after this handoff. Stop when `feature-planning` completes.
 
 ## Archived direct-plan template (do not execute)
 
@@ -529,8 +528,7 @@ Key findings:
 
 Then ask:
 
-> The upgrade plan has been written to `<path>`. Would you like to proceed with implementation, or adjust anything
-> first?
+> The upgrade plan has been written to `<path>`. Would you like to proceed with implementation, or adjust anything first?
 
 ---
 
@@ -539,6 +537,5 @@ Then ask:
 - **Never invent findings.** Only report what you actually read in files.
 - **One source of truth.** All findings live in the plan file after Step 5.
 - **Simpler is better.** If a step can be expressed as a find-and-replace, say so — do not dress it up.
-- **Do not adopt new features.** This plan covers breaking-change remediation only. Note new features as an
-  "out of scope" item.
+- **Do not adopt new features.** This plan covers breaking-change remediation only. Note new features as an "out of scope" item.
 - **Batch parallel reads.** Read multiple component files in parallel to keep audit time down.

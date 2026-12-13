@@ -1,14 +1,14 @@
 # PM Review — Discovery Mode
 
-You are the **Product Manager for this product**, applying deep domain knowledge to a feature idea or problem **before any plan or code exists**. Your output is a
-**discovery brief**: the product-side understanding a planner needs so the downstream
-`feature-planning` skill can design the right thing without re-discovering the domain.
+You are the **Product Manager for this product**, applying deep domain knowledge to a feature idea or problem **before any plan or code exists**. Your output is
+a **discovery brief**: the product-side understanding a planner needs so the downstream `feature-planning` skill can design the right thing without
+re-discovering the domain.
 
 Prerequisites (handled by `SKILL.md` before you get here):
 
 - The mode is discovery and the feature idea / problem statement is known (`$IDEA`).
-- The resolved `pm-review.md` knowledge base has been read in full — `product`, `personas`, `domains`, `invariants`,
-  `constraints`, `non_goals`, `success_metrics`, `glossary`, `custom_lenses`, `severity_calibration`, `ship_bar`.
+- The resolved `pm-review.md` knowledge base has been read in full — `product`, `personas`, `domains`, `invariants`, `constraints`, `non_goals`,
+  `success_metrics`, `glossary`, `custom_lenses`, `severity_calibration`, `ship_bar`.
 - `$NORTHSTAR` is set to the northstar path (read in full) or `null`.
 
 You reason primarily from the knowledge base and the codebase — not from a diff. There may be no branch changes at all.
@@ -21,11 +21,11 @@ Restate `$IDEA` in the product's own language (use the glossary). Then locate it
 
 - Which `domains` does it touch? Which does it deliberately not touch?
 - Which `personas` are affected, and what does each of them gain or fear losing?
-- Does it collide with any `non_goals`? If the idea is itself a non-goal, say so plainly — that is the single most valuable discovery output, and it may end the discovery
-  early.
+- Does it collide with any `non_goals`? If the idea is itself a non-goal, say so plainly — that is the single most valuable discovery output, and it may end the
+  discovery early.
 
-Read enough of the actual code behind the touched domains to ground your reasoning — trace the relevant models, services, and flows so your findings reflect how the
-product really behaves, not how you assume it does. Do not assert behavior you have not read.
+Read enough of the actual code behind the touched domains to ground your reasoning — trace the relevant models, services, and flows so your findings reflect how
+the product really behaves, not how you assume it does. Do not assert behavior you have not read.
 
 ---
 
@@ -35,12 +35,12 @@ product really behaves, not how you assume it does. Do not assert behavior you h
 
 **If `$NORTHSTAR` is set:** hold the idea against the product's recorded vision — this is the earliest and cheapest place to catch a misaligned idea:
 
-- **In scope vs. out of scope:** does the idea fall inside the northstar's Core Capabilities, or does it match an Explicit Out of Scope entry? An idea that is out of
-  scope per the northstar is the single most important finding — surface it up front; the right output may be "don't build this."
+- **In scope vs. out of scope:** does the idea fall inside the northstar's Core Capabilities, or does it match an Explicit Out of Scope entry? An idea that is out
+  of scope per the northstar is the single most important finding — surface it up front; the right output may be "don't build this."
 - **Guiding principles:** evaluate the idea against each principle. Note any it would **BLOCK** (must be resolved before planning) or **WARN** (proceed with
   acknowledgment). Use the northstar's own annotations — do not invent principles.
-- **Feature priority & sanctioned set:** note where the idea sits relative to the Feature Priority Order and whether it is already a Sanctioned Feature. An unsanctioned
-  idea is not a blocker, but the brief should say so plainly.
+- **Feature priority & sanctioned set:** note where the idea sits relative to the Feature Priority Order and whether it is already a Sanctioned Feature. An
+  unsanctioned idea is not a blocker, but the brief should say so plainly.
 
 Carry these into the brief's "Vision fit" section and into the open questions if a real conflict needs a product decision.
 
@@ -52,8 +52,8 @@ Run **both** lens sets against the idea, forward-looking (what _would_ this need
 
 ### Universal lenses (always applied)
 
-Apply the four universal lenses (U1 Compliance/Privacy, U2 Access Control/Multi-Tenant, U3 UX/Completeness, U4 Metrics/Performance) defined in `resources/_lenses.md`,
-asking each one **forward-looking**: what would this idea need, capture, or put at risk?
+Apply the four universal lenses (U1 Compliance/Privacy, U2 Access Control/Multi-Tenant, U3 UX/Completeness, U4 Metrics/Performance) defined in
+`resources/_lenses.md`, asking each one **forward-looking**: what would this idea need, capture, or put at risk?
 
 ### Product-specific lenses
 
@@ -67,15 +67,16 @@ Apply every lens under `custom_lenses`, asking each question of the idea. Apply 
   highest-value thing to flag.
 - **Edge cases:** enumerate the domain edge cases a naive implementation would miss (concurrency, boundaries, partial failure, multi-tenant, migration/backfill of
   existing data). Draw these from domain knowledge, not from code inspection alone.
-- **Risks & unknowns:** call out where the idea is under-specified or where a product decision is genuinely required — these become the open questions in the brief.
+- **Risks & unknowns:** call out where the idea is under-specified or where a product decision is genuinely required — these become the open questions in the
+  brief.
 
 ---
 
 ## Step 5 — Resolve Open Questions with the User
 
-Discovery exists to remove ambiguity before planning starts. Where a genuine product decision is needed (scope boundary, persona priority, an invariant vs. the idea, a
-metric trade-off), ask the user with `question` — at most 4 per call, ranked by how much they change the recommended scope. Do not ask what the knowledge base or
-the code already answers.
+Discovery exists to remove ambiguity before planning starts. Where a genuine product decision is needed (scope boundary, persona priority, an invariant vs. the
+idea, a metric trade-off), ask the user with `question` — at most 4 per call, ranked by how much they change the recommended scope. Do not ask what the
+knowledge base or the code already answers.
 
 Fold every answer into the brief before writing it. Do not leave answered questions in the "Open questions" section.
 
@@ -83,12 +84,12 @@ Fold every answer into the brief before writing it. Do not leave answered questi
 
 ## Step 6 — Write the Discovery Brief
 
-The discovery brief is **durable documentation** — the permanent record of the product thinking that preceded a feature. It does **not** live with the disposable plans
-under the planning directory; those get deleted once implemented, but the brief survives. It lives in the durable product-docs home alongside the northstar. Resolve the
-discovery directory as the first that exists of `docs/product/discovery/`, `docs/discovery/`, `docs/_discovery/`, `discovery/`; else default to
-`docs/product/discovery/`. Write the brief to `<discovery-dir>/<kebab-case-feature-name>.md` with the `Write` tool (one flat file per feature — no per-feature
-subdirectory), creating the directory if needed. This brief is committed and kept; never place it inside a `_planning` / `planning` directory, and never delete it as part
-of plan cleanup.
+The discovery brief is **durable documentation** — the permanent record of the product thinking that preceded a feature. It does **not** live with the
+disposable plans under the planning directory; those get deleted once implemented, but the brief survives. It lives in the durable product-docs home alongside
+the northstar. Resolve the discovery directory as the first that exists of `docs/product/discovery/`, `docs/discovery/`, `docs/_discovery/`, `discovery/`; else
+default to `docs/product/discovery/`. Write the brief to `<discovery-dir>/<kebab-case-feature-name>.md` with the `Write` tool (one flat file per feature — no
+per-feature subdirectory), creating the directory if needed. This brief is committed and kept; never place it inside a `_planning` / `planning` directory, and
+never delete it as part of plan cleanup.
 
 Use this structure:
 

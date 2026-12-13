@@ -2,20 +2,20 @@
 
 Use `[Theory]` with one visible data row per scenario when one xUnit test body proves the same contract for different declared inputs and expected outputs.
 
-Duplicate `[Fact]` bodies hide their shared contract and make the next case harder to add. A theory keeps the invocation and assertion in one place while leaving
-every scenario visible as `[InlineData]` or `MemberData`.
+Duplicate `[Fact]` bodies hide their shared contract and make the next case harder to add. A theory keeps the invocation and assertion in one place while
+leaving every scenario visible as `[InlineData]` or `MemberData`.
 
 **Rules:**
 
 - Prefer `[Theory]` when every case shares one setup, invocation, cleanup path, and assertion shape. A one-row theory is valid when the contract is naturally
   data-driven and another row can be added without changing the method body.
 - Use `[InlineData]` for attribute-supported values. Use the project's existing `MemberData` pattern for complex values or generated rows.
-- Preserve every converted fact as one independently visible theory data row. Do not remove a source case unless its input and asserted contract remain in that row.
-- Keep `[Fact]` or an existing specialized test attribute when a case differs in fixture state, asynchronous sequencing, cancellation, collection, timeout, platform
-  requirement, resource lifetime, or asserted behavior.
+- Preserve every converted fact as one independently visible theory data row. Do not remove a source case unless its input and asserted contract remain in that
+  row.
+- Keep `[Fact]` or an existing specialized test attribute when a case differs in fixture state, asynchronous sequencing, cancellation, collection, timeout,
+  platform requirement, resource lifetime, or asserted behavior.
 - Keep existing shared builders and fixtures. Do not add a helper only to package theory data.
-- {{GEN:link to `../technology-stack.md` for the xUnit version. Name the test-project locations, test command, and existing `MemberData` pattern, then confirm them
-  with the user.}}
+- {{GEN:link to `../technology-stack.md` for the xUnit version. Name the test-project locations, test command, and existing `MemberData` pattern, then confirm them with the user.}}
 
 **Example:**
 

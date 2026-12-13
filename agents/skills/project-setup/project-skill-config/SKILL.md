@@ -30,8 +30,8 @@ Set these variables for use throughout the skill:
 
 ## Step 1 — Discover user-level skills
 
-The skills directory may be a symlink to a centrally managed location. Use `find -L` (follows symlinks) rather than Glob for all skill discovery — Glob does not traverse
-symlinked directories.
+The skills directory may be a symlink to a centrally managed location. Use `find -L` (follows symlinks) rather than Glob for all skill discovery — Glob does not
+traverse symlinked directories.
 
 Run:
 
@@ -40,9 +40,9 @@ Run:
 
 Record the resulting list as `$ALL_SKILLS`.
 
-Skills that are purely meta-infrastructure (e.g., `file-operations`, `update-config`, `keybindings-help`,
-`fewer-permission-prompts`, `simplify`, `loop`, `schedule`, `init`, `review`) are **always applicable** to any repo — exclude them from the candidate list for disabling.
-Do not disable skills that help AI Agents operate; only disable skills that target a specific language, framework, or platform that this repo doesn't use.
+Skills that are purely meta-infrastructure (e.g., `file-operations`, `update-config`, `keybindings-help`, `fewer-permission-prompts`, `simplify`, `loop`,
+`schedule`, `init`, `review`) are **always applicable** to any repo — exclude them from the candidate list for disabling. Do not disable skills that help AI
+Agents operate; only disable skills that target a specific language, framework, or platform that this repo doesn't use.
 
 ---
 
@@ -71,10 +71,9 @@ Check for these files at `$REPO_ROOT`:
 
 ### 2b — Framework signals
 
-- If `composer.json` exists: read it. Check `require` for `laravel/framework` (Laravel), `filament/*` (Filament),
-  `livewire/livewire` (Livewire).
-- If `package.json` exists: read it. Check `dependencies` and `devDependencies` for `react`, `vue`, `svelte`, `next`,
-  `nuxt`, `astro`, `electron`, `avalonia` (rare but possible).
+- If `composer.json` exists: read it. Check `require` for `laravel/framework` (Laravel), `filament/*` (Filament), `livewire/livewire` (Livewire).
+- If `package.json` exists: read it. Check `dependencies` and `devDependencies` for `react`, `vue`, `svelte`, `next`, `nuxt`, `astro`, `electron`, `avalonia`
+  (rare but possible).
 - If `*.csproj` exists: read one. Check for `Avalonia`, `MAUI`, `WPF`, `Blazor`, `ASP.NET` package references.
 
 ### 2c — Build and CI signals
@@ -83,8 +82,8 @@ Check for `Dockerfile`, `.gitlab-ci.yml`, `.github/workflows/*.yml`. Note build 
 
 ### 2d — Read AGENTS.md and CLAUDE.md if present
 
-Read `$REPO_ROOT/AGENTS.md`, `$REPO_ROOT/CLAUDE.md` or `$REPO_ROOT/.claude/CLAUDE.md` if either exists. Extract any tech stack statements (e.g., "This is a Laravel 11
-application", "Built with .NET 8 and Avalonia").
+Read `$REPO_ROOT/AGENTS.md`, `$REPO_ROOT/CLAUDE.md` or `$REPO_ROOT/.claude/CLAUDE.md` if either exists. Extract any tech stack statements (e.g., "This is a
+Laravel 11 application", "Built with .NET 8 and Avalonia").
 
 Summarize what you found as `$STACK` — a brief description like "PHP / Laravel 11 / Livewire" or ".NET 8 / C# / Avalonia" or "TypeScript / Next.js / Bun".
 
@@ -92,8 +91,7 @@ Summarize what you found as `$STACK` — a brief description like "PHP / Laravel
 
 ## Step 3 — Reason about skill relevance
 
-For each skill in `$ALL_SKILLS` (excluding the always-applicable ones from Step 1), reason about whether it applies to
-`$STACK`.
+For each skill in `$ALL_SKILLS` (excluding the always-applicable ones from Step 1), reason about whether it applies to `$STACK`.
 
 A skill is **irrelevant** if:
 
@@ -127,24 +125,24 @@ Extract the existing `skillOverrides` object (may be absent). Identify:
 
 ## Step 4b — Reevaluate existing overrides for drift
 
-This step checks whether previously configured overrides are still correct. Two things can change over time that make a prior override stale: the repo's tech stack (e.g.,
-a PHP dependency added, C# removed) or the skill itself (e.g., its description was updated and it now covers a technology this repo uses, or it was narrowed and no longer
-applies).
+This step checks whether previously configured overrides are still correct. Two things can change over time that make a prior override stale: the repo's tech
+stack (e.g., a PHP dependency added, C# removed) or the skill itself (e.g., its description was updated and it now covers a technology this repo uses, or it was
+narrowed and no longer applies).
 
-For each skill in the existing `skillOverrides`, cross-reference against the current skill description (already read in Step 1 — use that data, do not re-read) and
-`$STACK`:
+For each skill in the existing `skillOverrides`, cross-reference against the current skill description (already read in Step 1 — use that data, do not re-read)
+and `$STACK`:
 
-- **Currently `"off"`:** Reason about whether `$STACK` now includes the technology this skill currently targets (based on its current description). If yes — either the
-  stack grew or the skill's scope changed to match it — flag as a candidate to **re-enable**. Note which changed: stack, skill description, or both.
-- **Currently `"on"`:** Reason about whether `$STACK` still includes the technology this skill currently targets. If no, flag as a candidate to **disable**. Note which
-  changed: stack, skill description, or both.
+- **Currently `"off"`:** Reason about whether `$STACK` now includes the technology this skill currently targets (based on its current description). If yes —
+  either the stack grew or the skill's scope changed to match it — flag as a candidate to **re-enable**. Note which changed: stack, skill description, or both.
+- **Currently `"on"`:** Reason about whether `$STACK` still includes the technology this skill currently targets. If no, flag as a candidate to **disable**. Note
+  which changed: stack, skill description, or both.
 
 Record each candidate as `{ name, current: "on"|"off", recommended: "on"|"off", reason, what_changed }`.
 
 Do NOT flag a skill for change unless the evidence clearly supports it. Ambiguity means no recommendation.
 
-If the skill from `$ALL_SKILLS` has no matching entry (skill was removed from the user's skills dir entirely), note it separately as a stale override — the skill no
-longer exists and the override can be cleaned up.
+If the skill from `$ALL_SKILLS` has no matching entry (skill was removed from the user's skills dir entirely), note it separately as a stale override — the
+skill no longer exists and the override can be cleaned up.
 
 If no existing overrides warrant a change, skip the reevaluation section of the report entirely.
 
@@ -202,8 +200,8 @@ If there are no new skills to disable AND no reevaluation candidates, say so and
 
 ## Step 6 — Ask for confirmation
 
-Use `question` with up to two questions in one call — one for new disables (if any), one for reevaluation changes (if any). Omit a question if its section had no
-candidates.
+Use `question` with up to two questions in one call — one for new disables (if any), one for reevaluation changes (if any). Omit a question if its section had
+no candidates.
 
 **Question 1 — New disables** (only if Step 3 produced new skills to disable):
 
@@ -247,8 +245,8 @@ If it does not exist: start with `{}`. Ensure the `.claude/` directory exists �
 
 Take the existing `skillOverrides` object (or `{}`). Apply approved changes in this order:
 
-1. **New disables** (if user approved Question 1): for each skill in the proposed disable list that is NOT already
-   `"on"`: set `skillOverrides["<skill-name>"] = "off"`.
+1. **New disables** (if user approved Question 1): for each skill in the proposed disable list that is NOT already `"on"`: set
+   `skillOverrides["<skill-name>"] = "off"`.
 
 2. **Reevaluation changes** (if user approved Question 2): for each candidate from Step 4b:
     - `recommended: "on"` → set `skillOverrides["<skill-name>"] = "on"` (re-enable)
@@ -280,4 +278,5 @@ Reevaluation changes (N): <skill: off→on>, <skill: on→off>, <skill: removed 
 - Never disable skills explicitly set to `"on"` in existing settings.
 - Never modify user-level skill files or global `~/.claude/settings.json`.
 - One repo, one invocation — this skill operates only on `$REPO_ROOT`.
-- If the detected stack is ambiguous (e.g., a mono-repo with multiple languages), err on the side of keeping skills enabled. Disable only where the evidence is clear.
+- If the detected stack is ambiguous (e.g., a mono-repo with multiple languages), err on the side of keeping skills enabled. Disable only where the evidence is
+  clear.

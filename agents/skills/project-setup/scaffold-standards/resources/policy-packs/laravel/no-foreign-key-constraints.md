@@ -2,9 +2,9 @@
 
 Migrations do not declare database-level foreign keys; referential integrity is enforced at the Eloquent layer.
 
-A cross-module foreign key needs a single source of truth for the constraint definition, which forces one module's migration to know another module's table — exactly the
-coupling [Module Isolation](./module-isolation.md) exists to prevent. Database-level cascades also fire outside the model layer, so observers, events, and audit trails
-never see the deletion. Defining the relationship in Eloquent keeps enforcement where the domain rules already live.
+A cross-module foreign key needs a single source of truth for the constraint definition, which forces one module's migration to know another module's table —
+exactly the coupling [Module Isolation](./module-isolation.md) exists to prevent. Database-level cascades also fire outside the model layer, so observers,
+events, and audit trails never see the deletion. Defining the relationship in Eloquent keeps enforcement where the domain rules already live.
 
 **Rules:**
 

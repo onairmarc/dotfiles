@@ -17,8 +17,8 @@ Read and follow `~/.agents/skills/file-operations/SKILL.md`.
 ~/.agents/skills/dev-docs/SKILL.md
 ```
 
-Follow every standard, guideline, and verification step defined there. The additions below run **before** you begin writing documentation — they replace the ad-hoc
-scoping phase with a structured plan-analysis phase that tells you exactly what to document and where to look.
+Follow every standard, guideline, and verification step defined there. The additions below run **before** you begin writing documentation — they replace the
+ad-hoc scoping phase with a structured plan-analysis phase that tells you exactly what to document and where to look.
 
 ---
 
@@ -28,8 +28,7 @@ If `$ARGUMENTS` contains a directory path, use it.
 
 Otherwise, use `question` to ask the user:
 
-> **Which plan directory should I document?**
-> Please provide the path to the directory containing the plan files (e.g. `docs/plans/my-epic`).
+> **Which plan directory should I document?** Please provide the path to the directory containing the plan files (e.g. `docs/plans/my-epic`).
 
 Once you have a path:
 
@@ -40,8 +39,8 @@ Once you have a path:
 
 Also resolve from `$ARGUMENTS` or ask:
 
-- **Docs output path** — where should generated documentation files be written? Default to a `docs/` directory alongside the plan directory if not specified. Confirm with
-  the user if the destination is ambiguous.
+- **Docs output path** — where should generated documentation files be written? Default to a `docs/` directory alongside the plan directory if not specified.
+  Confirm with the user if the destination is ambiguous.
 - **Product/stack context** — application name, tech stack, or team conventions not inferable from the code. Skip if the codebase makes the stack obvious.
 
 ---
@@ -61,8 +60,8 @@ Keep a running list of every named artifact and file path found across all plans
 
 ## Addition: Step 2 — Verify against actual code and build a delta log
 
-For each item in the investigation queue, verify what was actually built using the `dev-docs` source verification checklist (Signatures & Interfaces, Configuration,
-Behavior, Error States, Naming).
+For each item in the investigation queue, verify what was actually built using the `dev-docs` source verification checklist (Signatures & Interfaces,
+Configuration, Behavior, Error States, Naming).
 
 **Maintain a delta log** as you verify:
 
@@ -81,8 +80,8 @@ Before writing anything new:
 1. Use `Glob` to find existing documentation files in the project (e.g., `**/*.md` under `docs/`).
 2. Read any that correspond to the features in the plans.
 3. Flag sections that contradict the verified code.
-4. If existing documentation is substantially accurate, prefer updating it over replacing it. Only rewrite a file if the majority of its content is wrong or the structure
-   cannot accommodate the needed changes cleanly.
+4. If existing documentation is substantially accurate, prefer updating it over replacing it. Only rewrite a file if the majority of its content is wrong or the
+   structure cannot accommodate the needed changes cleanly.
 
 ---
 
@@ -98,8 +97,7 @@ Before writing, I found the following divergences between the plans and the impl
 
 **[Feature / Artifact]**
 
-> Plan described: *...*
-> Code implements: *...*
+> Plan described: *...* Code implements: *...*
 
 ❓ Should I document the implemented behavior, note the divergence, or skip this artifact?
 
@@ -141,8 +139,7 @@ All documentation reflects the verified current state of the code.
 
 Then ask:
 
-> Documentation has been written to the output directory. Would you like me to cover any additional surfaces,
-> adjust scope, or refine any section?
+> Documentation has been written to the output directory. Would you like me to cover any additional surfaces, adjust scope, or refine any section?
 
 ---
 

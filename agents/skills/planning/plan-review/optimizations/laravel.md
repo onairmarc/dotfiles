@@ -21,5 +21,5 @@ Follow `~/.agents/skills/plan-review/optimizations/_common.md` with these parame
 - `{{DISCARD_PATHS}}` = `vendor/`, `node_modules/`, migration file paths (already handled by `no-db-constraints`)
 - `{{FIX_EXAMPLES}}` = add eager loading, wrap in `Cache::remember`, use `->exists()` instead of `->count() > 0`
 - `{{AUDIT_LABEL}}` = `Laravel performance audit`
-- `{{EXTRA_STEPS}}` = If `laravel-optimization` found DB constraint violations, add a step instructing the agent to run
-  `/no-db-constraints <migration-file-path>` for each affected migration — placed before any step that seeds or queries the constrained table.
+- `{{EXTRA_STEPS}}` = If `laravel-optimization` found DB constraint violations, add a step instructing the agent to run `/no-db-constraints <migration-file-path>`
+  for each affected migration — placed before any step that seeds or queries the constrained table.

@@ -1,8 +1,8 @@
 # Optimization Pass — Common Procedure
 
-The shared 5b–5d procedure for every stack-specific optimization pass. Each stack file (`laravel.md`, `cs.md`, `avalonia.md`, `tanstack.md`,
-`react.md`) runs its own `5a` detection, sets the handful of parameters below, then follows this procedure. Wherever a `{{PARAM}}` appears, substitute the value the stack
-file provides:
+The shared 5b–5d procedure for every stack-specific optimization pass. Each stack file (`laravel.md`, `cs.md`, `avalonia.md`, `tanstack.md`, `react.md`) runs
+its own `5a` detection, sets the handful of parameters below, then follows this procedure. Wherever a `{{PARAM}}` appears, substitute the value the stack file
+provides:
 
 | Parameter                | Meaning                                                                            |
 |--------------------------|------------------------------------------------------------------------------------|
@@ -24,13 +24,13 @@ Deduplicate and discard:
 - `tests/` paths (test files, not source)
 - Any path that does not exist on disk (`Bash(test -f *)`)
 
-If no valid source paths survive, use the most specific directory the plan targets overall. **Never pass an empty or repo-root path** —
-`{{OPTIMIZATION_SKILL}}` scanning the entire repo defeats the purpose.
+If no valid source paths survive, use the most specific directory the plan targets overall. **Never pass an empty or repo-root path** — `{{OPTIMIZATION_SKILL}}`
+scanning the entire repo defeats the purpose.
 
 ## 5c — Invoke `{{OPTIMIZATION_SKILL}}`
 
-Use `task` to launch an `explore` sub-agent for each unique top-level `{{PATH_NOUN}}` path extracted in 5b. On each `task` call, pick a model that fits the work.
-Prefer using fewer tokens while still doing the job well. Use this prompt (fill in the bracketed values):
+Use `task` to launch an `explore` sub-agent for each unique top-level `{{PATH_NOUN}}` path extracted in 5b. On each `task` call, pick a model that fits the
+work. Prefer using fewer tokens while still doing the job well. Use this prompt (fill in the bracketed values):
 
 ```
 Run the {{OPTIMIZATION_SKILL}} skill on `<{{PATH_NOUN}}-path>`.
@@ -44,15 +44,15 @@ sub-agent per directory — do not combine unrelated paths into a single invocat
 
 ## 5d — Incorporate findings into the reviewed plan
 
-After `{{OPTIMIZATION_SKILL}}` completes, read its audit results (the structured findings it emits before handing off to feature-planning). Then re-open the plan file you
-have been enriching and incorporate the performance findings directly into it — do **not** leave them in a separate optimization plan file.
+After `{{OPTIMIZATION_SKILL}}` completes, read its audit results (the structured findings it emits before handing off to feature-planning). Then re-open the
+plan file you have been enriching and incorporate the performance findings directly into it — do **not** leave them in a separate optimization plan file.
 
 **How to incorporate:**
 
 1. Locate the implementation steps section of the reviewed plan.
 2. For each `{{OPTIMIZATION_SKILL}}` finding within the user-approved optimization scope:
-    - If the plan already has a step that modifies the affected file/method, **annotate that step** with a `> ⚠ Performance note:`
-      blockquote describing the issue and the required fix (e.g. {{FIX_EXAMPLES}}).
+    - If the plan already has a step that modifies the affected file/method, **annotate that step** with a `> ⚠ Performance note:` blockquote describing the issue and
+      the required fix (e.g. {{FIX_EXAMPLES}}).
     - If no existing step covers the affected code, **add a new numbered step** in the appropriate phase that addresses the finding. Follow the same step format used
       elsewhere in the plan (file path, before/after code snippet).
 3. {{EXTRA_STEPS}}

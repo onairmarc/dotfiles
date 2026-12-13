@@ -1,14 +1,14 @@
 # Laravel Policy Pack
 
-**Pack gate:** `composer.json` requires `laravel/framework` **or** any `illuminate/*` package (most commonly `illuminate/support`), and the resolved Laravel version
-provides `Illuminate\Database\Eloquent\Attributes\UseFactory`.
+**Pack gate:** `composer.json` requires `laravel/framework` **or** any `illuminate/*` package (most commonly `illuminate/support`), and the resolved Laravel
+version provides `Illuminate\Database\Eloquent\Attributes\UseFactory`.
 
-The component-package half of the gate lets a modern Laravel **package** adopt the pack without requiring the framework meta-package. The `UseFactory` requirement is the
-pack's minimum supported Laravel surface, so older Laravel projects keep the language-agnostic core policies. Individual policies below still narrow further — a package
-with no persistent store or HTTP surface gates those rows out on its own.
+The component-package half of the gate lets a modern Laravel **package** adopt the pack without requiring the framework meta-package. The `UseFactory`
+requirement is the pack's minimum supported Laravel surface, so older Laravel projects keep the language-agnostic core policies. Individual policies below still
+narrow further — a package with no persistent store or HTTP surface gates those rows out on its own.
 
-Policies in this pack state Laravel-specific mechanisms that the language-agnostic core templates deliberately leave open. Adopt the pack only after confirming it with
-the user; adopt each individual policy only when its own gate matches.
+Policies in this pack state Laravel-specific mechanisms that the language-agnostic core templates deliberately leave open. Adopt the pack only after confirming
+it with the user; adopt each individual policy only when its own gate matches.
 
 | Policy file                          | Severity | Index category                       | Individual gate                                                | Supersedes core policy      |
 |--------------------------------------|----------|--------------------------------------|----------------------------------------------------------------|-----------------------------|
@@ -37,27 +37,29 @@ the user; adopt each individual policy only when its own gate matches.
 
 **Notes for the skill:**
 
-- **A pack policy inherits the severity of the core policy it supersedes.** Supersession swaps the *mechanism* a rule is stated in, never how hard the rule bites — a
-  project does not get a stricter rule because it happens to be built on Laravel. The `Severity` column above must equal the superseded core policy's footer severity;
-  when it does not, the manifest is wrong. Severity changes only when the user says the project treats that rule differently, per the Fill and Write phase.
+- **A pack policy inherits the severity of the core policy it supersedes.** Supersession swaps the *mechanism* a rule is stated in, never how hard the rule bites
+  — a project does not get a stricter rule because it happens to be built on Laravel. The `Severity` column above must equal the superseded core policy's footer
+  severity; when it does not, the manifest is wrong. Severity changes only when the user says the project treats that rule differently, per the Fill and Write
+  phase.
 - Adopting this pack selects published DTOs for structured cross-module traffic and the human-only `final` rule. Preserve every other applicable core rule.
 - Carbon governs date/time. If core immutability applies to other value types, write that core policy for those types as well.
-- Where distributed locking is required, use the `DistributedLock` class from `encoredigitalgroup/stdlib`. Verify the target's installed source before citing its API;
-  if absent, identify it as a dependency required for that work, not as an installed component.
+- Where distributed locking is required, use the `DistributedLock` class from `encoredigitalgroup/stdlib`. Verify the target's installed source before citing its
+  API; if absent, identify it as a dependency required for that work, not as an installed component.
 - `pest-conventions.md` extends `testing.md` rather than replacing it; write both, and have `testing.md` link to it.
-- Write the Pest performance replacement only for Pest; otherwise keep the core performance file. In either case use only the project's actual test infrastructure.
-- `ambient-log-context.md` extends `structured-logging.md` rather than replacing it; write both, and have `structured-logging.md`'s ambient-context `{{GEN}}` block name
-  `Context` / `Log::shareContext()` and point at the pack file for the detail.
-- **Licensing stays in the core policy.** Apply its publisher exemption and third-party classifications without restating them in the Laravel pack.
-  What the pack contributes is the *mechanism*: resolve that policy's tooling `{{GEN}}` block to Composer's own reporting (`composer licenses`, and the `license` field in
-  each manifest), and note that the resolved tree lives in the root `composer.lock` even for requirements declared in a module manifest.
+- Write the Pest performance replacement only for Pest; otherwise keep the core performance file. In either case use only the project's actual test
+  infrastructure.
+- `ambient-log-context.md` extends `structured-logging.md` rather than replacing it; write both, and have `structured-logging.md`'s ambient-context `{{GEN}}`
+  block name `Context` / `Log::shareContext()` and point at the pack file for the detail.
+- **Licensing stays in the core policy.** Apply its publisher exemption and third-party classifications without restating them in the Laravel pack. What the pack
+  contributes is the *mechanism*: resolve that policy's tooling `{{GEN}}` block to Composer's own reporting (`composer licenses`, and the `license` field in each
+  manifest), and note that the resolved tree lives in the root `composer.lock` even for requirements declared in a module manifest.
 - For relational data, write both `no-db-facade.md` and `no-raw-sql.md`, including when existing code uses `DB::table`. Cache or file storage alone does not
   activate either rule. If both relational and other stores are used, carry the applicable core rules for the other stores into the replacement.
 - `eloquent-vs-dto.md` owns Laravel boundary contracts: Form Requests for HTTP input, `JsonResource` subclasses for HTTP output, and `Data` objects for structured
   cross-module and serialization contracts.
 - When a replacement gates out, write its core counterpart only if Tier 1 or selected under Tier 2.
-- Two categories in this manifest (`Authorization and panels`, `Frontend`) do not exist in the core index. Add the section to `policies.md` only when a policy lands in
-  it.
+- Two categories in this manifest (`Authorization and panels`, `Frontend`) do not exist in the core index. Add the section to `policies.md` only when a policy
+  lands in it.
 - Resolve references against written policies. For optional references, repoint to the applicable core policy or remove the reference when neither applies:
     - `filament-panel-rbac.md` → core `authorization-identifier-naming.md`
     - `no-foreign-key-constraints.md` → core `module-isolation.md`
@@ -73,8 +75,8 @@ the user; adopt each individual policy only when its own gate matches.
     - `pest-conventions.md` → the selected `test-suite-performance.md`
     - `livewire-public-property-typing.md` → core `strong-typing.md` and `no-magic-values.md` (always written)
     - `eloquent-factories-only.md` → pack `carbon-immutable-only.md` when written
-- **Inbound links into superseded files.** A core policy that *survives* may link to a core policy this pack supersedes, leaving a dangling reference. Rewrite each of
-  these to point at the pack file that replaced the target:
+- **Inbound links into superseded files.** A core policy that *survives* may link to a core policy this pack supersedes, leaving a dangling reference. Rewrite
+  each of these to point at the pack file that replaced the target:
     - core `configuration-access.md` → `typed-config-objects.md`, replaced by pack `typed-config-classes.md`
     - core `error-handling.md` → `input-validation.md`, replaced by pack `form-request-validation.md`
     - core `test-helper-classes.md` → `test-data-factories.md`, replaced by pack `eloquent-factories-only.md`

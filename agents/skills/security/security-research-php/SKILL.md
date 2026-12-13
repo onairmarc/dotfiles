@@ -16,7 +16,8 @@ Apply `security-research` first. Confirm the installed PHP and framework behavio
 
 ## PHP and Laravel sinks
 
-- Review raw SQL, query fragments, untrusted column or sort names, Eloquent mass assignment, attribute casting, and model serialization for injection or data exposure.
+- Review raw SQL, query fragments, untrusted column or sort names, Eloquent mass assignment, attribute casting, and model serialization for injection or data
+  exposure.
 - Review Blade, Livewire, JSON, mail, PDF, and redirect output for context-appropriate encoding and unsafe HTML or URL handling.
 - Review `eval`, `include`, `require`, variable functions, shell execution, process APIs, unserialization, and dynamic class resolution for code execution.
 - Review uploads, `Storage`, archive extraction, temporary paths, symlinks, and download responses for traversal, overwrite, MIME, and executable-file risks.
@@ -29,5 +30,5 @@ Inspect `.env` handling, `config`, PHP production settings, `composer.json` and 
 security headers, debug mode, request limits, and rate limits. Check that secrets are not committed, logged, rendered, or included in published artifacts.
 
 Use the [PHP security manual](https://www.php.net/manual/en/security.php),
-[OWASP PHP Configuration Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/PHP_Configuration_Cheat_Sheet.html),
-and [OWASP Laravel Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Laravel_Cheat_Sheet.html) for verification.
+[OWASP PHP Configuration Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/PHP_Configuration_Cheat_Sheet.html), and
+[OWASP Laravel Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Laravel_Cheat_Sheet.html) for verification.

@@ -2,19 +2,19 @@
 
 Canonical inventory for Inertia hosts. `react-optimization` and `tanstack-optimization` both follow this file — one meaning, one ask.
 
-Inertia props carry the **bootstrap** the client needs to start the API data layer. After that, server reads and writes go through that layer (Query `queryFn`s, the
-project's API client — not a second, ad-hoc cache). A prop that diverges from API-only is an **exception**
-and must be named, with a reason, in `PROJECT_STANDARDS`.
+Inertia props carry the **bootstrap** the client needs to start the API data layer. After that, server reads and writes go through that layer (Query `queryFn`s,
+the project's API client — not a second, ad-hoc cache). A prop that diverges from API-only is an **exception** and must be named, with a reason, in
+`PROJECT_STANDARDS`.
 
-Completion: every Inertia prop under `PROJECT_PATH` is classified, every undocumented non-bootstrap prop has a user decision, and those decisions are recorded as findings
-(or explicitly skipped because standards already mandate Inertia-as-the-data-layer).
+Completion: every Inertia prop under `PROJECT_PATH` is classified, every undocumented non-bootstrap prop has a user decision, and those decisions are recorded
+as findings (or explicitly skipped because standards already mandate Inertia-as-the-data-layer).
 
 ---
 
 ## Classify every prop
 
-Read each `Inertia::render` / `Inertia::share` / `HandleInertiaRequests::share` callsite and the page that consumes it. Grep finds callsites; classification requires the
-actual keys and what the page does with them.
+Read each `Inertia::render` / `Inertia::share` / `HandleInertiaRequests::share` callsite and the page that consumes it. Grep finds callsites; classification
+requires the actual keys and what the page does with them.
 
 | Bucket           | What belongs                                                                                                                                                                                                                                                                                                                                                                      |
 |------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -28,11 +28,11 @@ A full `auth.user` (or shared permissions, menus, notifications) is **undocument
 
 ## Read exceptions from standards
 
-If `PROJECT_STANDARDS` is not already loaded, scan the same locations Step 1.5 uses (`README.md`, `AGENTS.md`, `docs/standards/`,
-`docs/policies*.md`, `docs/conventions*.md`, `CONTRIBUTING.md`, and any path those files name). Record only what this inventory needs:
+If `PROJECT_STANDARDS` is not already loaded, scan the same locations Step 1.5 uses (`README.md`, `AGENTS.md`, `docs/standards/`, `docs/policies*.md`,
+`docs/conventions*.md`, `CONTRIBUTING.md`, and any path those files name). Record only what this inventory needs:
 
-- A **blanket mandate** that page data travels as Inertia props (the standards treat Inertia as the data layer). Honor it: skip the ask, apply `data-*` / `props-*` to the
-  remaining props, and stop this file. Do not invent an API-first finding that contradicts the standards.
+- A **blanket mandate** that page data travels as Inertia props (the standards treat Inertia as the data layer). Honor it: skip the ask, apply `data-*` /
+  `props-*` to the remaining props, and stop this file. Do not invent an API-first finding that contradicts the standards.
 - A **named exception list** — honor each named prop/page/category; everything else stays in play.
 - **Silence** — API-first applies; every non-bootstrap prop is **undocumented**.
 
@@ -55,8 +55,8 @@ On the inertia track, run this **before** the `data-*` / `props-*` tables. Run i
 
 Use `question` once per batch (at most 4 questions per call; consolidate). Do not assume a decision.
 
-**Question text** must name the undocumented props (page or `share()`, key, file:line, what the page does with the value), state that API-first is the default, and state
-that an exception has to live in project standards with a reason.
+**Question text** must name the undocumented props (page or `share()`, key, file:line, what the page does with the value), state that API-first is the default,
+and state that an exception has to live in project standards with a reason.
 
 **Options** — put the recommended option first and append ` (Recommended)` to its label. Write full descriptions (what happens, tradeoffs, follow-on work):
 
@@ -69,13 +69,13 @@ that an exception has to live in project standards with a reason.
 **Recommend** with the question criteria, in order:
 
 1. An API data layer is already installed (`@tanstack/react-query`, the project's API client, or equivalent) → **Migrate to API**. Server state stays in one layer.
-2. No API data layer is installed → **Document as exceptions**. These skills do not add a data library. If the user still picks migrate, record the finding as blocked on
-   a developer decision to adopt a data layer; do not add Query/SWR/a client to "fix" it.
+2. No API data layer is installed → **Document as exceptions**. These skills do not add a data library. If the user still picks migrate, record the finding as
+   blocked on a developer decision to adopt a data layer; do not add Query/SWR/a client to "fix" it.
 
 Never move a client-only REST/JSON `useQuery` onto an Inertia prop.
 
-When this file is reached from `tanstack-optimization` **and** that skill will run `react-optimization --audit-only`, the React run owns the ask. TanStack does not ask
-again. If that run produced no inventory, the TanStack run executes this file itself before feature-planning.
+When this file is reached from `tanstack-optimization` **and** that skill will run `react-optimization --audit-only`, the React run owns the ask. TanStack does
+not ask again. If that run produced no inventory, the TanStack run executes this file itself before feature-planning.
 
 ---
 

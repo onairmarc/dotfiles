@@ -13,8 +13,8 @@ You are the coordinator. Continue until the complete codebase has been reviewed 
 
 Inspect the repository and inventory every identifiable subsystem.
 
-Read [`audit-commons/inventory.md`](../audit-commons/inventory.md) for the subsystem fields, status values, and scratchpad structure. Note: the `fix applied` status does
-not apply to this skill — it is read-only.
+Read [`audit-commons/inventory.md`](../audit-commons/inventory.md) for the subsystem fields, status values, and scratchpad structure. Note: the `fix applied`
+status does not apply to this skill — it is read-only.
 
 Include frontend, backend, shared infrastructure, platform bridges, generated-contract ownership, and test/tooling infrastructure where materially relevant.
 

@@ -13,8 +13,7 @@ It lets a new state extend the same contract without duplicating render, interac
 - Keep separate tests when a case needs a different provider, route, server response, mock lifecycle, user workflow, accessibility assertion, or cleanup path.
 - Assert rendered, user-observable behavior through the project's testing library. A data table must not turn a user workflow into an assertion against component
   state.
-- {{GEN:name the configured test runner's parameterized-test API, the testing-library render helper, and the command that runs one test file. Detect these from the
-  package manifest and existing tests, then confirm them with the user.}}
+- {{GEN:name the configured test runner's parameterized-test API, the testing-library render helper, and the command that runs one test file. Detect these from the package manifest and existing tests, then confirm them with the user.}}
 
 **Example:**
 

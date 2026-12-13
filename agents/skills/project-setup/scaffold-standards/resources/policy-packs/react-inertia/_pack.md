@@ -2,8 +2,8 @@
 
 **Pack gate:** `package.json` requires `react` and an Inertia client adapter (`@inertiajs/react` or equivalent).
 
-Policies in this pack state client/server contract mechanisms that only apply to React applications rendered through Inertia. Adopt the pack only after confirming it
-with the user; apply each policy only when its individual gate matches.
+Policies in this pack state client/server contract mechanisms that only apply to React applications rendered through Inertia. Adopt the pack only after
+confirming it with the user; apply each policy only when its individual gate matches.
 
 | Policy file                         | Severity | Index category | Individual gate                                                                  | Supersedes core policy |
 |-------------------------------------|----------|----------------|----------------------------------------------------------------------------------|------------------------|
@@ -13,8 +13,8 @@ with the user; apply each policy only when its individual gate matches.
 
 **Notes for the skill:**
 
-- `react-domain-state-composition.md` extends `frontend-component-testing.md` when that conditional core policy is written. Its canonical-record rule does not change
-  component-testing ownership.
+- `react-domain-state-composition.md` extends `frontend-component-testing.md` when that conditional core policy is written. Its canonical-record rule does not
+  change component-testing ownership.
 - `inertia-wire-contracts.md` extends the project's DTO policy. When a Laravel pack replaces `data-transfer-objects.md` with `eloquent-vs-dto.md`, link there;
   otherwise link to the core policy.
 - `react-inertia-data-driven-tests.md` extends `testing.md`; write both and have `testing.md` link to the pack policy when it is written.

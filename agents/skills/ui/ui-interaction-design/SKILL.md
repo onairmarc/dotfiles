@@ -39,8 +39,8 @@ Done when the user can discover, complete, cancel where appropriate, and recover
 ## Overlays and feedback
 
 - Pick the lightest suitable surface: inline content for local work, popover for anchored context, modal dialog for a task that must block the background.
-- For modal dialogs, verify naming, initial focus, focus containment, inert background, dismissal rules, and focus return using the installed primitive.
-  Non-modal surfaces must not trap focus. Closing an overlay must preserve valuable work or offer a clear recovery path.
+- For modal dialogs, verify naming, initial focus, focus containment, inert background, dismissal rules, and focus return using the installed primitive. Non-modal
+  surfaces must not trap focus. Closing an overlay must preserve valuable work or offer a clear recovery path.
 - Anchor popovers to their trigger, handle collisions and scrolling, and keep the overlay inside usable viewport space. Load `ui-mobile` for keyboard/sheet cases.
 - Use inline feedback for field and local errors. Use a toast for a brief cross-surface result, not as the sole record of a critical failure or required action.
 - Announce meaningful async changes without unnecessary focus moves or flooding assistive technology. Loading should reserve space, not shift actions.
@@ -48,9 +48,9 @@ Done when the user can discover, complete, cancel where appropriate, and recover
 
 ## Accessibility proof
 
-Verify semantic roles and names, keyboard-only operation, focus behavior, text contrast, and non-color status cues. For web UI, use WCAG 2.2 AA as the
-default floor unless a stricter project standard applies: normal text 4.5:1, large text 3:1, and applicable non-text indicators 3:1.
-Aim for comfortable 44px touch targets; check the 24 CSS px target-size minimum and its defined exceptions rather than treating visual icon size as hit area.
+Verify semantic roles and names, keyboard-only operation, focus behavior, text contrast, and non-color status cues. For web UI, use WCAG 2.2 AA as the default
+floor unless a stricter project standard applies: normal text 4.5:1, large text 3:1, and applicable non-text indicators 3:1. Aim for comfortable 44px touch
+targets; check the 24 CSS px target-size minimum and its defined exceptions rather than treating visual icon size as hit area.
 
-Automated accessibility checks supplement, not replace, keyboard and assistive-technology checks. State which you ran. Use `ui-motion` when feedback moves;
-use `ask-sonner`, if present, only for actual Sonner work and verify its API against the installed version.
+Automated accessibility checks supplement, not replace, keyboard and assistive-technology checks. State which you ran. Use `ui-motion` when feedback moves; use
+`ask-sonner`, if present, only for actual Sonner work and verify its API against the installed version.

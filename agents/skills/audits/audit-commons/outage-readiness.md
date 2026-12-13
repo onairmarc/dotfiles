@@ -1,10 +1,10 @@
 # 2 AM outage readiness lens
 
-Evaluate this lens whenever reviewing code or an implementation plan. Ask: **when an engineer is paged during an outage, can they quickly understand the affected
-behavior, diagnose the fault, and take a safe recovery action?**
+Evaluate this lens whenever reviewing code or an implementation plan. Ask: **when an engineer is paged during an outage, can they quickly understand the
+affected behavior, diagnose the fault, and take a safe recovery action?**
 
-Assess both the operational path and the code path. Do not assume that a system has alerts, metrics, logs, dashboards, or runbooks.
-Trace the actual behavior and report only gaps that the repository or plan proves are relevant.
+Assess both the operational path and the code path. Do not assume that a system has alerts, metrics, logs, dashboards, or runbooks. Trace the actual behavior
+and report only gaps that the repository or plan proves are relevant.
 
 ## Review rules
 
@@ -22,9 +22,10 @@ Trace the actual behavior and report only gaps that the repository or plan prove
 
 ## Evidence and outcomes
 
-For each concern, record the exact file and line references, the failure or incident scenario, the missing signal or comprehension barrier, and the impact on diagnosis or
-recovery. State the smallest change that fixes it. For plans, identify the exact implementation step, signal, owner, and test or verification that proves the behavior.
+For each concern, record the exact file and line references, the failure or incident scenario, the missing signal or comprehension barrier, and the impact on
+diagnosis or recovery. State the smallest change that fixes it. For plans, identify the exact implementation step, signal, owner, and test or verification that
+proves the behavior.
 
-Classify a finding as blocking when it hides a direct failure, makes recovery unsafe, or prevents diagnosis of an outage in behavior the change can affect. Classify
-lesser readability or operational improvements according to the calling skill's normal severity rules. Record an explicit skip when the code is already diagnosable and
-understandable, or when the lens does not apply.
+Classify a finding as blocking when it hides a direct failure, makes recovery unsafe, or prevents diagnosis of an outage in behavior the change can affect.
+Classify lesser readability or operational improvements according to the calling skill's normal severity rules. Record an explicit skip when the code is already
+diagnosable and understandable, or when the lens does not apply.

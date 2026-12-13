@@ -1,13 +1,13 @@
 # Coding Policies
 
 This document is the **index** of the coding policies and conventions enforced across **{{PROJECT_NAME}}**. Each policy lives in its own file under
-[`policies/`](./policies/) so an agent (or a human) can load only the policy relevant to the task at hand rather than the whole rule set. Each policy file is the source
-of truth for its rule and carries its own statement, rationale, rules, and worked example.
+[`policies/`](./policies/) so an agent (or a human) can load only the policy relevant to the task at hand rather than the whole rule set. Each policy file is
+the source of truth for its rule and carries its own statement, rationale, rules, and worked example.
 
 The concrete rules are written for **{{PRIMARY_LANGUAGE}}** on **{{STACK}}**.
 
-Policies are tagged `BLOCK` (a plan that violates the policy must not proceed without an explicit override) or `WARN` (the planner must surface the conflict for human
-review). A policy that expressly forbids an override takes precedence over the general `BLOCK` definition.
+Policies are tagged `BLOCK` (a plan that violates the policy must not proceed without an explicit override) or `WARN` (the planner must surface the conflict for
+human review). A policy that expressly forbids an override takes precedence over the general `BLOCK` definition.
 
 ## Mandatory policies (always read)
 
@@ -24,20 +24,18 @@ task-specific policies from the tables further down. These override the "load on
 
 {{GEN:append a linked row for each written policy an adopted pack manifest marks as mandatory reading. Use the reason from the manifest. Omit this block if none apply.}}
 
-{{GEN:append one row for each additional cross-cutting policy the user selected as mandatory during the interview. Only include policies scaffolded in this run and
-similar in scope to the five fixed policies, such as Static Analysis, Formatter Authority, Naming and Casing, Strong Typing, Testing, or Dependency Licensing.
-Do not include conditional, domain-specific, or framework-pack policies in this selection. If the user selected none, remove this block without adding a replacement.}}
+{{GEN:append one row for each additional cross-cutting policy the user selected as mandatory during the interview. Only include policies scaffolded in this run and similar in scope to the five fixed policies, such as Static Analysis, Formatter Authority, Naming and Casing, Strong Typing, Testing, or Dependency Licensing. Do not include conditional, domain-specific, or framework-pack policies in this selection. If the user selected none, remove this block without adding a replacement.}}
 
 ## How to use this index
 
-Find the row that matches what you are about to change, open that one policy file, and read it before writing code. You do not need to load every policy — load the ones
-your change touches. The root [`AGENTS.md`](../../AGENTS.md) "Reference Files" table routes here; this page routes to the individual policy files.
+Find the row that matches what you are about to change, open that one policy file, and read it before writing code. You do not need to load every policy — load
+the ones your change touches. The root [`AGENTS.md`](../../AGENTS.md) "Reference Files" table routes here; this page routes to the individual policy files.
 
 Terminology used throughout: [`glossary.md`](glossary.md).
 
-Some policies bundle a full reference alongside their rules: [Structured Logging](./policies/structured-logging.md) carries the write-side logging contract and the
-read-side diagnostic playbook. {{GEN:if `module-isolation.md` was written, extend the sentence above to name it as carrying the cross-module reach model and the
-published-surface working list; drop the clause entirely if that policy was not written.}}
+Some policies bundle a full reference alongside their rules: [Structured Logging](./policies/structured-logging.md) carries the write-side logging contract and
+the read-side diagnostic playbook.
+{{GEN:if `module-isolation.md` was written, extend the sentence above to name it as carrying the cross-module reach model and the published-surface working list; drop the clause entirely if that policy was not written.}}
 
 ## Code style, structure, and language
 
@@ -94,8 +92,4 @@ published-surface working list; drop the clause entirely if that policy was not 
 | [Dependencies](./policies/dependencies.md)                 | A new third-party dependency is a justified decision, not a reflex.      | WARN     |
 | [Version Control](./policies/version-control.md)           | Branch off `{{DEFAULT_BRANCH}}`; focused commits that message the *why*. | WARN     |
 
-{{GEN:append one table section per additional policy group this project actually received. This covers every Tier 2 conditional policy that gated in — data access, schema
-migrations, module isolation (its own section, "Modules and boundaries"), background jobs, cache key naming, immutable value types, frontend component
-testing, type sealing, authorization identifier naming — and every framework-pack policy that was copied in. No Tier 2 policy is pre-listed above, so each one that landed
-needs a row written here. Each row follows the same shape: linked title, one-line summary, BLOCK/WARN severity matching that file's footer. Remove any row above whose
-policy file was not written.}}
+{{GEN:append one table section per additional policy group this project actually received. This covers every Tier 2 conditional policy that gated in — data access, schema migrations, module isolation (its own section, "Modules and boundaries"), background jobs, cache key naming, immutable value types, frontend component testing, type sealing, authorization identifier naming — and every framework-pack policy that was copied in. No Tier 2 policy is pre-listed above, so each one that landed needs a row written here. Each row follows the same shape: linked title, one-line summary, BLOCK/WARN severity matching that file's footer. Remove any row above whose policy file was not written.}}

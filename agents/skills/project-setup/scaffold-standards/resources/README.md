@@ -4,8 +4,8 @@
 
 ## Overview
 
-{{GEN:a paragraph or two on what {{PROJECT_NAME}} is and does — the problem it solves and its headline capabilities — authored from the project's purpose and confirmed
-with the user.}}
+{{GEN:a paragraph or two on what {{PROJECT_NAME}} is and does — the problem it solves and its headline capabilities — authored from the project's purpose and
+confirmed with the user.}}
 
 ## Technology Stack
 
@@ -13,13 +13,13 @@ with the user.}}
 - **Runtime / framework** — {{STACK}}
 - **Tests** — {{TEST_FRAMEWORK}}
 - **Static analysis** — {{STATIC_ANALYSIS_TOOL}}
-- **Logging** — {{LOG_LIBRARY}} → {{LOG_SINK}} {{GEN:add any other headline stack elements — database, message bus, deploy target — detected from the manifests. Omit
-  bullets that do not apply.}}
+- **Logging** — {{LOG_LIBRARY}} → {{LOG_SINK}}
+  {{GEN:add any other headline stack elements — database, message bus, deploy target — detected from the manifests. Omit bullets that do not apply.}}
 
 ## Architecture
 
-{{GEN:a short description of how the code is organized ({{MODULE_LAYOUT}}) — the top-level modules/packages/projects and each one's role. Use a table if there is more
-than a handful. Author from detection; confirm the module list with the user.}}
+{{GEN:a short description of how the code is organized ({{MODULE_LAYOUT}}) — the top-level modules/packages/projects and each one's role. Use a table if there
+is more than a handful. Author from detection; confirm the module list with the user.}}
 
 ## Getting Started
 
@@ -41,8 +41,7 @@ than a handful. Author from detection; confirm the module list with the user.}}
 
 ### Static analysis
 
-Reports defects to fix. Run it before calling a change done — see
-[`{{DOCS_PATH}}/policies/static-analysis.md`]({{DOCS_PATH}}/policies/static-analysis.md).
+Reports defects to fix. Run it before calling a change done — see [`{{DOCS_PATH}}/policies/static-analysis.md`]({{DOCS_PATH}}/policies/static-analysis.md).
 
 ```
 {{STATIC_ANALYSIS_COMMAND}}
@@ -72,5 +71,5 @@ Reports defects to fix. Run it before calling a change done — see
 - [`{{DOCS_PATH}}/glossary.md`]({{DOCS_PATH}}/glossary.md) — project terminology.
 - [`{{DOCS_PATH}}/technology-stack.md`]({{DOCS_PATH}}/technology-stack.md) — canonical runtime, framework, and tooling versions.
 - [`{{DOCS_PATH}}/decisions/README.md`]({{DOCS_PATH}}/decisions/README.md) — durable architecture-decision records.
-- [`{{PLANNING_PATH}}/README.md`]({{PLANNING_PATH}}/README.md) — plan lifecycle. {{GEN:add a bullet for `module-isolation.md` ("module boundaries and the
-  published-surface working list") only if that Tier 2 policy was written; omit it otherwise.}}
+- [`{{PLANNING_PATH}}/README.md`]({{PLANNING_PATH}}/README.md) — plan lifecycle.
+  {{GEN:add a bullet for `module-isolation.md` ("module boundaries and the published-surface working list") only if that Tier 2 policy was written; omit it otherwise.}}

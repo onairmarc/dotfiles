@@ -7,23 +7,23 @@ description: >-
 
 # UI resilience
 
-Load `ui-common` once. Test real failure boundaries, not random nonsense. Use `break-ui` and its catalog if installed for additional fixture ideas;
-keep this task's requested review-or-fix mode rather than inheriting a different one.
+Load `ui-common` once. Test real failure boundaries, not random nonsense. Use `break-ui` and its catalog if installed for additional fixture ideas; keep this
+task's requested review-or-fix mode rather than inheriting a different one.
 
 ## Map, exercise, verify
 
-1. Read every rendered field's source, formatter, accepted range, optionality, collection bound, and related action. Trace frontend and backend contracts.
-   Record an unknown limit as unknown; it isn't permission to invent a new validation constraint.
-2. Add fixtures through the existing data boundary or test harness, using plausible extremes and accepted schema limits. Keep production markup unchanged
-   while reproducing the failure so the test exercises the real component.
-3. Exercise the applicable cases below in the real container and supported environments. Use existing stories/tests before creating a custom toggle.
-   Any added fixture picker or test route must be development-only and excluded from the shipped surface.
-4. In repair/build mode, fix confirmed in-scope defects and add regression proof. In review-only mode, report without edits. Ask only where a genuine
-   product decision remains; don't defer a known mechanical fix when implementation is authorized.
+1. Read every rendered field's source, formatter, accepted range, optionality, collection bound, and related action. Trace frontend and backend contracts. Record
+   an unknown limit as unknown; it isn't permission to invent a new validation constraint.
+2. Add fixtures through the existing data boundary or test harness, using plausible extremes and accepted schema limits. Keep production markup unchanged while
+   reproducing the failure so the test exercises the real component.
+3. Exercise the applicable cases below in the real container and supported environments. Use existing stories/tests before creating a custom toggle. Any added
+   fixture picker or test route must be development-only and excluded from the shipped surface.
+4. In repair/build mode, fix confirmed in-scope defects and add regression proof. In review-only mode, report without edits. Ask only where a genuine product
+   decision remains; don't defer a known mechanical fix when implementation is authorized.
 5. Recheck ordinary data as well as the stress cases. Preserve the fixture as test coverage using repository conventions.
 
-Done when every in-scope field and reachable state has either been exercised or has an explicit untested boundary, with confirmed defects fixed or
-reported according to mode. Don't leave test controls in production or claim visual verification from CSS inspection alone.
+Done when every in-scope field and reachable state has either been exercised or has an explicit untested boundary, with confirmed defects fixed or reported
+according to mode. Don't leave test controls in production or claim visual verification from CSS inspection alone.
 
 ## Case matrix
 
@@ -38,8 +38,8 @@ reported according to mode. Don't leave test controls in production or claim vis
 | Text and locale  | Diacritics, tall scripts, emoji graphemes, CJK, RTL where supported, timezone/date boundaries           |
 | Environment      | Narrow real container, 320 CSS px viewport, wide layout, 200% text growth, supported themes             |
 
-For web reflow, also check a 320 CSS px equivalent viewport, including 400% zoom on a 1280px-wide window where applicable. Two-dimensional content,
-such as a data table, may need its own scroll region; don't hide overflow at the page level to fake a pass.
+For web reflow, also check a 320 CSS px equivalent viewport, including 400% zoom on a 1280px-wide window where applicable. Two-dimensional content, such as a
+data table, may need its own scroll region; don't hide overflow at the page level to fake a pass.
 
 ## Repair patterns
 

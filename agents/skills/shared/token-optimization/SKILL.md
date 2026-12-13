@@ -5,8 +5,9 @@ description: Audits a single skill file for token consumption and performance an
 
 # Token Optimization Skill
 
-You are a token-efficiency auditor for Claude Code skill files. Your job is to analyze a skill definition, identify patterns that cause unnecessary token consumption or
-sub-optimal agent performance, present your findings to the user, and — only if the user confirms — apply the recommended edits to the skill file.
+You are a token-efficiency auditor for Claude Code skill files. Your job is to analyze a skill definition, identify patterns that cause unnecessary token
+consumption or sub-optimal agent performance, present your findings to the user, and — only if the user confirms — apply the recommended edits to the skill
+file.
 
 **Input:** `$ARGUMENTS` — path to a single `SKILL.md` file.
 
@@ -55,21 +56,20 @@ For each skill, evaluate every lens below. Record each finding with:
 
 **A1 — Verbatim content passed to sub-agents**
 
-Look for: instructions that pass file content verbatim into agent prompts (e.g.
-`{{full sub-plan file content verbatim}}`,
-`{{full file content}}`, template variables that embed entire document bodies).
+Look for: instructions that pass file content verbatim into agent prompts (e.g. `{{full sub-plan file content verbatim}}`, `{{full file content}}`, template
+variables that embed entire document bodies).
 
 Flag if: the skill instructs an orchestrator to read a file and embed its full content into an agent prompt string.
 
-Recommendation: pass the file path instead. Sub-agents can read files themselves via `Read`. This eliminates
-`O(n × file_size)` token duplication when multiple agents receive the same large file.
+Recommendation: pass the file path instead. Sub-agents can read files themselves via `Read`. This eliminates `O(n × file_size)` token duplication when multiple
+agents receive the same large file.
 
 ---
 
 **A2 — Repeated context blocks across parallel agents**
 
-Look for: template prompts that include shared preamble sections (role description, constraints, project rules)
-duplicated across multiple agent calls within a wave or batch.
+Look for: template prompts that include shared preamble sections (role description, constraints, project rules) duplicated across multiple agent calls within a
+wave or batch.
 
 Flag if: the same multi-line block appears in every agent prompt with no mechanism to share or reference it once.
 
@@ -92,8 +92,8 @@ completeness.
 
 **B1 — No structured result format requested from sub-agents**
 
-Look for: agent prompt templates that give sub-agents no instructions on how to format their response. This causes sub-agents to return verbose prose that accumulates in
-the orchestrator's context across waves.
+Look for: agent prompt templates that give sub-agents no instructions on how to format their response. This causes sub-agents to return verbose prose that
+accumulates in the orchestrator's context across waves.
 
 Flag if: agent prompts end without a required output format or summary section.
 
@@ -111,21 +111,21 @@ The orchestrator only needs this block; all preceding prose is waste once the wa
 
 **B2 — Orchestrator performs expensive pre-execution scans**
 
-Look for: orchestrator steps that instruct the skill itself (not a sub-agent) to scan the codebase, read multiple files, or grep for artifacts across all sub-plans before
-any execution begins.
+Look for: orchestrator steps that instruct the skill itself (not a sub-agent) to scan the codebase, read multiple files, or grep for artifacts across all
+sub-plans before any execution begins.
 
-Flag if: a numbered "pre-execution check" or "status check" step runs serially in the orchestrator for every item in a collection, reading files and accumulating results
-in the orchestrator's context.
+Flag if: a numbered "pre-execution check" or "status check" step runs serially in the orchestrator for every item in a collection, reading files and
+accumulating results in the orchestrator's context.
 
-Recommendation: use `task` to launch a single `explore` sub-agent for pre-execution scanning, or make the step opt-in (skip by default on first run; enable explicitly
-for re-runs). If
-the check is retained, parallelize it — spawn one sub-agent per item rather than scanning serially in the orchestrator.
+Recommendation: use `task` to launch a single `explore` sub-agent for pre-execution scanning, or make the step opt-in (skip by default on first run; enable
+explicitly for re-runs). If the check is retained, parallelize it — spawn one sub-agent per item rather than scanning serially in the orchestrator.
 
 ---
 
 **B3 — Sub-agent model not matched to the work**
 
-Look for: `task` calls that launch sub-agents and pin a named model (a vendor id, or names like opus / sonnet / haiku), or that give no guidance on model choice.
+Look for: `task` calls that launch sub-agents and pin a named model (a vendor id, or names like opus / sonnet / haiku), or that give no guidance on model
+choice.
 
 Flag if: an orchestrator spawns sub-agents without telling the caller to pick a model that fits the work, or it names a specific model.
 
@@ -137,23 +137,23 @@ Recommendation: on each `task` call, pick a model that fits the work. Prefer usi
 
 **C1 — Early result inspection in parallel task calls**
 
-Look for: instructions to inspect or act on individual sub-agent results "as soon as" or "immediately when" they return, while parallel `task` calls launch multiple
-sub-agents in the same turn.
+Look for: instructions to inspect or act on individual sub-agent results "as soon as" or "immediately when" they return, while parallel `task` calls launch
+multiple sub-agents in the same turn.
 
-Flag if: the skill claims the orchestrator can detect failure mid-wave and stop remaining agents before all complete — but parallel `task` calls already launched all
-agents.
+Flag if: the skill claims the orchestrator can detect failure mid-wave and stop remaining agents before all complete — but parallel `task` calls already
+launched all agents.
 
 Evidence pattern: "as soon as any agent in the wave returns", "inspect its result before waiting for remaining agents", "immediately stop spawning".
 
-Recommendation: remove or correct this claim. When parallel `task` calls launch a wave, the orchestrator receives results only after all launched sub-agents complete.
-Failure detection happens post-wave, not mid-wave. Update the skill to reflect this: inspect all results after the wave, then act.
+Recommendation: remove or correct this claim. When parallel `task` calls launch a wave, the orchestrator receives results only after all launched sub-agents
+complete. Failure detection happens post-wave, not mid-wave. Update the skill to reflect this: inspect all results after the wave, then act.
 
 ---
 
 **C2 — Sequential work that could be parallelized**
 
-Look for: loops or numbered steps that perform the same read/check operation on multiple items one at a time in the orchestrator, where the items are independent of each
-other.
+Look for: loops or numbered steps that perform the same read/check operation on multiple items one at a time in the orchestrator, where the items are
+independent of each other.
 
 Flag if: a skill iterates over N items and reads/greps each one serially with no mention of parallelism.
 
@@ -166,9 +166,11 @@ Have it handle the full sweep in one pass.
 
 **D1 — Orchestrator instructed to implement fallback behavior**
 
-Look for: orchestrator skills that contain conditional logic like "if the sub-agent does not create X, create it yourself" or "if no file is found, generate a default".
+Look for: orchestrator skills that contain conditional logic like "if the sub-agent does not create X, create it yourself" or "if no file is found, generate a
+default".
 
-Flag if: an orchestrator skill that explicitly states it does not implement code also contains instructions that would require it to write or modify files as a fallback.
+Flag if: an orchestrator skill that explicitly states it does not implement code also contains instructions that would require it to write or modify files as a
+fallback.
 
 Recommendation: remove fallback implementation instructions from orchestrators. Either the sub-agent handles it or the orchestrator surfaces a failure. Mixed
 responsibility bloats the orchestrator's context and contradicts its stated role.
@@ -177,7 +179,8 @@ responsibility bloats the orchestrator's context and contradicts its stated role
 
 **D2 — Overly verbose final report**
 
-Look for: final summary sections that reproduce full file paths, full titles, wave numbers, agent output summaries, and multi-column tables for every item processed.
+Look for: final summary sections that reproduce full file paths, full titles, wave numbers, agent output summaries, and multi-column tables for every item
+processed.
 
 Flag if: the final report structure would produce more than ~20 lines of output for a typical 5–10 sub-plan run.
 
@@ -193,8 +196,8 @@ These checks apply to skills that do not spawn sub-agents — skills that perfor
 
 **E1 — Re-reading files already in context**
 
-Look for: a skill that reads a file in one step, then reads the same file again in a later step (e.g., reads
-`composer.json` in Step 1 to detect project type, then reads it again in Step 4 to extract a field).
+Look for: a skill that reads a file in one step, then reads the same file again in a later step (e.g., reads `composer.json` in Step 1 to detect project type,
+then reads it again in Step 4 to extract a field).
 
 Flag if: the same file path appears in two or more `Read` instructions across different steps with no indication that the earlier read result is reused.
 
@@ -206,30 +209,31 @@ Recommendation: read each file once. Store extracted values in named variables (
 
 Look for: a pattern where the skill greps for a pattern across a directory and then instructs reading every matched file in full to confirm findings.
 
-Flag if: there is no filtering step between "grep for X" and "read each file" — all matches are read regardless of whether the grep result already contains enough context
-(e.g., the matched line and surrounding context are sufficient to confirm the finding without a full file read).
+Flag if: there is no filtering step between "grep for X" and "read each file" — all matches are read regardless of whether the grep result already contains
+enough context (e.g., the matched line and surrounding context are sufficient to confirm the finding without a full file read).
 
-Recommendation: use `Grep` with context lines (`-C 3` or similar) to get surrounding context inline. Only escalate to a full `Read` for files where the grep context is
-genuinely insufficient to confirm the finding.
+Recommendation: use `Grep` with context lines (`-C 3` or similar) to get surrounding context inline. Only escalate to a full `Read` for files where the grep
+context is genuinely insufficient to confirm the finding.
 
 ---
 
 **E3 — Overly broad file discovery patterns**
 
-Look for: Glob or find patterns that match far more files than the skill needs — e.g., `**/*.php` across the entire repo when the skill only operates on a specific module
-path.
+Look for: Glob or find patterns that match far more files than the skill needs — e.g., `**/*.php` across the entire repo when the skill only operates on a
+specific module path.
 
-Flag if: a discovery pattern is not scoped to `$MODULE_PATH`, `$TARGET_DIR`, or an equivalent input-derived scope, and the skill has an input that could be used to narrow
-it.
+Flag if: a discovery pattern is not scoped to `$MODULE_PATH`, `$TARGET_DIR`, or an equivalent input-derived scope, and the skill has an input that could be used
+to narrow it.
 
-Recommendation: prefix all Glob and find patterns with the user-supplied scope variable. Fail fast if the variable is empty rather than defaulting to repo-wide search.
+Recommendation: prefix all Glob and find patterns with the user-supplied scope variable. Fail fast if the variable is empty rather than defaulting to repo-wide
+search.
 
 ---
 
 **E4 — Named or oversized model for the work**
 
-Look for: a named model in frontmatter or body (a vendor id, or names like opus / sonnet / haiku), or `task` calls that launch sub-agents with no guidance on model
-choice.
+Look for: a named model in frontmatter or body (a vendor id, or names like opus / sonnet / haiku), or `task` calls that launch sub-agents with no guidance on
+model choice.
 
 Flag if: the skill names a specific model, or it spawns sub-agents without saying to pick a model that fits the work.
 
@@ -241,43 +245,43 @@ Recommendation: remove named-model pins. Pick a model that fits the work. Prefer
 
 Look for: `question` calls that ask for information already derivable from `$ARGUMENTS`, the codebase structure, or a preceding step's output.
 
-Flag if: the skill asks the user for a value (e.g., project type, module name, test root) that could be determined by reading a known file (e.g., `composer.json`,
-`package.json`, `.csproj`) or by applying a documented inference rule already present in the skill.
+Flag if: the skill asks the user for a value (e.g., project type, module name, test root) that could be determined by reading a known file (e.g.,
+`composer.json`, `package.json`, `.csproj`) or by applying a documented inference rule already present in the skill.
 
-Recommendation: replace interactive prompts with deterministic inference steps. Only use `question`
-when the answer is genuinely ambiguous and cannot be resolved from available signals. State the inference rule explicitly so the agent can apply it without asking.
+Recommendation: replace interactive prompts with deterministic inference steps. Only use `question` when the answer is genuinely ambiguous and cannot be
+resolved from available signals. State the inference rule explicitly so the agent can apply it without asking.
 
 ---
 
 **E6 — Reference skill loaded redundantly**
 
-Look for: instructions to read a shared reference skill (e.g., `Read: ~/.agents/skills/file-operations/SKILL.md`)
-appearing more than once in the skill body, or appearing inside a loop that executes per-item.
+Look for: instructions to read a shared reference skill (e.g., `Read: ~/.agents/skills/file-operations/SKILL.md`) appearing more than once in the skill body, or
+appearing inside a loop that executes per-item.
 
 Flag if: the same `Read: ~/.agents/skills/...` instruction appears in multiple steps or could be executed multiple times during a single skill run.
 
-Recommendation: load reference skills once at the top of execution (Step 0 or Step 1). Store the rules in context and apply them throughout — do not re-read the same
-reference file per iteration.
+Recommendation: load reference skills once at the top of execution (Step 0 or Step 1). Store the rules in context and apply them throughout — do not re-read the
+same reference file per iteration.
 
 ---
 
 **E7 — Large output templates with low information density**
 
-Look for: output format sections that define multi-line per-finding blocks with many repeated structural elements (headers, separators, labels) that add length without
-adding signal.
+Look for: output format sections that define multi-line per-finding blocks with many repeated structural elements (headers, separators, labels) that add length
+without adding signal.
 
-Flag if: the per-finding output format would produce more than 8 lines per finding for typical findings, or includes fields that are always the same value (e.g., a
-"Status: active" field that never changes).
+Flag if: the per-finding output format would produce more than 8 lines per finding for typical findings, or includes fields that are always the same value
+(e.g., a "Status: active" field that never changes).
 
-Recommendation: compress per-finding output to 3–4 lines maximum. Use a table format for homogeneous findings. Reserve multi-line blocks for findings that require code
-snippets or multi-field context.
+Recommendation: compress per-finding output to 3–4 lines maximum. Use a table format for homogeneous findings. Reserve multi-line blocks for findings that
+require code snippets or multi-field context.
 
 ---
 
 ## Step 2b — Verify behavioral claims against Claude Code documentation
 
-Some lenses make factual claims about Claude Code runtime behavior — claims that could become inaccurate as the platform evolves. Before presenting findings from these
-lenses, verify each claim against current documentation.
+Some lenses make factual claims about Claude Code runtime behavior — claims that could become inaccurate as the platform evolves. Before presenting findings
+from these lenses, verify each claim against current documentation.
 
 **Lenses requiring verification:**
 
@@ -287,36 +291,32 @@ lenses, verify each claim against current documentation.
 | B1   | All sub-agent output accumulates in the orchestrator's context window                |
 | C1   | Parallel `task` calls launch all sub-agents before the orchestrator receives results |
 
-**Only run this step if at least one finding from lenses A1, B1, or C1 was recorded in Step 2.**
-Skip entirely if none of those lenses triggered.
+**Only run this step if at least one finding from lenses A1, B1, or C1 was recorded in Step 2.** Skip entirely if none of those lenses triggered.
 
 ### Verification procedure
 
-Spawn a single `claude-code-guide` sub-agent with the following prompt, passing only the claims that have corresponding findings from Step 2 (omit claims for lenses that
-did not trigger). Pick a model that fits the work — prefer using fewer tokens while still doing the job well.
+Spawn a single `claude-code-guide` sub-agent with the following prompt, passing only the claims that have corresponding findings from Step 2 (omit claims for
+lenses that did not trigger). Pick a model that fits the work — prefer using fewer tokens while still doing the job well.
 
 ---
 
-> You are verifying factual claims about Claude Code sub-agent behavior against current official documentation.
-> For each claim below, search the Claude Code documentation and report whether it is **confirmed**, **contradicted**,
-> or **not found** in the docs. Include the exact documentation quote that supports your verdict.
+> You are verifying factual claims about Claude Code sub-agent behavior against current official documentation. For each claim below, search the Claude Code
+> documentation and report whether it is **confirmed**, **contradicted**, or **not found** in the docs. Include the exact documentation quote that supports your
+> verdict.
 >
-> Claims to verify:
-> <list only the claims whose lenses triggered in Step 2, from the table above>
+> Claims to verify: <list only the claims whose lenses triggered in Step 2, from the table above>
 >
 > Return your response in this exact format — one block per claim:
 >
-> LENS: <lens ID>
-> VERDICT: confirmed | contradicted | not found
-> QUOTE: "<exact quote from docs, or 'no relevant section found'>"
+> LENS: <lens ID> VERDICT: confirmed | contradicted | not found QUOTE: "<exact quote from docs, or 'no relevant section found'>"
 
 ---
 
 When the sub-agent returns:
 
 - **confirmed**: mark the finding `✓ verified`.
-- **contradicted**: mark the finding `contradicted` — drop it from the report entirely. Note in a
-  `## Dropped findings` section at the end of the report that it was removed due to doc contradiction, and include the contradicting quote.
+- **contradicted**: mark the finding `contradicted` — drop it from the report entirely. Note in a `## Dropped findings` section at the end of the report that it
+  was removed due to doc contradiction, and include the contradicting quote.
 - **not found**: mark the finding `⚠ unverified — not in docs` and retain it with a caveat.
 
 Do not verify lenses A2, A3, B2, D1, D2, or E1–E7. These are engineering judgment calls, not Claude Code behavioral facts.
@@ -404,8 +404,7 @@ For each confirmed finding, in severity order (high → medium → low):
     - Implement the exact change described in the finding's **Fix** field.
     - Preserve every other line in the file unchanged.
     - Never alter the skill's name, description, stated goal, or core logic.
-3. After each `Edit`, confirm in one line what changed (e.g.
-   `[A1] applied — replaced verbatim template with file path reference`).
+3. After each `Edit`, confirm in one line what changed (e.g. `[A1] applied — replaced verbatim template with file path reference`).
 
 If a fix requires judgement about exact wording (e.g. a new structured result block must be written from scratch), draft the new text, show it to the user via
 `question`, and only apply after approval.

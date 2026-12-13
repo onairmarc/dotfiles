@@ -1,7 +1,7 @@
 # Task tracking
 
-How `plan-split`, `plan-execute`, `plan-review`, and `plan-resync` use `todowrite` so a run cannot quietly skip a step. This file is the single source of truth for the
-protocol and the starter lists; each skill points here and names its starter.
+How `plan-split`, `plan-execute`, `plan-review`, and `plan-resync` use `todowrite` so a run cannot quietly skip a step. This file is the single source of truth
+for the protocol and the starter lists; each skill points here and names its starter.
 
 Read this file at the start of the skill, before Step 0. Seed the list from the starter named below, then keep it current through every step.
 
@@ -13,12 +13,12 @@ Call `todowrite` with the full `todos` array on every change.
 
 - **Seed first.** Write the starter list (all `pending`) before doing any other work in the skill.
 - **One `in_progress`.** Mark the current step `in_progress` as you start it. No second item is `in_progress` at the same time.
-- **Complete only on evidence.** Mark `completed` only after that step's completion criterion in the skill is actually met — never on intent. A starter item is complete
-  when its matching step in the skill is complete.
-- **Expand when work fans out.** When a step produces N units (sub-plan files, sub-plans to execute), replace that one parent item with one item per unit. Do not hide N
-  units inside a single checkbox.
-- **Cancel skips.** If a step is skipped for a reason the skill already names (first-run skip, no optimization match, user abort, delete withheld because of failures),
-  mark that item `cancelled` — do not leave it `pending`.
+- **Complete only on evidence.** Mark `completed` only after that step's completion criterion in the skill is actually met — never on intent. A starter item is
+  complete when its matching step in the skill is complete.
+- **Expand when work fans out.** When a step produces N units (sub-plan files, sub-plans to execute), replace that one parent item with one item per unit. Do not
+  hide N units inside a single checkbox.
+- **Cancel skips.** If a step is skipped for a reason the skill already names (first-run skip, no optimization match, user abort, delete withheld because of
+  failures), mark that item `cancelled` — do not leave it `pending`.
 - **The skill is not done** while any item is `pending` or `in_progress`. Finish or cancel every item before the skill's final output.
 
 Do not invent extra items for work the skill does not name. Do not drop a starter item because it looks obvious.
@@ -37,8 +37,8 @@ Seed before Step 0a:
 | Write the sub-plan files       | high     |
 | Output the final summary       | medium   |
 
-After the user approves the split, replace **Write the sub-plan files** with one item per `NN-slug.md`. An item is complete when that file is on disk with the dependency
-header, delivery-constraints block, steps, and acceptance criteria the skill requires. All files written → then the summary item.
+After the user approves the split, replace **Write the sub-plan files** with one item per `NN-slug.md`. An item is complete when that file is on disk with the
+dependency header, delivery-constraints block, steps, and acceptance criteria the skill requires. All files written → then the summary item.
 
 ---
 
@@ -56,8 +56,8 @@ Seed before Step 0:
 | Output the final report            | medium   |
 | Delete the consumed plan directory | medium   |
 
-After Step 2, replace **Execute the sub-plans** with one item per sub-plan in execution order. An item is complete when its acceptance criteria and scoped verification
-pass. Cancel **Delete the consumed plan directory** when the skill withholds deletion because a sub-plan did not succeed.
+After Step 2, replace **Execute the sub-plans** with one item per sub-plan in execution order. An item is complete when its acceptance criteria and scoped
+verification pass. Cancel **Delete the consumed plan directory** when the skill withholds deletion because a sub-plan did not succeed.
 
 ---
 
@@ -83,9 +83,9 @@ Seed before Step 0:
 | Final confirmation                       | medium   |
 | Performance optimization pass            | high     |
 
-A lens item is complete when every finding from that lens is recorded (or you have confirmed the lens has none). Run every lens; do not mark a later lens complete because
-an earlier one was noisy. If Step 2 finds the plan already complete, cancel the review-loop, confirmation, and optimization items after telling the user, and stop. Cancel
-**Performance optimization pass** when no project-type check matches.
+A lens item is complete when every finding from that lens is recorded (or you have confirmed the lens has none). Run every lens; do not mark a later lens
+complete because an earlier one was noisy. If Step 2 finds the plan already complete, cancel the review-loop, confirmation, and optimization items after telling
+the user, and stop. Cancel **Performance optimization pass** when no project-type check matches.
 
 ---
 
@@ -110,5 +110,5 @@ Seed before Step 0:
 | Review loop until clean                | high     |
 | Final confirmation                     | medium   |
 
-A lens item is complete when every drift point from that lens is recorded (or you have confirmed the lens has none). If Step 3 finds the plan already in sync, cancel the
-review-loop and confirmation items after telling the user, and stop.
+A lens item is complete when every drift point from that lens is recorded (or you have confirmed the lens has none). If Step 3 finds the plan already in sync,
+cancel the review-loop and confirmation items after telling the user, and stop.

@@ -13,8 +13,8 @@ This skill extends the base `code-review` skill with TypeScript-specific rules.
 ~/.agents/skills/code-review/SKILL.md
 ```
 
-Follow every step defined there, applying the overrides below in the matching steps. Where a section is marked **Extension point** in the base skill, replace it entirely
-with the TypeScript-specific version below.
+Follow every step defined there, applying the overrides below in the matching steps. Where a section is marked **Extension point** in the base skill, replace it
+entirely with the TypeScript-specific version below.
 
 ---
 
@@ -32,7 +32,8 @@ If no TypeScript files changed, inform the user and exit gracefully.
 
 ## Override: Step 3 — Detect available tools
 
-Check `package.json` and the lockfile to identify the package manager. Use its executable runner: `bunx` for Bun, `pnpm exec` for pnpm, `yarn` for Yarn, or `npx` for npm.
+Check `package.json` and the lockfile to identify the package manager. Use its executable runner: `bunx` for Bun, `pnpm exec` for pnpm, `yarn` for Yarn, or
+`npx` for npm.
 
 Check `package.json` for these development tools and scripts:
 
@@ -53,8 +54,8 @@ vite.config.*
 jest.config.*
 ```
 
-Record the available commands and their package-manager runner. Prefer explicit scripts over guessed direct tool invocations. If both Vitest and Jest are present,
-prefer the runner named by the `test` script. Otherwise, prefer Vitest.
+Record the available commands and their package-manager runner. Prefer explicit scripts over guessed direct tool invocations. If both Vitest and Jest are
+present, prefer the runner named by the `test` script. Otherwise, prefer Vitest.
 
 ---
 
@@ -130,8 +131,8 @@ Flag any of the above as **Actionable**.
 
 - Client components importing server-only modules, secrets, database clients, or Node.js-only APIs
 - Server components importing browser-only APIs without a client boundary
-- Sequential data fetching that can run concurrently, unnecessary client-side fetching for server-rendered data, or cache settings that conflict with the data's required
-  freshness
+- Sequential data fetching that can run concurrently, unnecessary client-side fetching for server-rendered data, or cache settings that conflict with the data's
+  required freshness
 - Dynamic route parameters, search parameters, or server action input used without validation or authorization
 
 Flag as **Nitpick** unless the pattern causes a direct correctness, performance, or security issue, in which case flag as **Actionable**.
@@ -183,15 +184,16 @@ If the user approved type checking, run the project's explicit `typecheck` scrip
 <package-manager-runner> tsc --noEmit --pretty false
 ```
 
-If the user approved linting, run the project's explicit `lint` script when it accepts file paths. Otherwise, run the detected linter only on changed TypeScript files:
+If the user approved linting, run the project's explicit `lint` script when it accepts file paths. Otherwise, run the detected linter only on changed TypeScript
+files:
 
 ```bash
 <package-manager-runner> eslint path/to/File1.ts path/to/File2.tsx
 <package-manager-runner> biome check path/to/File1.ts path/to/File2.tsx
 ```
 
-Parse the output. Classify TypeScript errors, lint errors, and directly relevant warnings as Actionable or Nitpick, then add them to the findings collection. Clearly
-note whether an issue came from a changed file or the broader codebase.
+Parse the output. Classify TypeScript errors, lint errors, and directly relevant warnings as Actionable or Nitpick, then add them to the findings collection.
+Clearly note whether an issue came from a changed file or the broader codebase.
 
 ---
 
@@ -207,17 +209,16 @@ If the user approved test execution, run only the tests corresponding to changed
 <package-manager-runner> jest src/services/user-service.test.ts src/components/UserCard.test.tsx --runInBand
 ```
 
-Use the project's explicit test script if it accepts test paths. Otherwise, invoke the detected runner directly. If no test files exist for changed code, skip execution
-and
-add a Nitpick finding per non-excluded source file.
+Use the project's explicit test script if it accepts test paths. Otherwise, invoke the detected runner directly. If no test files exist for changed code, skip
+execution and add a Nitpick finding per non-excluded source file.
 
 ---
 
 ## Additional edge cases (TypeScript-specific)
 
 - **Monorepos**: Find the nearest `package.json` and `tsconfig.json` for each changed file. Run tools from the owning package, not the repository root.
-- **Generated code**: Skip generated files such as `*.generated.ts`, `*.gen.ts`, and files in generated-client directories unless the change updates generated output
-  incorrectly.
+- **Generated code**: Skip generated files such as `*.generated.ts`, `*.gen.ts`, and files in generated-client directories unless the change updates generated
+  output incorrectly.
 - **Declaration merging and module augmentation**: Read all related declaration files before reporting a missing or incompatible type.
 - **No TypeScript files changed**: Inform the user and exit gracefully.
 

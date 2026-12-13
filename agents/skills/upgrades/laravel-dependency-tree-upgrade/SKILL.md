@@ -3,8 +3,8 @@ name: laravel-dependency-tree-upgrade
 description: Pre-configured wrapper around package-dependency-tree-upgrade for Laravel projects. Audits first-party and organization packages in composer.lock to find those that support the current Laravel version but not the next, creates missing SP Projects features under an upgrade initiative (existing or newly created), and records blocker relationships in the correct upgrade order.
 ---
 
-This skill is a Laravel-specific wrapper around the `package-dependency-tree-upgrade` skill. It handles the Laravel/Illuminate constraint conventions and pre-fills the
-framework package details so you only need to supply the target version and (optionally) the SP Projects upgrade initiative.
+This skill is a Laravel-specific wrapper around the `package-dependency-tree-upgrade` skill. It handles the Laravel/Illuminate constraint conventions and
+pre-fills the framework package details so you only need to supply the target version and (optionally) the SP Projects upgrade initiative.
 
 ---
 
@@ -23,8 +23,7 @@ Before invoking `package-dependency-tree-upgrade`, collect the following from th
 
 ### 1. Locate the lockfile
 
-Look for `composer.lock` in the project root, or a subdirectory if this is a monorepo (e.g.
-`application/composer.lock`). If unsure, run:
+Look for `composer.lock` in the project root, or a subdirectory if this is a monorepo (e.g. `application/composer.lock`). If unsure, run:
 
 ```bash
 find . -name "composer.lock" -not -path "*/vendor/*" -maxdepth 3
@@ -32,18 +31,18 @@ find . -name "composer.lock" -not -path "*/vendor/*" -maxdepth 3
 
 ### 2. Identify package prefixes to audit
 
-Read `composer.json` and note the vendor namespaces used for first-party and organization packages (e.g. `acme/`,
-`myorg/`). These are the packages your team owns and must upgrade — third-party packages from Packagist are maintained externally.
+Read `composer.json` and note the vendor namespaces used for first-party and organization packages (e.g. `acme/`, `myorg/`). These are the packages your team
+owns and must upgrade — third-party packages from Packagist are maintained externally.
 
 ### 3. Determine the current Laravel major version
 
-Read `composer.json` and extract the constraint on `laravel/framework`. The current major version is the highest version currently supported (e.g. `^11|^12` → current is
-`12`).
+Read `composer.json` and extract the constraint on `laravel/framework`. The current major version is the highest version currently supported (e.g. `^11|^12` →
+current is `12`).
 
 ### 4. Resolve the SP Projects project
 
-Call `mcp__sp_projects__getProjects` to list your projects and match the one for this repo (infer the name from the repo or `APP_NAME` in `.env` if unsure). Store the
-project name or ID to pass as `sp-project`. If the SP Projects MCP is unavailable, `package-dependency-tree-upgrade` falls back to a manual report.
+Call `mcp__sp_projects__getProjects` to list your projects and match the one for this repo (infer the name from the repo or `APP_NAME` in `.env` if unsure).
+Store the project name or ID to pass as `sp-project`. If the SP Projects MCP is unavailable, `package-dependency-tree-upgrade` falls back to a manual report.
 
 ---
 
@@ -51,13 +50,12 @@ project name or ID to pass as `sp-project`. If the SP Projects MCP is unavailabl
 
 ### Framework package constraints
 
-Some packages constrain `laravel/framework` directly; others only constrain individual `illuminate/*` sub-packages (e.g.
-`illuminate/support`, `illuminate/database`). Check **both** when classifying packages:
+Some packages constrain `laravel/framework` directly; others only constrain individual `illuminate/*` sub-packages (e.g. `illuminate/support`,
+`illuminate/database`). Check **both** when classifying packages:
 
-- A package that constrains `illuminate/support: ^11|^12` is equally blocked as one constraining
-  `laravel/framework: ^11|^12`
-- A package that constrains any `illuminate/*` sub-package to `^{next-version}` is already compatible for that sub-package — verify all constrained sub-packages before
-  marking it compatible
+- A package that constrains `illuminate/support: ^11|^12` is equally blocked as one constraining `laravel/framework: ^11|^12`
+- A package that constrains any `illuminate/*` sub-package to `^{next-version}` is already compatible for that sub-package — verify all constrained sub-packages
+  before marking it compatible
 
 ### Packages that often need no feature
 
@@ -78,8 +76,8 @@ Once you have gathered the above context, run the full `package-dependency-tree-
 - **sp-project:** the SP Projects project name or ID resolved via `mcp__sp_projects__getProjects`
 - **parent-feature:** `$ARGUMENTS[1]` if provided — otherwise omit and let `package-dependency-tree-upgrade` Step 0 handle initiative discovery or creation
 
-Follow all confirmation steps from `package-dependency-tree-upgrade` — present findings before creating features, and present the dependency graph before recording
-blocker relationships.
+Follow all confirmation steps from `package-dependency-tree-upgrade` — present findings before creating features, and present the dependency graph before
+recording blocker relationships.
 
 ---
 

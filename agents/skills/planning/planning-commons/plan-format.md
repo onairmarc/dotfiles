@@ -6,11 +6,11 @@ The canonical structure of the artifacts the planning pipeline produces and cons
 - **`plan-split`** decomposes a master plan into **sub-plan files** per the _Sub-plan structure_ below, carrying the _Dependency contract_.
 - **`plan-execute`** parses those sub-plans per the _Dependency contract_ and runs them.
 
-These are the load-bearing cross-skill assumptions. A change to any of them must be made here, in one place, and honored by every skill above — an edit to the sub-plan
-Dependency contract that only lands in `plan-split` silently breaks `plan-execute`'s parser.
+These are the load-bearing cross-skill assumptions. A change to any of them must be made here, in one place, and honored by every skill above — an edit to the
+sub-plan Dependency contract that only lands in `plan-split` silently breaks `plan-execute`'s parser.
 
-The `## Delivery constraints` block below is **reproduced verbatim into every emitted plan and sub-plan** so the implementing agent is bound by it from the plan alone. It
-is the one block emitters copy; keep the three constraints identical across both templates.
+The `## Delivery constraints` block below is **reproduced verbatim into every emitted plan and sub-plan** so the implementing agent is bound by it from the plan
+alone. It is the one block emitters copy; keep the three constraints identical across both templates.
 
 ---
 
@@ -166,8 +166,8 @@ documents its own planning lifecycle (e.g. `docs/_planning/README.md`), that doc
 
 ## Sub-plan structure (`plan-split`)
 
-**Filename:** `<sequence>-<slug>.md`, where `sequence` is a two-digit zero-padded number (01, 02, …) reflecting execution order and `slug`
-is a short imperative kebab-case name (`create-user-model`). **Location:** the same directory as the source `plan.md`, written alongside it.
+**Filename:** `<sequence>-<slug>.md`, where `sequence` is a two-digit zero-padded number (01, 02, …) reflecting execution order and `slug` is a short imperative
+kebab-case name (`create-user-model`). **Location:** the same directory as the source `plan.md`, written alongside it.
 
 ```markdown
 # <Title>
@@ -219,12 +219,12 @@ criteria; if the master plan has none, derive them from the steps. Include Qlty 
 
 - Copy relevant steps **verbatim** from the master plan — do not paraphrase or shorten implementation detail.
 - If a master-plan step spans multiple sub-plans, split the step text so each sub-plan contains only its portion.
-- Every sub-plan is **self-contained**: an agent reading only that file and the codebase can implement it without any other sub-plan or the master plan. Reproduce shared
-  context (schema decisions, API contracts, naming conventions) in every sub-plan that needs it — never "see plan 01 for details".
-- **Project standards & policies carry into every sub-plan.** Reproduce the subset of `$PROJECT_STANDARDS` (see [`paths.md`](paths.md))
-  that applies to each sub-plan's work in that sub-plan's Context — do not point back to the master plan.
-- **Plan-file deletion.** Reproduce the `## Plan-file deletion` block verbatim in every sub-plan. Preserve all plan artifacts until every sub-plan succeeds; only the
-  agent running `plan-execute` can delete the consumed directory.
+- Every sub-plan is **self-contained**: an agent reading only that file and the codebase can implement it without any other sub-plan or the master plan. Reproduce
+  shared context (schema decisions, API contracts, naming conventions) in every sub-plan that needs it — never "see plan 01 for details".
+- **Project standards & policies carry into every sub-plan.** Reproduce the subset of `$PROJECT_STANDARDS` (see [`paths.md`](paths.md)) that applies to each
+  sub-plan's work in that sub-plan's Context — do not point back to the master plan.
+- **Plan-file deletion.** Reproduce the `## Plan-file deletion` block verbatim in every sub-plan. Preserve all plan artifacts until every sub-plan succeeds; only
+  the agent running `plan-execute` can delete the consumed directory.
 - **Fragility context.** When a slice resolves a fragility finding, reproduce the applicable requirements from
   `~/.agents/skills/fragility-commons/subplan-contract.md`. Never replace them with a pointer to the master plan.
 
@@ -234,13 +234,13 @@ criteria; if the master plan has none, derive them from the steps. Include Qlty 
 
 This is the exact, machine-readable contract binding the two skills. Both sides must agree byte-for-byte.
 
-- **Files.** Sub-plans are `<sequence>-<slug>.md` written as siblings of the master `plan.md`. `plan-execute` lists `*.md` in the directory and **excludes `plan.md`** —
-  that is the master plan, never a sub-plan, and is never read or executed.
-- **Dependency header.** Each sub-plan carries a `## Dependencies` section with two lines: `**Blocked by:**` and `**Blocks:**`, each a comma-separated list of sub-plan
-  **filenames** or the literal `none`.
-- **Mirror invariant.** `blocked_by` and `blocks` are mirror images: if `02` is blocked by `01`, then `01` must list `02` in its `blocks`. Plans with no dependencies get
-  `none` for both. Do not invent dependencies the master plan does not imply.
-- **Identity fields `plan-execute` reads per file:** `file` (filename), `sequence` (the numeric prefix), `title` (the H1 heading),
-  `blocked_by`, `blocks`, and the full file content for implementation context.
-- **Ordering.** `plan-execute` topologically sorts the graph and implements sub-plans one at a time in `sequence` (numeric-prefix) order. A cycle is a hard error. Two
-  sub-plans that both depend only on `01` still get distinct sequence numbers and run back-to-back.
+- **Files.** Sub-plans are `<sequence>-<slug>.md` written as siblings of the master `plan.md`. `plan-execute` lists `*.md` in the directory and **excludes
+  `plan.md`** — that is the master plan, never a sub-plan, and is never read or executed.
+- **Dependency header.** Each sub-plan carries a `## Dependencies` section with two lines: `**Blocked by:**` and `**Blocks:**`, each a comma-separated list of
+  sub-plan **filenames** or the literal `none`.
+- **Mirror invariant.** `blocked_by` and `blocks` are mirror images: if `02` is blocked by `01`, then `01` must list `02` in its `blocks`. Plans with no
+  dependencies get `none` for both. Do not invent dependencies the master plan does not imply.
+- **Identity fields `plan-execute` reads per file:** `file` (filename), `sequence` (the numeric prefix), `title` (the H1 heading), `blocked_by`, `blocks`, and the
+  full file content for implementation context.
+- **Ordering.** `plan-execute` topologically sorts the graph and implements sub-plans one at a time in `sequence` (numeric-prefix) order. A cycle is a hard error.
+  Two sub-plans that both depend only on `01` still get distinct sequence numbers and run back-to-back.

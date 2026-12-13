@@ -13,8 +13,8 @@ This skill extends the base `code-review` skill with C#/.NET-specific rules.
 ~/.agents/skills/code-review/SKILL.md
 ```
 
-Follow every step defined there, applying the overrides below in the matching steps. Where a section is marked **Extension point** in the base skill, replace it entirely
-with the C#-specific version below.
+Follow every step defined there, applying the overrides below in the matching steps. Where a section is marked **Extension point** in the base skill, replace it
+entirely with the C#-specific version below.
 
 ---
 
@@ -70,8 +70,7 @@ Use `question`. If denied, continue with manual review only.
 
 ## Override: Step 5B — Framework-Specific Breaking Changes
 
-Detect the project type from config files (check for `*.csproj` referencing `Microsoft.AspNetCore`,
-`Microsoft.EntityFrameworkCore`, etc.).
+Detect the project type from config files (check for `*.csproj` referencing `Microsoft.AspNetCore`, `Microsoft.EntityFrameworkCore`, etc.).
 
 **Entity Framework Core Migrations:**
 
@@ -120,15 +119,14 @@ Detect the project type from config files (check for `*.csproj` referencing `Mic
 
 - `async void` controller actions or middleware (unhandled exceptions crash the process)
 - Blocking async code with `.Result`, `.Wait()`, or `GetAwaiter().GetResult()` on the request path (thread-pool starvation)
-- Returning `IEnumerable<T>` from API actions instead of `IActionResult` / `ActionResult<T>`
-  (loses content negotiation and status code control)
+- Returning `IEnumerable<T>` from API actions instead of `IActionResult` / `ActionResult<T>` (loses content negotiation and status code control)
 - Missing `[Authorize]` or authorization checks on endpoints that handle sensitive data
 - Storing sensitive data in `HttpContext.Items` without clearing it
 
 **Dependency Injection:**
 
-- Captive dependency: a `Singleton` service injecting a `Scoped` or `Transient` service (Scoped services are disposed after the request; the Singleton will hold a stale
-  reference)
+- Captive dependency: a `Singleton` service injecting a `Scoped` or `Transient` service (Scoped services are disposed after the request; the Singleton will hold a
+  stale reference)
 - Resolving services directly from `IServiceProvider` in application code instead of constructor injection (service locator anti-pattern)
 - Registering concrete types instead of interfaces (breaks testability)
 - Heavy work in service constructors (delays startup, complicates testing)
@@ -205,8 +203,8 @@ Or for a solution:
 dotnet build MyApp.sln --no-incremental -warnaserror:false 2>&1
 ```
 
-Parse the output. Classify each compiler warning / Roslyn analyzer finding as Actionable or Nitpick and add it to your findings collection. Clearly note whether an issue
-came from a changed file or the broader codebase.
+Parse the output. Classify each compiler warning / Roslyn analyzer finding as Actionable or Nitpick and add it to your findings collection. Clearly note whether
+an issue came from a changed file or the broader codebase.
 
 - **CS8600–CS8629** (nullable warnings): Nitpick unless it masks a real null-dereference risk
 - **CS0618** (obsolete API): Nitpick

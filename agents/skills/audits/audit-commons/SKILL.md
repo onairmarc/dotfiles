@@ -7,8 +7,8 @@ description: >-
 
 # Audit Commons
 
-A small library of reference documents shared across audit, review, and planning skills. Each document is the single source of truth for one cross-cutting concern.
-Read the document at the point it applies.
+A small library of reference documents shared across audit, review, and planning skills. Each document is the single source of truth for one cross-cutting
+concern. Read the document at the point it applies.
 
 - [Subsystem inventory fields and scratchpad](inventory.md): inventory subsystems and create the tracking scratchpad.
 - [Worker review brief and output schema](worker-brief.md): dispatch bounded subsystem review workers.

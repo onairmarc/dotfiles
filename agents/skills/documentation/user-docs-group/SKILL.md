@@ -17,8 +17,8 @@ Read and follow `~/.agents/skills/file-operations/SKILL.md`.
 ~/.agents/skills/user-docs/SKILL.md
 ```
 
-Follow every standard, guideline, and verification step defined there. The additions below run **before** you begin writing documentation — they replace the ad-hoc
-scoping phase with a structured plan-analysis phase that tells you exactly what to document and where to look.
+Follow every standard, guideline, and verification step defined there. The additions below run **before** you begin writing documentation — they replace the
+ad-hoc scoping phase with a structured plan-analysis phase that tells you exactly what to document and where to look.
 
 ---
 
@@ -28,8 +28,7 @@ If `$ARGUMENTS` contains a directory path, use it.
 
 Otherwise, use `question` to ask the user:
 
-> **Which plan directory should I document?**
-> Please provide the path to the directory containing the plan files (e.g. `docs/plans/my-epic`).
+> **Which plan directory should I document?** Please provide the path to the directory containing the plan files (e.g. `docs/plans/my-epic`).
 
 Once you have a path:
 
@@ -40,8 +39,8 @@ Once you have a path:
 
 Also resolve from `$ARGUMENTS` or ask:
 
-- **Docs output path** — where should generated documentation files be written? Default to a `docs/` directory alongside the plan directory if not specified. Confirm with
-  the user if the destination is ambiguous.
+- **Docs output path** — where should generated documentation files be written? Default to a `docs/` directory alongside the plan directory if not specified.
+  Confirm with the user if the destination is ambiguous.
 - **Target audience and domain** — who are the end users, and what domain terminology do they use? Skip if inferable from the codebase or plans.
 
 ---
@@ -52,7 +51,8 @@ Read all plan files in full. Do not treat plans as factual descriptions of what 
 
 1. **Feature boundaries** — which workflows, screens, or user-facing capabilities does this epic touch?
 2. **Named UI surfaces** — page names, button labels, field names, menu items, modals, and settings mentioned across all plans.
-3. **Intended user workflows** — the step-by-step flows described in the plans. Useful for understanding the intended experience even when the implementation differs.
+3. **Intended user workflows** — the step-by-step flows described in the plans. Useful for understanding the intended experience even when the implementation
+   differs.
 4. **Domain terminology** — application-specific language used to describe concepts to end users.
 
 Keep a running list of every named UI surface and workflow found across all plans. This is your **investigation queue** for Step 2.
@@ -61,8 +61,8 @@ Keep a running list of every named UI surface and workflow found across all plan
 
 ## Addition: Step 2 — Verify against actual code and build a delta log
 
-For each item in the investigation queue, verify what was actually built using the `user-docs` source verification checklist (Feature Existence, UI Labels, Workflows,
-Terminology).
+For each item in the investigation queue, verify what was actually built using the `user-docs` source verification checklist (Feature Existence, UI Labels,
+Workflows, Terminology).
 
 **Maintain a delta log** as you verify:
 
@@ -81,8 +81,8 @@ Before writing anything new:
 1. Use `Glob` to find existing end-user documentation files in the project (e.g., `**/*.md` under `docs/`).
 2. Read any that correspond to the features in the plans.
 3. Flag sections that contradict verified UI labels, workflows, or behavior.
-4. If existing documentation is substantially accurate, prefer updating it over replacing it. Only rewrite a file if the majority of its content is wrong or the structure
-   cannot accommodate the needed changes cleanly.
+4. If existing documentation is substantially accurate, prefer updating it over replacing it. Only rewrite a file if the majority of its content is wrong or the
+   structure cannot accommodate the needed changes cleanly.
 
 ---
 
@@ -98,8 +98,7 @@ Before writing, I found the following divergences between the plans and the impl
 
 **[Feature / UI Surface]**
 
-> Plan described: *...*
-> Code implements: *...*
+> Plan described: *...* Code implements: *...*
 
 ❓ Should I document the implemented behavior, note the divergence, or skip this feature?
 
@@ -140,8 +139,7 @@ All documentation reflects the verified current state of the application.
 
 Then ask:
 
-> Documentation has been written to the output directory. Would you like me to cover any additional features,
-> adjust scope, or refine any section?
+> Documentation has been written to the output directory. Would you like me to cover any additional features, adjust scope, or refine any section?
 
 ---
 

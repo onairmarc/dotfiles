@@ -3,14 +3,15 @@
 For cross-process mutual exclusion, use `EncoreDigitalGroup\StdLib\Objects\Support\DistributedLock` from `encoredigitalgroup/stdlib`. Reserve `lockForUpdate()`
 for an atomic multi-row write inside a transaction.
 
-`lockForUpdate()` ties the mutex lifetime to a database transaction, so a queue worker holds an open connection for the entire critical section. On a busy fleet the
-connection pool exhausts quickly and throughput collapses. A cache lock is cheap, observable, and decouples the mutex from the storage write. Transactions still wrap the
-actual write for atomicity; the concurrency guard is a separate layer above it.
+`lockForUpdate()` ties the mutex lifetime to a database transaction, so a queue worker holds an open connection for the entire critical section. On a busy fleet
+the connection pool exhausts quickly and throughput collapses. A cache lock is cheap, observable, and decouples the mutex from the storage write. Transactions
+still wrap the actual write for atomicity; the concurrency guard is a separate layer above it.
 
 **Rules:**
 
-- Give each logical lock one concrete subclass. Its `scope(int|string $scope): static` builds the entity-scoped key and returns `static::named($key)`.
-  The base class uses that exact string; it adds no class name or separator. Preserve existing keys across deployments. New keys follow [Cache Key Naming](./cache-key-naming.md).
+- Give each logical lock one concrete subclass. Its `scope(int|string $scope): static` builds the entity-scoped key and returns `static::named($key)`. The base
+  class uses that exact string; it adds no class name or separator. Preserve existing keys across deployments. New keys follow
+  [Cache Key Naming](./cache-key-naming.md).
 - Call the concrete lock's `scope(...)->execute($callback)`. Set the TTL and maximum wait for this operation on the lock type. The base defaults are 30 seconds
   and zero seconds respectively; `withTtlSeconds()` and `withBlockSeconds()` override them on an instance. Account for `LockTimeoutException` on contention.
 - Atomic multi-row writes that must succeed-or-rollback together are wrapped in `DB::transaction(...)` — the right tool for atomicity, not for concurrency.

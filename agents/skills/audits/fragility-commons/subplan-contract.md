@@ -1,6 +1,7 @@
 # Fragility sub-plan contract
 
-For every slice that resolves a fragility finding, `plan-split` copies the relevant details into the sub-plan's `## Context`, `## Steps`, and acceptance criteria:
+For every slice that resolves a fragility finding, `plan-split` copies the relevant details into the sub-plan's `## Context`, `## Steps`, and acceptance
+criteria:
 
 - Finding IDs and the proved failure chain.
 - The required simplified target shape, when selected.

@@ -1,7 +1,7 @@
 # Subsystem Inventory Format
 
-Canonical structure for the subsystem inventory and the coordinator's scratchpad. Both audit skills use this format so findings are comparable across whole-repo and
-change-scoped audits.
+Canonical structure for the subsystem inventory and the coordinator's scratchpad. Both audit skills use this format so findings are comparable across whole-repo
+and change-scoped audits.
 
 ---
 

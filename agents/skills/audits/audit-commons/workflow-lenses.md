@@ -1,9 +1,10 @@
 # Workflow lenses
 
-This is the single entry point for the cross-cutting code and plan lenses. Read this file once at the review point, then read each linked lens once and evaluate it once.
-Do not repeat a lens elsewhere in the same workflow.
+This is the single entry point for the cross-cutting code and plan lenses. Read this file once at the review point, then read each linked lens once and evaluate
+it once. Do not repeat a lens elsewhere in the same workflow.
 
-This index is read-only guidance. It does not invoke a skill, create a plan, or start another audit. Calling workflows retain control of their own execution order.
+This index is read-only guidance. It does not invoke a skill, create a plan, or start another audit. Calling workflows retain control of their own execution
+order.
 
 ## Required lenses
 

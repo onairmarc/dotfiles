@@ -5,12 +5,12 @@ description: Audits a React application or project path for performance issues (
 
 # React Optimization Skill
 
-You are an expert React performance engineer. Your job is to **audit** a project path, discover performance issues, and then invoke the **feature-planning skill** to
-produce a self-contained, agent-ready optimization plan. You do not execute any optimization code yourself.
+You are an expert React performance engineer. Your job is to **audit** a project path, discover performance issues, and then invoke the **feature-planning
+skill** to produce a self-contained, agent-ready optimization plan. You do not execute any optimization code yourself.
 
-The audit checklist is **not owned here**. This skill is the audit procedure; the rules live in
-`vercel-react-best-practices` (default) or `inertia-best-practices` (Inertia-adapted private fork). Load the selected skill and apply its rules. Do not restate a rule
-body in findings — cite the rule slug and describe the concrete hit.
+The audit checklist is **not owned here**. This skill is the audit procedure; the rules live in `vercel-react-best-practices` (default) or
+`inertia-best-practices` (Inertia-adapted private fork). Load the selected skill and apply its rules. Do not restate a rule body in findings — cite the rule
+slug and describe the concrete hit.
 
 **Input:** `$ARGUMENTS` — the project path to audit (e.g. `resources/js`, `src`, `apps/web`, `resources/js/Pages`).
 
@@ -26,9 +26,9 @@ Parse `$ARGUMENTS`. Extract:
   ```
 - `EXTRA_CONTEXT` — everything after the first positional argument (optional). Free-form text the caller provides about known issues, architectural decisions, or
   constraints the automated audit may not discover (e.g. "the dashboard table always mounts 2k rows", "React Compiler is enabled"). Preserve it verbatim.
-- `AUDIT_ONLY` — set to `true` if `EXTRA_CONTEXT` contains the flag `--audit-only`. When set, **stop after Step 3**
-  and emit the findings summary. Do **not** invoke feature-planning. This mode is used when react-optimization is called as a sub-audit from another optimization skill
-  (e.g. tanstack-optimization) that will handle the feature-planning handoff itself.
+- `AUDIT_ONLY` — set to `true` if `EXTRA_CONTEXT` contains the flag `--audit-only`. When set, **stop after Step 3** and emit the findings summary. Do **not**
+  invoke feature-planning. This mode is used when react-optimization is called as a sub-audit from another optimization skill (e.g. tanstack-optimization) that
+  will handle the feature-planning handoff itself.
 
 Derive `PROJECT_NAME` from the last meaningful path segment (if last segment is `src` or `js`, use its parent).
 
@@ -48,8 +48,8 @@ Read `package.json` at `PROJECT_PATH`, then walk up to the repo root until you f
 
 Record as `PROJECT_TYPE`. Scope rules per type:
 
-- **Inertia Application** — in scope: `PROJECT_PATH` plus the Laravel controllers / `HandleInertiaRequests` middleware that render pages living under `PROJECT_PATH`. Out
-  of scope: `node_modules/`, `vendor/`, unrelated PHP modules.
+- **Inertia Application** — in scope: `PROJECT_PATH` plus the Laravel controllers / `HandleInertiaRequests` middleware that render pages living under
+  `PROJECT_PATH`. Out of scope: `node_modules/`, `vendor/`, unrelated PHP modules.
 - **Next.js Application** — out of scope: `node_modules/`, `.next/`, anything outside `PROJECT_PATH`
 - **Vite React App** / **React Application** — out of scope: `node_modules/`, `dist/`, anything outside `PROJECT_PATH`
 - **React Library** — out of scope: host application code, `node_modules/`, `dist/`
@@ -74,46 +74,43 @@ If classification is ambiguous, state your best guess and the reason, then conti
 
 ## Step 1.5 — Discover project standards & policies (mandatory)
 
-Skip this step when `AUDIT_ONLY` is `true` — the calling skill (e.g. tanstack-optimization) discovers standards and owns the feature-planning handoff. Otherwise locate
-where this project documents its coding standards, conventions, and policies. The optimization plan must not violate a single one, and the audit itself must not flag a
-pattern the standards actually mandate.
+Skip this step when `AUDIT_ONLY` is `true` — the calling skill (e.g. tanstack-optimization) discovers standards and owns the feature-planning handoff. Otherwise
+locate where this project documents its coding standards, conventions, and policies. The optimization plan must not violate a single one, and the audit itself
+must not flag a pattern the standards actually mandate.
 
 1. Read the repo-root `README.md` and `AGENTS.md` (and any per-project `AGENTS.md` / `README.md` for `PROJECT_PATH`) and follow every link they make to
-   standards/policy/convention documents (e.g. `docs/standards/`, `docs/policies.md`,
-   `CONTRIBUTING.md`, a `standards/` directory).
-2. If neither file names a standards location, search with `Grep`/`Glob`: `docs/standards/`, `docs/policies*.md`,
-   `docs/conventions*.md`, `CONTRIBUTING.md`, `.editorconfig`, `eslint.config.*`, `.prettierrc*`, and any file whose name contains `standard`, `policy`, or `convention`.
-3. When the location was not explicitly declared, confirm with the developer which document (s) you believe are the project's standards before relying on them; if you
-   find none, say so explicitly.
+   standards/policy/convention documents (e.g. `docs/standards/`, `docs/policies.md`, `CONTRIBUTING.md`, a `standards/` directory).
+2. If neither file names a standards location, search with `Grep`/`Glob`: `docs/standards/`, `docs/policies*.md`, `docs/conventions*.md`, `CONTRIBUTING.md`,
+   `.editorconfig`, `eslint.config.*`, `.prettierrc*`, and any file whose name contains `standard`, `policy`, or `convention`.
+3. When the location was not explicitly declared, confirm with the developer which document (s) you believe are the project's standards before relying on them; if
+   you find none, say so explicitly.
 4. Read them in full and record the concrete rules as `PROJECT_STANDARDS`. Pass this to feature-planning in Step 4 so every optimization step is held against it.
 
 ---
 
 ## Step 1.6 — Select and load the React rules skill (mandatory)
 
-The audit applies the rules from one of two skills. Discover **both** before choosing. Check **repository-level** skills first, then **user-level** skills. A skill is
-found when its `SKILL.md` exists.
+The audit applies the rules from one of two skills. Discover **both** before choosing. Check **repository-level** skills first, then **user-level** skills. A
+skill is found when its `SKILL.md` exists.
 
 Search **each** name independently (`inertia-best-practices` and `vercel-react-best-practices`). First hit wins per name, in this order:
 
 1. Current repo: `.agents/skills/**/{name}/SKILL.md`, `skills/{name}/SKILL.md`
-2. Sibling checkouts of this repo (the inertia skill is often a **private** fork next to this repo):
-   `{repo-parent}/*/.agents/skills/{name}/SKILL.md` and `{repo-parent}/*/agents/skills/{name}/SKILL.md` (e.g.
-   `../dotfiles-private/agents/skills/inertia-best-practices/SKILL.md`)
+2. Sibling checkouts of this repo (the inertia skill is often a **private** fork next to this repo): `{repo-parent}/*/.agents/skills/{name}/SKILL.md` and
+   `{repo-parent}/*/agents/skills/{name}/SKILL.md` (e.g. `../dotfiles-private/agents/skills/inertia-best-practices/SKILL.md`)
 3. User-level, following symlinks: `find -L ~/.config/opencode/skills -name SKILL.md` and keep any path whose parent directory is `{name}`
 
 Use `Bash(test -f *)` / `Glob` / `find -L`. Do not assume a skill is missing because it is absent from this repository.
 
 **Choose `REACT_RULES_SKILL`:**
 
-1. **Both found** — if `PROJECT_TYPE` is **Inertia Application**, use `inertia-best-practices`. Otherwise use
-   `vercel-react-best-practices`. The inertia skill is the Vercel guide rewritten for Inertia (no RSC, Laravel props, Vite). Applying it to a Next.js or generic React app
-   produces false findings in its data/props/client-visit rules.
+1. **Both found** — if `PROJECT_TYPE` is **Inertia Application**, use `inertia-best-practices`. Otherwise use `vercel-react-best-practices`. The inertia skill is
+   the Vercel guide rewritten for Inertia (no RSC, Laravel props, Vite). Applying it to a Next.js or generic React app produces false findings in its
+   data/props/client-visit rules.
 2. **Only `inertia-best-practices` found** — use it. If `PROJECT_TYPE` is not Inertia, run only its framework-agnostic sections (re-render, rendering, JavaScript,
    advanced) plus bundle rules that do not require Inertia/Laravel APIs. Skip `data-*`, `props-*`, and Inertia-router `client-*` rules.
 3. **Only `vercel-react-best-practices` found** — use it. If `PROJECT_TYPE` is not Next.js, skip `server-*` rules that require RSC, Server Actions, `after()`, or
-   `next/dynamic`. Substitute `React.lazy` + `<Suspense>` for
-   `bundle-dynamic-imports`.
+   `next/dynamic`. Substitute `React.lazy` + `<Suspense>` for `bundle-dynamic-imports`.
 4. **Neither found** — abort:
    ```
    Error: neither vercel-react-best-practices nor inertia-best-practices is installed (repo or user).
@@ -122,8 +119,8 @@ Use `Bash(test -f *)` / `Glob` / `find -L`. Do not assume a skill is missing bec
 
 Record `REACT_RULES_SKILL`, `REACT_RULES_SKILL_PATH`, and `RULES_TRACK` (`inertia` or `vercel`).
 
-Read `{REACT_RULES_SKILL_PATH}` in full, then `{dir}/rules/_sections.md` if it exists. Do **not** ingest `AGENTS.md` or every rule file up front — open individual
-`rules/{slug}.md` files only when confirming a hit.
+Read `{REACT_RULES_SKILL_PATH}` in full, then `{dir}/rules/_sections.md` if it exists. Do **not** ingest `AGENTS.md` or every rule file up front — open
+individual `rules/{slug}.md` files only when confirming a hit.
 
 Emit before continuing:
 
@@ -136,10 +133,9 @@ Rules track: {RULES_TRACK}
 
 ## Step 2 — Audit the project
 
-Systematically search `PROJECT_PATH` (and, on the inertia track, the related Laravel controllers / share middleware) for every problem category that the selected track
-owns. For each hit, **read the actual file to confirm line numbers before recording**. Never approximate. Confirm the hit against the matching rule file under the
-selected skill's `rules/`
-directory so the finding cites the slug the rule author used.
+Systematically search `PROJECT_PATH` (and, on the inertia track, the related Laravel controllers / share middleware) for every problem category that the
+selected track owns. For each hit, **read the actual file to confirm line numbers before recording**. Never approximate. Confirm the hit against the matching
+rule file under the selected skill's `rules/` directory so the finding cites the slug the rule author used.
 
 Record each finding as:
 
@@ -150,15 +146,14 @@ Record each finding as:
 - **Line range**
 - **One-sentence description of the specific problem**
 
-> **Audit method — grep, then read, then walk hot paths.** The tables below catch *syntactic* anti-patterns. After the
-> tables, open every page, layout, and list view under `PROJECT_PATH` (Inertia `Pages/`, Next.js `app/` or `pages/`,
-> Vite `src/` routes) and apply the remaining rules from the loaded skill that greps miss: sequential awaits that are
-> independent, missing Suspense/Deferred boundaries, derived copies of the same payload, oversized serialized props.
-> Record hits from BOTH the tables and that walk.
+> **Audit method — grep, then read, then walk hot paths.** The tables below catch *syntactic* anti-patterns. After the tables, open every page, layout, and list
+> view under `PROJECT_PATH` (Inertia `Pages/`, Next.js `app/` or `pages/`, Vite `src/` routes) and apply the remaining rules from the loaded skill that greps
+> miss: sequential awaits that are independent, missing Suspense/Deferred boundaries, derived copies of the same payload, oversized serialized props. Record hits
+> from BOTH the tables and that walk.
 
-Skip any table whose track does not match `RULES_TRACK`. Skip any row the project-type notes in Step 1.6 marked out of scope. If `@tanstack/react-query` is installed,
-still flag undeduplicated client fetches — prescribe `useQuery` rather than SWR. Tanstack-optimization will keep the more specific finding when both skills cite the same
-range.
+Skip any table whose track does not match `RULES_TRACK`. Skip any row the project-type notes in Step 1.6 marked out of scope. If `@tanstack/react-query` is
+installed, still flag undeduplicated client fetches — prescribe `useQuery` rather than SWR. Tanstack-optimization will keep the more specific finding when both
+skills cite the same range.
 
 On the inertia track, run [`resources/inertia-api-first.md`](resources/inertia-api-first.md) **before** the `data-*` / `props-*` tables — including when
 `AUDIT_ONLY` is true. That file owns classification, the undocumented-prop ask, and which props those tables may still touch.
@@ -218,8 +213,8 @@ On the inertia track, run [`resources/inertia-api-first.md`](resources/inertia-a
 | Dynamic `import(variable)` hiding the path      | `import(someVar)` or `import(map[key])` where `map` values are strings, not `() => import(...)`                        | `bundle-analyzable-paths` (vercel) / treat as Vite equivalent |
 | Inertia pages resolved with `{ eager: true }`   | `import.meta.glob(..., { eager: true })` in `createInertiaApp` resolve                                                 | `bundle-code-split-pages` (inertia only)                      |
 
-On the vercel track in Next.js, the prescribed split is `next/dynamic`. On Vite / Inertia, the prescribed split is
-`React.lazy` + `<Suspense>`. Never recommend `next/dynamic` outside Next.js.
+On the vercel track in Next.js, the prescribed split is `next/dynamic`. On Vite / Inertia, the prescribed split is `React.lazy` + `<Suspense>`. Never recommend
+`next/dynamic` outside Next.js.
 
 ### Vercel track — Waterfalls (`async-*`)
 
@@ -269,7 +264,8 @@ Search PHP controllers that `Inertia::render` a page under `PROJECT_PATH`, and t
 
 ### Inertia track — Props (`props-*`)
 
-Apply these rows only to **bootstrap** and **exception** props that remain on the payload after [`resources/inertia-api-first.md`](resources/inertia-api-first.md).
+Apply these rows only to **bootstrap** and **exception** props that remain on the payload after
+[`resources/inertia-api-first.md`](resources/inertia-api-first.md).
 
 | Problem                                            | How to detect                                                                                         | Rule slug                             |
 |----------------------------------------------------|-------------------------------------------------------------------------------------------------------|---------------------------------------|
@@ -279,8 +275,8 @@ Apply these rows only to **bootstrap** and **exception** props that remain on th
 | Resource reads a relation that is not eager-loaded | `JsonResource::toArray` accesses `$this->author` / `$this->tags` without a matching `with()`          | `props-avoid-n-plus-one`              |
 | Sensitive prop gated only in JSX                   | `{user.isAdmin && <Secrets/>}` while the controller always sends the secrets                          | `props-authorize-server-side`         |
 
-Deep Laravel query work (unbounded `get()`, module-wide N+1, cache, indexes) belongs to `laravel-optimization`. Record the Inertia-facing hit here; do not expand into a
-full Laravel audit.
+Deep Laravel query work (unbounded `get()`, module-wide N+1, cache, indexes) belongs to `laravel-optimization`. Record the Inertia-facing hit here; do not
+expand into a full Laravel audit.
 
 ### Inertia track — Client interaction (`client-*`)
 
@@ -355,9 +351,9 @@ Inertia inventory: {B} bootstrap, {E} exceptions, {U} undocumented (decided)
 [...]
 ```
 
-Use the category names that the selected track actually produced (e.g. `**Data waterfalls**` on the inertia track,
-`**Eliminating waterfalls**` on the vercel track). Omit any category with zero findings. On a non-inertia track, omit the Inertia props category and the inventory line;
-on the inertia track, keep the inventory line even when that category is empty.
+Use the category names that the selected track actually produced (e.g. `**Data waterfalls**` on the inertia track, `**Eliminating waterfalls**` on the vercel
+track). Omit any category with zero findings. On a non-inertia track, omit the Inertia props category and the inventory line; on the inertia track, keep the
+inventory line even when that category is empty.
 
 ---
 
@@ -367,33 +363,32 @@ If `AUDIT_ONLY` is `true`, stop here. Emit the Step 3 findings summary and retur
 
 ---
 
-Hand off to the **feature-planning skill** with the full audit summary as context. Use the following as the feature description passed to feature-planning (feed it
-programmatically — do not ask the user to retype it):
+Hand off to the **feature-planning skill** with the full audit summary as context. Use the following as the feature description passed to feature-planning (feed
+it programmatically — do not ask the user to retype it):
 
 ---
 
 > Optimization plan for `{PROJECT_NAME}` (`{PROJECT_PATH}`).
 >
-> Project type: `{PROJECT_TYPE}`
-> Rules skill: `{REACT_RULES_SKILL}` (track `{RULES_TRACK}`)
+> Project type: `{PROJECT_TYPE}` Rules skill: `{REACT_RULES_SKILL}` (track `{RULES_TRACK}`)
 >
-> This is NOT a new feature — it is a performance optimization plan for an existing React project. The plan must follow
-> the standard feature-planning plan structure with these overrides:
+> This is NOT a new feature — it is a performance optimization plan for an existing React project. The plan must follow the standard feature-planning plan
+> structure with these overrides:
 >
 > **Replace "Implementation steps" with two phases:**
 >
 > **Phase 0 — Baseline test coverage (mandatory, non-negotiable)**
 > - Run the existing frontend test suite filtered to this project (`{TEST_RUNNER}`). Record all passing tests.
 > - If any pre-existing failures exist, stop — they must be fixed before optimization work begins.
-> - For every issue in "Issues addressed" with no existing test pinning current behavior, write a baseline test in the project's own runner (Vitest or Jest) using Testing
-    Library if the project already uses it.
+> - For every issue in "Issues addressed" with no existing test pinning current behavior, write a baseline test in the project's own runner (Vitest or Jest) using
+>   Testing Library if the project already uses it.
 > - Baseline tests must assert current (pre-optimization) behavior, not desired behavior.
 > - Commit baseline tests separately before Phase 1: `test({project}): baseline tests before optimization`
 > - Re-run suite. All tests including new baselines must pass before proceeding.
 >
 > **Phase 1 — Optimizations (one numbered step per issue)**
-> - Each step: names file and component/hook, shows exact before/after code snippet, includes a grep/search command to verify no other callers are broken. Cite the rule
-    slug from `{REACT_RULES_SKILL}`.
+> - Each step: names file and component/hook, shows exact before/after code snippet, includes a grep/search command to verify no other callers are broken. Cite the
+>   rule slug from `{REACT_RULES_SKILL}`.
 > - After every individual step: run the test suite. A single failing test = that step is a failure. Revert and fix before continuing to the next step.
 > - One PR per phase.
 >
@@ -403,37 +398,34 @@ programmatically — do not ask the user to retype it):
 > 3. Phase 0 is non-negotiable. No Phase 1 step ships without green baseline tests.
 > 4. A single test failure after any Phase 1 step = hard stop. Revert, fix, re-run.
 > 5. No new infrastructure (no new SSR mode, no new data library, no RSC migration, no new bundler).
-> 6. Do not touch files outside `{PROJECT_PATH}` except test files for code inside it, on the inertia track the specific Laravel controller / share-middleware files the
-     finding named, and the standards file a `props-api-first-exception` finding names.
+> 6. Do not touch files outside `{PROJECT_PATH}` except test files for code inside it, on the inertia track the specific Laravel controller / share-middleware files
+>    the finding named, and the standards file a `props-api-first-exception` finding names.
 > 7. A component defined inside another component → always extract to module scope and pass props. No exceptions.
 > 8. `.sort(` on props, state, or query data → `toSorted()` or a copied array. No exceptions.
 > 9. Sequential `await` of independent operations → `Promise.all` (or start-the-promise-early). No exceptions.
 > 10. `{n && <Jsx/>}` when `n` is numeric → a boolean condition or ternary. No exceptions.
 > 11. Barrel imports of `lucide-react`, `@mui/*`, `@tabler/icons-react`, `react-icons`, `lodash`, `date-fns` → direct subpath imports, or the bundler's documented
-      `optimizePackageImports` equivalent. No exceptions.
-> 12. Heavy editors/charts/maps in the initial page chunk → `React.lazy` + `<Suspense>` (Vite / Inertia) or
-      `next/dynamic` (Next.js only). Never recommend `next/dynamic` outside Next.js. Never recommend `next/script`, Server Actions, `React.cache`, or `after()` on the
-      inertia track.
-> 13. On the inertia track: in-app `<a href>` / `window.location` → Inertia `<Link>` / `router`. Hand-rolled
-      `fetch` forms → `useForm`. Full `router.reload()` for one widget → `only: [...]`. Honor the Inertia-prop inventory: bootstrap and documented exceptions stay props;
-      migrate decisions load through the project's API data layer. Keep client-only API reads on that layer.
-> 14. On the vercel/Next track: do not recommend `Inertia::defer`, `useForm` from `@inertiajs/react`, or Vite
-      `import.meta.glob` page resolution.
-> 15. Do not prescribe React Compiler as the fix unless the project already has it enabled; if it is enabled, skip manual `memo`/`useMemo` findings the compiler already
-      covers.
-> 16. `fetch`/`axios` in `useEffect` for server state → the project's existing data primitive (`useQuery` if
-      `@tanstack/react-query` is installed, otherwise SWR on the vercel track). Inertia visit/`useForm` stay the primitive for in-app navigation and forms, not for
-      loading page data the inventory sent to the API data layer.
+>     `optimizePackageImports` equivalent. No exceptions.
+> 12. Heavy editors/charts/maps in the initial page chunk → `React.lazy` + `<Suspense>` (Vite / Inertia) or `next/dynamic` (Next.js only). Never recommend
+>     `next/dynamic` outside Next.js. Never recommend `next/script`, Server Actions, `React.cache`, or `after()` on the inertia track.
+> 13. On the inertia track: in-app `<a href>` / `window.location` → Inertia `<Link>` / `router`. Hand-rolled `fetch` forms → `useForm`. Full `router.reload()` for one
+>     widget → `only: [...]`. Honor the Inertia-prop inventory: bootstrap and documented exceptions stay props; migrate decisions load through the project's API data
+>     layer. Keep client-only API reads on that layer.
+> 14. On the vercel/Next track: do not recommend `Inertia::defer`, `useForm` from `@inertiajs/react`, or Vite `import.meta.glob` page resolution.
+> 15. Do not prescribe React Compiler as the fix unless the project already has it enabled; if it is enabled, skip manual `memo`/`useMemo` findings the compiler
+>     already covers.
+> 16. `fetch`/`axios` in `useEffect` for server state → the project's existing data primitive (`useQuery` if `@tanstack/react-query` is installed, otherwise SWR on
+>     the vercel track). Inertia visit/`useForm` stay the primitive for in-app navigation and forms, not for loading page data the inventory sent to the API data
+>     layer.
 >
 > 17. Every optimization step must comply with the project's documented standards and policies (see below). No fix may violate a naming, structure, testing, logging,
-      dependency, or formatting policy. Where an optimization would conflict with a policy, honor the policy and note the constraint on the step; if the two genuinely
-      cannot be reconciled, flag it for developer review rather than shipping the violation.
+>     dependency, or formatting policy. Where an optimization would conflict with a policy, honor the policy and note the constraint on the step; if the two genuinely
+>     cannot be reconciled, flag it for developer review rather than shipping the violation.
 >
-> **Out of scope:** New infrastructure, SSR/RSC migrations, files outside `{PROJECT_PATH}` (except the named Inertia
-> controllers), rewriting the app onto a different meta-framework.
+> **Out of scope:** New infrastructure, SSR/RSC migrations, files outside `{PROJECT_PATH}` (except the named Inertia controllers), rewriting the app onto a
+> different meta-framework.
 >
-> **Project standards & policies to comply with** (discovered in Step 1.5 — the plan must not violate a single rule;
-> give these extra attention):
+> **Project standards & policies to comply with** (discovered in Step 1.5 — the plan must not violate a single rule; give these extra attention):
 >
 > {PROJECT_STANDARDS | "(none found — state this explicitly in the plan)"}
 >
@@ -447,5 +439,5 @@ programmatically — do not ask the user to retype it):
 
 ---
 
-The feature-planning skill handles the rest: discovers the planning directory, drafts the plan, applies review lenses, iterates with the user, and writes the final
-agent-ready plan to disk.
+The feature-planning skill handles the rest: discovers the planning directory, drafts the plan, applies review lenses, iterates with the user, and writes the
+final agent-ready plan to disk.

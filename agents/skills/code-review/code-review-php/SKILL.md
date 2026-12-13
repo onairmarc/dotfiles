@@ -13,8 +13,8 @@ This skill extends the base `code-review` skill with PHP/Laravel-specific rules.
 ~/.agents/skills/code-review/SKILL.md
 ```
 
-Follow every step defined there, applying the overrides below in the matching steps. Where a section is marked **Extension point** in the base skill, replace it entirely
-with the PHP-specific version below.
+Follow every step defined there, applying the overrides below in the matching steps. Where a section is marked **Extension point** in the base skill, replace it
+entirely with the PHP-specific version below.
 
 ## Override: Step 2 — File Filter
 
@@ -161,8 +161,8 @@ If user approved PHPStan execution:
 vendor/bin/phpstan analyse path/to/File1.php path/to/File2.php --error-format=json
 ```
 
-Parse the JSON output. Classify each PHPStan finding as Actionable or Nitpick and add it to your findings collection. Keep analysis scoped to the changed files unless the
-user explicitly asks for a whole-repository review.
+Parse the JSON output. Classify each PHPStan finding as Actionable or Nitpick and add it to your findings collection. Keep analysis scoped to the changed files
+unless the user explicitly asks for a whole-repository review.
 
 ---
 

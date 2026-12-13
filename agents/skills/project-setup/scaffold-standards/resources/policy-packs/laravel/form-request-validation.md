@@ -2,8 +2,8 @@
 
 Every controller endpoint accepts user-supplied data through a dedicated Form Request. Controllers and component actions assume the input is already valid.
 
-The boundary is the only place that knows the full rule set for a controller endpoint, including custom messages and authorization. Spreading rules across the controller,
-service, and model creates separate contracts that drift. A Form Request gives each controller endpoint one named input contract while keeping
+The boundary is the only place that knows the full rule set for a controller endpoint, including custom messages and authorization. Spreading rules across the
+controller, service, and model creates separate contracts that drift. A Form Request gives each controller endpoint one named input contract while keeping
 `spatie/laravel-data` `Data` objects available for cross-module and serialization contracts rather than HTTP input.
 
 **Rules:**
@@ -17,7 +17,8 @@ service, and model creates separate contracts that drift. A Form Request gives e
 - Livewire components validate through `rules()` or `#[Validate]` attributes; the rules live in one place per component.
 - Custom messages live beside the rules in the Form Request.
 - Client-side validation is a UX convenience; the server remains authoritative and a `422` is the final word.
-- {{GEN:name where Form Requests live given {{MODULE_LAYOUT}}, and how a controller maps validated input into the project's cross-module Data contracts. Detect and confirm.}}
+- {{GEN:name where Form Requests live given {{MODULE_LAYOUT}}, and how a controller maps validated input into the project's cross-module Data contracts. Detect
+  and confirm.}}
 
 **Example:**
 

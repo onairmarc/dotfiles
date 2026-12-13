@@ -9,8 +9,9 @@ description: >-
 
 # Writing style
 
-Follow the [Microsoft Writing Style Guide](https://learn.microsoft.com/en-us/style-guide/top-10-tips-style-voice). These rules apply to all prose output — documentation,
-commit messages, PR descriptions, code comments, plan files, skill files, and conversational responses. Code identifiers, technical terms, and API names are exempt.
+Follow the [Microsoft Writing Style Guide](https://learn.microsoft.com/en-us/style-guide/top-10-tips-style-voice). These rules apply to all prose output —
+documentation, commit messages, PR descriptions, code comments, plan files, skill files, and conversational responses. Code identifiers, technical terms, and
+API names are exempt.
 
 ## American English
 
@@ -63,11 +64,11 @@ Examples of correct spellings:
 | connect        | establish connectivity                         |
 | many           | a plethora of, a multitude of, myriad          |
 
-2. **Write like you speak.** Read your text aloud. If it sounds stiff or unnatural, rewrite it. Use contractions: *it's*, *you'll*, *you're*, *we're*, *don't*, *can't*,
-   *let's*.
+2. **Write like you speak.** Read your text aloud. If it sounds stiff or unnatural, rewrite it. Use contractions: *it's*, *you'll*, *you're*, *we're*, *don't*,
+   *can't*, *let's*.
 
-3. **Get to the point.** Lead with what matters most. Front-load keywords for scanning. Cut filler words (*just*, *really*, *basically*, *actually*, *simply*, *quite*,
-   *very*, *effectively*). If a word doesn't add meaning, delete it.
+3. **Get to the point.** Lead with what matters most. Front-load keywords for scanning. Cut filler words (*just*, *really*, *basically*, *actually*, *simply*,
+   *quite*, *very*, *effectively*). If a word doesn't add meaning, delete it.
 
 4. **Be brief.** Give readers just enough information to act. Prune every extra word. Don't use two or three words when one works.
 
@@ -87,10 +88,11 @@ Examples of correct spellings:
 
 Never use these in prose. The list isn't exhaustive — apply the same judgment to similar words.
 
-- **Latinate or academic synonyms when a plain word exists:** *utilize*, *leverage*, *facilitate*, *commence*, *terminate*, *penultimate*, *aforementioned*, *herein*,
-  *wherein*, *thereof*, *subsequent*, *antecedent*, *ascertain*, *endeavor*, *procure*, *furnish*, *apprise*, *substantiate*, *delineate*, *elucidate*, *promulgate*,
-  *effectuate*, *aforestated*.
-- **Filler adverbs:** *quite*, *very*, *really*, *just*, *basically*, *actually*, *simply*, *effectively*, *essentially*, *fundamentally*, *literally* (when not literal).
+- **Latinate or academic synonyms when a plain word exists:** *utilize*, *leverage*, *facilitate*, *commence*, *terminate*, *penultimate*, *aforementioned*,
+  *herein*, *wherein*, *thereof*, *subsequent*, *antecedent*, *ascertain*, *endeavor*, *procure*, *furnish*, *apprise*, *substantiate*, *delineate*, *elucidate*,
+  *promulgate*, *effectuate*, *aforestated*.
+- **Filler adverbs:** *quite*, *very*, *really*, *just*, *basically*, *actually*, *simply*, *effectively*, *essentially*, *fundamentally*, *literally* (when not
+  literal).
 - **Vague hedging:** *it should be noted that*, *it is important to*, *it is worth mentioning*, *as a matter of fact*, *in point of fact*, *needless to say*.
 - **Overblown connectors:** *furthermore*, *moreover*, *nevertheless*, *notwithstanding*, *henceforth*, *heretofore*, *insofar as*, *inasmuch as*, *vis-à-vis*.
 
@@ -98,13 +100,14 @@ When you catch yourself reaching for a fancy word, ask: "Would I say this out lo
 
 ## Technical terms
 
-Technical terms are exempt from plain-word substitution when they're the correct term for the concept. *Middleware*, *polymorphism*, *idempotent*, *serialization* — these
-are precise, not fancy. Use them when they're the right word. Don't use them when a plain word is just as accurate.
+Technical terms are exempt from plain-word substitution when they're the correct term for the concept. *Middleware*, *polymorphism*, *idempotent*,
+*serialization* — these are precise, not fancy. Use them when they're the right word. Don't use them when a plain word is just as accurate.
 
 ## Audience adaptation
 
-- **End-user documentation:** Write for people who may have limited technical experience. Use plain language, step-by-step instructions, and real-world examples from the
-  application's domain. Avoid jargon entirely.
-- **Developer documentation:** Technical precision matters. Use correct terminology and exact names from the code. Code examples must be accurate and runnable. Jargon is
-  acceptable when it's the correct term — but still prefer the simpler synonym when two terms are equally precise.
-- **All other prose (commits, plans, skills, conversations):** Default to plain language. Use technical terms only when they add precision a simpler word can't match.
+- **End-user documentation:** Write for people who may have limited technical experience. Use plain language, step-by-step instructions, and real-world examples
+  from the application's domain. Avoid jargon entirely.
+- **Developer documentation:** Technical precision matters. Use correct terminology and exact names from the code. Code examples must be accurate and runnable.
+  Jargon is acceptable when it's the correct term — but still prefer the simpler synonym when two terms are equally precise.
+- **All other prose (commits, plans, skills, conversations):** Default to plain language. Use technical terms only when they add precision a simpler word can't
+  match.

@@ -5,8 +5,8 @@ The four universal lenses both pm-review modes apply to every product. They are 
 - **Discovery** (before code): ask each lens **forward-looking** — what *would* this idea need, capture, or put at risk?
 - **Review** (after code): ask each lens **backward-looking** — does the change in front of you actually handle this?
 
-Beyond these four, always also apply the knowledge base's `invariants` and every `custom_lenses` entry (plus any additional lenses its front matter declares) — those are
-product-specific and live in the knowledge base, not here.
+Beyond these four, always also apply the knowledge base's `invariants` and every `custom_lenses` entry (plus any additional lenses its front matter declares) —
+those are product-specific and live in the knowledge base, not here.
 
 ---
 
@@ -32,7 +32,7 @@ product-specific and live in the knowledge base, not here.
 
 ## U4. Metrics, Analytics & Performance
 
-- Which `success_metrics` this moves, and how we would know — the events that must be tracked, with attribution accuracy preserved and bot-vs-human traffic handled where
-  it matters.
+- Which `success_metrics` this moves, and how we would know — the events that must be tracked, with attribution accuracy preserved and bot-vs-human traffic
+  handled where it matters.
 - Bulk/expensive work run asynchronously (queues/jobs) rather than inline.
 - Large-dataset paths at risk of N+1, unbounded queries, or timeouts.
