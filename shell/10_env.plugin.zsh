@@ -48,6 +48,26 @@ _prepend_path_windows() {
   [ "$_PLATFORM" = "windows" ] && _prepend_path "$1"
 }
 
+_append_go_bin() {
+  command -v go >/dev/null 2>&1 || return
+
+  local go_bin go_path
+  go_bin=$(go env GOBIN)
+  if [ -z "$go_bin" ]; then
+    go_path=$(go env GOPATH)
+    if [ "$_PLATFORM" = "windows" ]; then
+      go_path=${go_path%%;*}
+    else
+      go_path=${go_path%%:*}
+    fi
+    [ -n "$go_path" ] && go_bin="$go_path/bin"
+  fi
+  if [ -n "$go_bin" ] && [ "$_PLATFORM" = "windows" ]; then
+    go_bin=$(cygpath -u "$go_bin") || go_bin=""
+  fi
+  [ -n "$go_bin" ] && _append_path "$go_bin"
+}
+
 # Appended (lower priority than system PATH)
 _append_path "$HOME/.dotnetup"
 _append_path_mac "$HOME/Library/Application Support/Flock/bin"
@@ -59,6 +79,7 @@ _append_path_mac "/usr/local/opt/mysql-client/bin"
 _append_path_windows "$HOME/.qlty/bin"
 _append_path_windows "$HOME/AppData/Flock/bin"
 _append_path_windows "$HOME/AppData/Flock/php/8.5/bin"
+_append_go_bin
 
 # Prepended (higher priority — last call wins highest)
 _prepend_path "$ANDROID_HOME/build-tools"
@@ -69,7 +90,7 @@ _prepend_path "$JAVA_HOME/bin"
 export PATH
 unset -f _append_path _prepend_path \
   _append_path_mac _append_path_windows \
-  _prepend_path_mac _prepend_path_windows
+  _prepend_path_mac _prepend_path_windows _append_go_bin
 unset _PLATFORM
 
 # Homebrew

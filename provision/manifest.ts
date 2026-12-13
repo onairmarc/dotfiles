@@ -94,6 +94,8 @@ const manifest: Manifest = {
         {name: "git-extras", mac: {backend: "brew", id: "git-extras"}},
         // git-filter-repo — history rewriting tool (mac-only)
         {name: "git-filter-repo", mac: {backend: "brew", id: "git-filter-repo"}},
+        // Go programming language
+        {name: "go", mac: {backend: "brew", id: "go"}, win: {backend: "choco", id: "golang"}},
         // htop — interactive process viewer (mac-only — no Chocolatey package available)
         {name: "htop", mac: {backend: "brew", id: "htop"}},
         // iTerm2 terminal emulator (mac-only cask)

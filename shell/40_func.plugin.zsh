@@ -284,7 +284,7 @@ mac_cleanup () {
 
 mdfmt() {
   if command -v mdreflow >/dev/null 2>&1; then
-    mdreflow --mode wrap --max-width 180 "$@"
+    mdreflow --mode wrap --max-width 160 "$@"
     return $?
   fi
 
