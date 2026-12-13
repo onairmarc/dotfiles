@@ -533,6 +533,27 @@ zpi() {
     rm "$HOME/.zshrc" && ln -s "$HOME/dotfiles/.zshrc" "$HOME/.zshrc" && zpm-refresh;
 }
 
+jb_cleanup_code() {
+    local repo_root
+    if ! repo_root=$(git rev-parse --show-toplevel 2>/dev/null); then
+        echo "Error: Not inside a Git repository." >&2
+        return 1
+    fi
+
+    local -a solutions
+    solutions=("$repo_root"/*.sln(N.))
+    if (( ${#solutions[@]} != 1 )); then
+        echo "Error: Expected exactly one .sln file in the repository root; found ${#solutions[@]}." >&2
+        return 1
+    fi
+
+    if ! command -v jb >/dev/null 2>&1; then
+        dotnet tool install --global JetBrains.ReSharper.GlobalTools || return $?
+    fi
+
+    jb cleanupcode "$solutions[1]" --profile="Built-in: Full Cleanup"
+}
+
 jb_configure() {
     bun "$DF_ROOT_DIRECTORY/tools/copy_jetbrains_keymaps.ts" "$@"
 }
