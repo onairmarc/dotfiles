@@ -282,6 +282,46 @@ mac_cleanup () {
   bash "$DF_ROOT_DIRECTORY/tools/mac_cleanup.sh" "$@"
 }
 
+mdfmt() {
+  if command -v mdreflow >/dev/null 2>&1; then
+    mdreflow --mode wrap --max-width 180 "$@"
+    return $?
+  fi
+
+  if ! command -v go >/dev/null 2>&1; then
+    echo "Error: Go is required to install mdreflow." >&2
+    return 1
+  fi
+
+  local go_bin go_path executable
+  go_bin=$(go env GOBIN) || return $?
+  if [ -z "$go_bin" ]; then
+    go_path=$(go env GOPATH) || return $?
+    case "$(uname -s)" in
+      CYGWIN*|MINGW*|MSYS*) go_path=${go_path%%;*} ;;
+      *) go_path=${go_path%%:*} ;;
+    esac
+    go_bin="$go_path/bin"
+  fi
+
+  case "$(uname -s)" in
+    CYGWIN*|MINGW*|MSYS*) go_bin=$(cygpath -u "$go_bin") || return $? ;;
+  esac
+
+  executable="$go_bin/mdreflow"
+  if [ -f "$executable.exe" ]; then
+    executable="$executable.exe"
+  fi
+  if [ ! -x "$executable" ]; then
+    go install github.com/jbeda/mdreflow/cmd/mdreflow@v0.3.0 || return $?
+    if [ -f "$executable.exe" ]; then
+      executable="$executable.exe"
+    fi
+  fi
+
+  "$executable" --mode wrap --max-width 180 "$@"
+}
+
 nah() {
     git reset --hard;
 }
@@ -540,8 +580,15 @@ jb_cleanup_code() {
         return 1
     fi
 
+    if [ -n "${ZSH_VERSION:-}" ]; then
+        setopt local_options null_glob
+    fi
     local -a solutions
-    solutions=("$repo_root"/*.sln(N.))
+    local solution
+    solutions=()
+    for solution in "$repo_root"/*.sln; do
+        [ -f "$solution" ] && solutions+=("$solution")
+    done
     if (( ${#solutions[@]} != 1 )); then
         echo "Error: Expected exactly one .sln file in the repository root; found ${#solutions[@]}." >&2
         return 1
@@ -551,7 +598,7 @@ jb_cleanup_code() {
         dotnet tool install --global JetBrains.ReSharper.GlobalTools || return $?
     fi
 
-    jb cleanupcode "$solutions[1]" --profile="Built-in: Full Cleanup"
+    jb cleanupcode "${solutions[@]}" --profile="Built-in: Full Cleanup"
 }
 
 jb_configure() {
