@@ -574,7 +574,7 @@ zpi() {
 }
 
 jb_cleanup_code() {
-    local repo_root
+    local repo_root sdk_version
     if ! repo_root=$(git rev-parse --show-toplevel 2>/dev/null); then
         echo "Error: Not inside a Git repository." >&2
         return 1
@@ -598,7 +598,12 @@ jb_cleanup_code() {
         dotnet tool install --global JetBrains.ReSharper.GlobalTools || return $?
     fi
 
-    jb cleanupcode "${solutions[@]}" --profile="Built-in: Full Cleanup"
+    if ! sdk_version=$(cd "$repo_root" && dotnet --version); then
+        echo "Error: Unable to resolve the .NET SDK for $repo_root." >&2
+        return 1
+    fi
+
+    jb cleanupcode "${solutions[@]}" --profile="Built-in: Full Cleanup" --dotnetcoresdk="$sdk_version"
 }
 
 jb_configure() {

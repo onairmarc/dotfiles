@@ -157,6 +157,13 @@ avoiding accidental command execution.
 
 ---
 
+## JetBrains code cleanup
+
+Run `jb_cleanup_code` inside a Git repository with one root-level solution. The function uses the SDK selected by
+`dotnet --version` at the repository root, including any applicable `global.json`, for JetBrains Cleanup Code.
+
+---
+
 ## Battery CLI
 
 `tools/battery.ts` is a friendly macOS battery wrapper around `pmset`,
