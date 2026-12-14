@@ -603,7 +603,7 @@ jb_cleanup_code() {
         return 1
     fi
 
-    jb cleanupcode "${solutions[@]}" --profile="Built-in: Full Cleanup" --dotnetcoresdk="$sdk_version"
+    jb cleanupcode "${solutions[@]}" --profile="Built-in: Full Cleanup" --dotnetcoresdk="$sdk_version" --no-build
 }
 
 jb_configure() {
