@@ -105,7 +105,7 @@ Flag missing information needed to implement or verify the requested outcome:
 - Test strategy: what should be tested and at what level (unit, feature, integration)?
 - Environment-specific behavior that is not spelled out
 - Ordering constraints between steps that are not stated
-- A code example where a material contract or non-obvious implementation decision cannot be expressed clearly in prose
+- Missing or inaccurate code examples for planned implementation changes; review and repair them using the code example guidelines below
 
 ### Lens D — Scope and completeness
 
@@ -204,9 +204,13 @@ clarifications made during the review. Do not ask a generic follow-up question.
 - **One source of truth.** All information lives in the plan file. After every round, the file should be a standalone document.
 - **Prefer precision to brevity.** A longer, unambiguous step is better than a short, vague one.
 - **Do not over-question.** If something is clear from context or standard engineering practice, do not ask about it.
-- **Code examples when needed.** Use an example when prose cannot clearly specify a material contract or non-obvious implementation decision:
-  - The example must be representative but not a full feature implementation — include enough structure, method signatures, types, and key logic that the coding
-    agent can accurately infer what is needed from the plan and the example together.
+- **Code examples are part of an agent-ready plan.** For each implementation slice, include examples of the substantive code changes, not just prose. Show
+  material contracts, non-obvious decisions, and key logic so the coding agent can see how the planned changes fit together. For a slice with no code changes, say
+  why an example does not apply.
+  - Add missing examples directly to the plan when the approach is clear. Check existing and new examples against the actual code, dependencies, and project
+    conventions; distinguish existing code from proposed changes and correct stale names, signatures, or behavior.
+  - Keep examples representative rather than writing a full feature implementation. Include enough structure, method signatures, types, and key logic that the
+    coding agent can accurately infer what is needed from the plan and examples together.
   - **Migrations and model changes:** show only the changed or added portions (new columns, method bodies, relations), not the entire file. Exception: if the step
     creates a brand-new migration or model, provide the complete file.
   - If a material decision remains unresolved by the plan, code, or conventions, ask the user rather than guessing.
