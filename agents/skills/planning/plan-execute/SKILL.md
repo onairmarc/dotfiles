@@ -146,30 +146,28 @@ Use `task` to launch a coding subagent. Select the subagent type and model that 
 Make one `task` call for one sub-plan, wait for it to return, evaluate its result (Step 3c), and only then spawn the next sub-plan. Process sub-plans in the
 order produced by Step 2 (dependency order; ties broken by `sequence` numeric prefix). Never run two sub-agents at once.
 
-Give each sub-agent exactly one sub-plan file path. Its assignment ends after that file's acceptance criteria and scoped verification pass. Do not ask it to
-inspect, implement, or continue to another sub-plan, even when the next plan is unblocked.
+Give each sub-agent exactly one sub-plan file path. A full assignment ends after that file's acceptance criteria and scoped verification pass; a focused retry
+ends after its assigned checkpoint. Do not ask it to inspect, implement, or continue to another sub-plan, even when the next plan is unblocked.
 
 Record the relevant working-tree state before each dispatch so reported file changes can be compared with it.
 
-Each agent prompt must be self-contained. Use the appropriate template based on the sub-plan's status from Step 1b. For every initial assignment and retry,
+Each agent prompt must be self-contained. Use the appropriate template based on the sub-plan's status from Step 1b. For initial and whole-sub-plan assignments,
 derive exhaustive, ordered, step-by-step instructions from the assigned sub-plan and include them in the prompt alongside its file path. Cover all applicable
 contracts, implementation steps, failure behavior, tests, documentation, and acceptance criteria. Mark categories that do not apply explicitly. Compare the
 instructions against the full sub-plan before dispatch; do not dispatch until every applicable requirement is covered. Preserve completed work in partial
-assignments and retries, but include the full instructions and identify what remains and what has been verified.
+assignments, but include the full instructions and identify what remains and what has been verified. Focused retries follow the retry procedure instead.
 
 Build the numbered checklist at the granularity of the sub-plan's individual requirements, not generic phases. Include the specific files, symbols, behavior,
 ordering constraints, edge cases, prohibited approaches, test scenarios, commands, and expected outcomes wherever the plan specifies them. Include relevant
 shared constraints, user-approved decisions, and execution evidence that affect the assignment. A direction to read the plan or shared instructions, a summary,
 or a list of categories does not replace these explicit items. The sub-agent's comparison is a safety check, not a substitute for the orchestrator's checklist.
 
-Before every dispatch, check each section and acceptance criterion of the complete sub-plan against the actual prompt. Add any missing requirement before
-sending. For every retry, including a resumed agent or a report-only retry, send the complete checklist again in the retry message. Label each item as verified
-complete, incomplete, or unverified using the available evidence, and include failed commands and adapted next steps. Tell the agent to preserve verified work
-and act on incomplete or unverified items only; repeat a completed action only when there is a specific reason to reverify it.
+Before a whole-sub-plan dispatch, check each section and acceptance criterion against the prompt and add missing requirements. For retries, maintain the full
+checklist in the orchestration ledger, labeling each item verified complete, incomplete, or unverified. Follow the retry procedure to select either a complete
+assignment or a focused checkpoint; include failed commands and relevant evidence in either case.
 
-The sub-agent must read the assigned sub-plan as the authoritative source before acting and compare it with the instructions in its prompt. If the instructions
-are missing or incomplete, it must stop and ask the orchestration agent for complete instructions before continuing. The orchestrator must supply the missing
-instructions for the same sub-plan before execution resumes.
+The sub-agent must read the assigned sub-plan as the authoritative source before acting and compare it with its assigned scope. If instructions for that scope
+are missing or incomplete, it must stop and ask the orchestration agent for complete instructions before continuing.
 
 Read and fill [Template A](resources/pending-prompt.md) for a pending sub-plan or [Template B](resources/partial-prompt.md) for a partial sub-plan. Read
 [the common prompt](resources/common-prompt.md) and insert its full prompt text at `{{COMMON_PROMPT}}`. Include the complete filled prompt in the dispatch.
@@ -195,9 +193,8 @@ For a reported success, compare `FILES` against the working tree, including stag
 deliverables. Investigate discrepancies before accepting the result; an unchanged file may already satisfy a partially completed plan. A terminal audit with no
 accepted findings may report `none` when its coverage and verification evidence is complete. This check does not replace the acceptance criteria or audit gates.
 
-**On failure:** follow [the retry procedure](resources/retry-procedure.md), including its repeated-failure diagnosis gate, audit attempt limit, and evidence
-rules. For every retry, read and fill [the retry prompt](resources/retry-prompt.md), insert the full text of [the common prompt](resources/common-prompt.md),
-and send the complete prompt.
+**On failure:** follow [the retry procedure](resources/retry-procedure.md), including its template selection, diagnosis gate, audit attempt limit, and evidence
+rules. A focused checkpoint's success is not sub-plan success; update the ledger and dispatch the remaining work.
 
 **On success:** record the sub-plan as complete and proceed to the next sub-plan.
 
@@ -249,9 +246,9 @@ artifact. A missing or staged-deleted plan directory at commit time is intention
   audit.
 - **Separate outcomes.** Every implementation sub-plan must pass. Report each terminal audit as passed or failed and preserve the plan directory if an audit
   failed.
-- **One sub-plan per coding agent.** Pass one file path to each sub-agent. Its work ends with that file's acceptance criteria and scoped verification; the
-  orchestrator dispatches later sub-plans.
-- **Pass instructions and the file path.** Give each sub-agent the exhaustive ordered assignment from Step 3a and the sub-plan file path; it must read the
+- **One sub-plan per coding agent.** Pass one file path to each sub-agent. A focused retry may cover only a checkpoint; the orchestrator dispatches remaining work
+  and later sub-plans.
+- **Pass instructions and the file path.** Give each sub-agent the appropriate full or focused assignment and the sub-plan file path; it must read the
   authoritative sub-plan via `read` before acting.
 - **Retry failures automatically.** Follow Step 3c and the required retry-policy block in shared agent instructions. Preserve work and adapt each retry.
   Implementation failures block dependents; terminal audits stop after five failed attempts and are reported failed. Ask only for genuine decisions or

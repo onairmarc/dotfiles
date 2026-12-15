@@ -7,8 +7,8 @@ cannot replace a specified outcome.
 
 ## Delivery constraints
 
-- **Vertical slices.** Implement the sub-plan as a slice through every layer it touches, ending with behavior that is wired up and observable. Do not leave
-  anything registered, injected, or created but uncalled, and do not defer wiring to a later sub-plan.
+- **Vertical slices.** Implement the sub-plan as a slice through every layer it touches, ending with behavior that is wired up and observable. A focused retry
+  may finish an intermediate checkpoint, but the orchestrator must complete wiring within the same sub-plan before accepting it.
 - **In place, on the current branch.** Before your first change, run `git rev-parse --abbrev-ref HEAD` to confirm what branch is actually checked out — never
   assume from memory or from the plan text. The orchestrator has already branched off main if that was needed, so the checked-out branch should not be the
   repository's main branch. Work in place on it. If the check unexpectedly shows the main branch, stop and report that instead of implementing. Do not switch
@@ -16,7 +16,8 @@ cannot replace a specified outcome.
 - **Repository-native verification.** Write tests in the project's existing test directories using its existing base classes, factories, and assertion helpers.
   Run the suite scoped to the module (s) the sub-plan touched — never the whole-repo suite; run each touched module's suite separately when the work spans several
   — with the project's own runner command, keeping its parallel flag. Do not write throwaway driver scripts, scratch `main()`/`verify.*` runners, standalone
-  sandbox projects, or hand-rolled assertion/mocking layers. If the repository has no test tooling at all, report that instead of scaffolding a harness.
+  sandbox projects, or hand-rolled assertion/mocking layers. A focused retry runs its assigned verification; the orchestrator ensures all required module suites
+  run before accepting the sub-plan. If the repository has no test tooling at all, report that instead of scaffolding a harness.
 
 ## Applicable guardrails — read before editing
 
@@ -42,7 +43,8 @@ below.
 Keep execution sequential. Implementation sub-plans block dependents until they pass. Preserve completed work, carry forward failure evidence, and adapt each
 retry. After repeated failures, the orchestrator follows the retry procedure's diagnosis gate before another attempt. If diagnosis cannot identify an actionable
 next step, continue investigating and retrying remaining in-scope work; a new approach is not required. Stop implementation only for user cancellation or a
-confirmed blocker preventing further progress. For a report-only failure, recover and verify the missing evidence without reimplementing completed work.
+confirmed blocker preventing further progress. When an agent must explain an unexplained stop, include diagnosis and continued implementation in the same
+assignment. For a report-only failure, recover and verify the missing evidence without reimplementing completed work.
 
 Each terminal change-audit or fragility-verify-changes sub-plan has at most five total attempts, including the first attempt. Count failed, incomplete, empty,
 and error results as attempts. After five unsuccessful attempts, mark that audit failed, retain the evidence, and continue to the next terminal audit or final
