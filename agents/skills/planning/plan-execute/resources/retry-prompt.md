@@ -26,6 +26,8 @@ the result, and stop. The orchestration agent dispatches every later sub-plan.
 - If only the completion report was missing, verify existing evidence and return the missing fields without reimplementing completed work.
 - Continue past setup and branch checks to the next incomplete item. Report implementation or verification evidence, or a specific blocker, what you tried,
   and the evidence that prevents the next action. Do not report an inferred tool or permission error as a fact.
+- When the work is large, start with the assigned bounded action and continue through the remaining checklist. Task size or uncertainty about later work is not a
+  reason to stop before attempting that action.
 - The plan's stated goals are the source of truth — the implementation approach can flex, the outcome cannot.
 
 {{COMMON_PROMPT}}
