@@ -39,9 +39,10 @@ Retries during plan execution are preauthorized. When a sub-agent fails, returns
 report, or leaves verification incomplete, the orchestrator retries the same sub-plan automatically without asking for permission, subject to the audit limit
 below.
 
-Keep execution sequential. Implementation sub-plans block dependents until they pass and retain automatic retries without an arbitrary limit. Preserve completed
-work, carry forward failure evidence, and adapt each retry. For a report-only failure, recover and verify the missing evidence without reimplementing completed
-work.
+Keep execution sequential. Implementation sub-plans block dependents until they pass. Preserve completed work, carry forward failure evidence, and adapt each
+retry. After repeated failures, the orchestrator follows the retry procedure's diagnosis gate before another attempt. If diagnosis cannot identify an actionable
+next step, stop and report the evidence rather than repeating the assignment. For a report-only failure, recover and verify the missing evidence without
+reimplementing completed work.
 
 Each terminal change-audit or fragility-verify-changes sub-plan has at most five total attempts, including the first attempt. Count failed, incomplete, empty,
 and error results as attempts. After five unsuccessful attempts, mark that audit failed, retain the evidence, and continue to the next terminal audit or final

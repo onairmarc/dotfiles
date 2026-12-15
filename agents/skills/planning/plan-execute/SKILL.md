@@ -195,8 +195,9 @@ For a reported success, compare `FILES` against the working tree, including stag
 deliverables. Investigate discrepancies before accepting the result; an unchanged file may already satisfy a partially completed plan. A terminal audit with no
 accepted findings may report `none` when its coverage and verification evidence is complete. This check does not replace the acceptance criteria or audit gates.
 
-**On failure:** follow [the retry procedure](resources/retry-procedure.md), including its audit attempt limit and evidence rules. For every retry, read and fill
-[the retry prompt](resources/retry-prompt.md), insert the full text of [the common prompt](resources/common-prompt.md), and send the complete prompt.
+**On failure:** follow [the retry procedure](resources/retry-procedure.md), including its repeated-failure diagnosis gate, audit attempt limit, and evidence
+rules. For every retry, read and fill [the retry prompt](resources/retry-prompt.md), insert the full text of [the common prompt](resources/common-prompt.md),
+and send the complete prompt.
 
 **On success:** record the sub-plan as complete and proceed to the next sub-plan.
 
@@ -255,7 +256,7 @@ artifact. A missing or staged-deleted plan directory at commit time is intention
 - **Retry failures automatically.** Follow Step 3c and the required retry-policy block in shared agent instructions. Preserve work and adapt each retry.
   Implementation failures block dependents; terminal audits stop after five failed attempts and are reported failed. Ask only for genuine decisions or
   permissions, not retry authorization.
-- **`[Tool result missing due to internal error]` = failed attempt.** Preserve this exact error in the retry context and retry the same sub-plan automatically.
+- **`[Tool result missing due to internal error]` = failed attempt.** Preserve this exact error in the retry context and follow the retry procedure.
 
 ---
 
