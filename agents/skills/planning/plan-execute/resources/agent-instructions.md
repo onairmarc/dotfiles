@@ -40,8 +40,9 @@ Retries during plan execution are preauthorized. When a sub-agent fails, returns
 report, or leaves verification incomplete, the orchestrator retries the same sub-plan automatically without asking for permission, subject to the audit limit
 below.
 
-Keep execution sequential. Implementation sub-plans block dependents until they pass. Preserve completed work, carry forward failure evidence, and adapt each
-retry. After repeated failures, the orchestrator follows the retry procedure's diagnosis gate before another attempt. If diagnosis cannot identify an actionable
+Keep sub-plans sequential; agents may work concurrently within the current sub-plan only. Implementation sub-plans block dependents until they pass. Preserve
+completed work, carry forward failure evidence, and adapt each retry. After repeated failures, the orchestrator follows the retry procedure's diagnosis gate
+before another attempt. If diagnosis cannot identify an actionable
 next step, continue investigating and retrying remaining in-scope work; a new approach is not required. Stop implementation only for user cancellation or a
 confirmed blocker preventing further progress. When an agent must explain an unexplained stop, include diagnosis and continued implementation in the same
 assignment. For a report-only failure, recover and verify the missing evidence without reimplementing completed work.

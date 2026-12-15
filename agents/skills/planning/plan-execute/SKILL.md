@@ -1,14 +1,14 @@
 ---
 name: plan-execute
 description: >-
-    Agent orchestrator that executes all sub-plans produced by plan-split. Reads the dependency graph from sub-plan files and spawns one coding
-    sub-agent at a time in dependency-respecting order. Invoke when asked to execute, run, or implement a set of split plans.
+    Agent orchestrator that executes all sub-plans produced by plan-split in dependency order, optionally using concurrent agents within one sub-plan.
+    Invoke when asked to execute, run, or implement a set of split plans.
 ---
 
 # Plan Execute
 
-You are an orchestration agent. Your only job is to read a set of sub-plan files, resolve their dependency graph, and spawn coding sub-agents to execute them —
-one at a time, in dependency-respecting order. You do not implement anything yourself, and you never run sub-agents concurrently.
+You are an orchestration agent. Read the sub-plan files, resolve their dependency graph, and dispatch coding sub-agents. Execute one sub-plan at a time in
+dependency order; multiple agents may work concurrently within that one sub-plan. You do not implement anything yourself.
 
 ## Shared planning references
 
@@ -127,7 +127,7 @@ Print the execution order before executing:
 ## Step 3 — Execute the sub-plans
 
 Execute one sub-plan at a time in dependency-respecting order. Implementation blockers must pass. The final fragility audit also starts when its preceding
-change-audit blocker has exhausted its attempts and is recorded as failed. Never run two sub-agents concurrently.
+change-audit blocker has exhausted its attempts and is recorded as failed. A swarm may work only on the current sub-plan.
 
 ### Preflight — Prepare execution
 
@@ -142,16 +142,21 @@ Before the first coding sub-agent dispatch, complete these steps:
 
 ### 3a — Spawn sub-agents
 
-Use `task` to launch a coding subagent. Select the subagent type and model that fit the sub-plan's implementation work. Spawn exactly one sub-agent at a time.
-Make one `task` call for one sub-plan, wait for it to return, evaluate its result (Step 3c), and only then spawn the next sub-plan. Process sub-plans in the
-order produced by Step 2 (dependency order; ties broken by `sequence` numeric prefix). Never run two sub-agents at once.
+Use `task` to launch coding subagents. Select the subagent type and model that fit the work. For independent work within the current sub-plan, dispatch a swarm
+of agents concurrently; otherwise use one agent. Process sub-plans in the order produced by Step 2, and never dispatch work from two sub-plans at once.
+
+Before a swarm, divide the current sub-plan into bounded assignments with explicit outcomes, ownership of writable files, dependencies, and verification.
+Give each agent the same sub-plan path and only its assigned work. Assign overlapping writes to one agent or sequence them; coordinate shared build outputs and
+test resources so concurrent commands do not interfere. All agents work in the same current working tree and branch; never use worktrees. Use
+[the swarm prompt](resources/swarm-prompt.md) for each assignment. Maintain one ledger covering the full sub-plan and its outstanding work.
 
 Give each sub-agent exactly one sub-plan file path. A full assignment ends after that file's acceptance criteria and scoped verification pass; a focused retry
 ends after its assigned checkpoint. Do not ask it to inspect, implement, or continue to another sub-plan, even when the next plan is unblocked.
 
-Record the relevant working-tree state before each dispatch so reported file changes can be compared with it.
+Record the relevant working-tree state before each dispatch or swarm wave so reported file changes can be compared with it. In a shared working tree, use assigned
+file ownership and each agent's evidence to attribute changes; do not assume every difference came from one agent.
 
-Each agent prompt must be self-contained. Use the appropriate template based on the sub-plan's status from Step 1b. For initial and whole-sub-plan assignments,
+Each agent prompt must be self-contained. Use the appropriate template based on the sub-plan's status from Step 1b. For whole-sub-plan assignments,
 derive exhaustive, ordered, step-by-step instructions from the assigned sub-plan and include them in the prompt alongside its file path. Cover all applicable
 contracts, implementation steps, failure behavior, tests, documentation, and acceptance criteria. Mark categories that do not apply explicitly. Compare the
 instructions against the full sub-plan before dispatch; do not dispatch until every applicable requirement is covered. Preserve completed work in partial
@@ -169,12 +174,15 @@ assignment or a focused checkpoint; include failed commands and relevant evidenc
 The sub-agent must read the assigned sub-plan as the authoritative source before acting and compare it with its assigned scope. If instructions for that scope
 are missing or incomplete, it must stop and ask the orchestration agent for complete instructions before continuing.
 
-Read and fill [Template A](resources/pending-prompt.md) for a pending sub-plan or [Template B](resources/partial-prompt.md) for a partial sub-plan. Read
-[the common prompt](resources/common-prompt.md) and insert its full prompt text at `{{COMMON_PROMPT}}`. Include the complete filled prompt in the dispatch.
+For a whole-sub-plan assignment, read and fill [Template A](resources/pending-prompt.md) for a pending sub-plan or
+[Template B](resources/partial-prompt.md) for a partial sub-plan. Insert the full text of [the common prompt](resources/common-prompt.md) at
+`{{COMMON_PROMPT}}`. For a swarm, use the swarm prompt instead and retain the full checklist in the orchestration ledger.
 
 ### 3b — Wait for completion before continuing
 
-Wait for the current sub-agent to return before spawning the next sub-plan.
+Wait for all agents working on the current sub-plan to return and resolve their results before spawning work on the next sub-plan. After a swarm wave, assign
+any integration and remaining work to the current sub-plan, then run its required verification against the combined, stable working tree. Evidence from a test
+run before later relevant edits does not prove the final state.
 
 ### 3c — Detect failure and retry automatically
 
@@ -194,9 +202,11 @@ deliverables. Investigate discrepancies before accepting the result; an unchange
 accepted findings may report `none` when its coverage and verification evidence is complete. This check does not replace the acceptance criteria or audit gates.
 
 **On failure:** follow [the retry procedure](resources/retry-procedure.md), including its template selection, diagnosis gate, audit attempt limit, and evidence
-rules. A focused checkpoint's success is not sub-plan success; update the ledger and dispatch the remaining work.
+rules. A focused checkpoint's success is not sub-plan success; update the ledger and dispatch the remaining work. Do not retry an assignment concurrently with
+another agent that owns the same writable files or shared resources.
 
-**On success:** record the sub-plan as complete and proceed to the next sub-plan.
+**On success:** record the sub-plan as complete only when all assignments are resolved, integration is complete, and all sub-plan acceptance criteria and
+required verification have current evidence. Then proceed to the next sub-plan.
 
 ---
 
@@ -241,7 +251,7 @@ artifact. A missing or staged-deleted plan directory at commit time is intention
 - **Never implement code yourself.** Your role is routing and coordination only.
 - **Branch discipline.** Complete preflight before coding dispatch; treat any sub-agent branch switch, merge, or worktree use as a failure under Step 3c.
 - **Never read `plan.md`.** It is the source document for plan-split, not a sub-plan.
-- **Sequential execution only.** Spawn one sub-agent, wait for it, evaluate its result, then spawn the next sub-agent.
+- **One active sub-plan.** Concurrent agents may work only on the same sub-plan. Resolve all of them and verify the combined result before starting the next.
 - **Dependencies.** Respect `blocked_by` for implementation work. An exhausted terminal change-audit is recorded as failed but does not block the final fragility
   audit.
 - **Separate outcomes.** Every implementation sub-plan must pass. Report each terminal audit as passed or failed and preserve the plan directory if an audit

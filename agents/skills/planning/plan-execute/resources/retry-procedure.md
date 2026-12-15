@@ -15,10 +15,11 @@ the raw result and completed work. Keep the sub-plan incomplete while retries re
 4. If an unexplained stop needs clarification and the agent can be resumed, include diagnosis in the selected implementation retry itself. The agent must
    investigate the stop and continue the assigned work in the same dispatch unless it confirms a blocker. Do not send a diagnosis-only assignment that prohibits
    implementation. If a diagnosis-only response already exists, use its evidence and dispatch the implementation retry.
-5. Evaluate the assigned checkpoint's evidence against its prompt and Step 3c. Update the full ledger and dispatch remaining work sequentially; checkpoint success
-   does not complete the sub-plan. Accept the sub-plan only after every acceptance criterion and required verification has current evidence. Preserve intermediate
-   changes. Limit each terminal audit to five total attempts, counting the first; after exhaustion record it as failed and proceed to the next audit or final
-   report. A combined diagnosis-and-continue dispatch counts as an attempt.
+5. Evaluate each checkpoint's evidence against its prompt and Step 3c. Update the full ledger and dispatch remaining work within the current sub-plan; independent
+   checkpoints may run concurrently under Step 3a's swarm rules. Checkpoint success does not complete the sub-plan. Wait for all agents, integrate their work,
+   and accept the sub-plan only after every acceptance criterion and required verification has current evidence against the combined state. Preserve intermediate
+   changes. Limit each terminal audit to five total attempts, counting each dispatched audit attempt, including concurrent ones; after exhaustion record it as
+   failed and proceed to the next audit or final report. A combined diagnosis-and-continue dispatch counts as an attempt.
 6. Stop implementation only on user cancellation or a confirmed blocker that prevents further in-scope work. Report the evidence, attempts, and remaining work;
    preserve the plan directory and changes. Uncertainty, task size, an agent's voluntary stop, or the lack of a new approach is not a confirmed blocker.
    If the blocker needs a user decision, broader scope, destructive action, or new permission, ask for that specific decision, not permission to retry.
