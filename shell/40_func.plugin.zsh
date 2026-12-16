@@ -74,7 +74,9 @@ build() {
         bash build.sh "$@"
     elif [ -f "composer.json" ] && jq -e '.scripts.build' composer.json > /dev/null 2>&1; then
         composer run-script build "$@"
-    elif [ -f "package.json" ]; then
+    elif [ -f "package.json" ] && [ -f "bun.lock" ]; then
+        bun run build
+    elif [ -f "package.json" ] && [ -f "package-lock.json" ]; then
         npm run build
     elif [ -f "main.go" ]; then
         go build "$@"
