@@ -85,7 +85,8 @@
                     "enforced": true
                 },
                 "shorthands": {
-                    "dni": "do not implement"
+                    "dni": "do not implement",
+                    "dnr": "do not write a research document, report your findings in the session directly."
                 }
             }
         }
