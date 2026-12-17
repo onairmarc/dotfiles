@@ -207,7 +207,7 @@ After writing every sub-plan and before Step 4, re-read the master plan and ever
 3. Every fragility finding is reproduced in the context, steps, and acceptance criteria of each slice that remediates it.
 4. Every new route, model, migration, configuration value, job, middleware, service, and durable documentation update has a named owning sub-plan.
 5. Every behavioral sub-plan ends with the precise repository-native tests and scoped static analysis required for its changes.
-6. The delivery-constraints and plan-file-deletion blocks are copied verbatim from `plan-format.md` into every sub-plan.
+6. The delivery-constraints, parallel-execution, and plan-file-deletion blocks are copied verbatim from `plan-format.md` into every sub-plan.
 7. Dependency headers remain mirror images after any repair.
 8. Every Qlty remediation and affected-path scan belongs to its owning behavioral sub-plan, and the final repository-wide scan belongs to the final verification
    sub-plan.

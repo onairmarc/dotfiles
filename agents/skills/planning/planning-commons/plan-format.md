@@ -10,7 +10,7 @@ These are the load-bearing cross-skill assumptions. A change to any of them must
 sub-plan Dependency contract that only lands in `plan-split` silently breaks `plan-execute`'s parser.
 
 The `## Delivery constraints` block below is **reproduced verbatim into every emitted plan and sub-plan** so the implementing agent is bound by it from the plan
-alone. It is the one block emitters copy; keep the three constraints identical across both templates.
+alone. Keep the three constraints identical across both templates.
 
 ---
 
@@ -195,6 +195,14 @@ behavioral slice.>
 
 ---
 
+## Parallel execution
+
+Use parallel agents within this sub-plan when work can be partitioned without overlapping edits. Assign clear ownership, coordinate shared files in the
+current working tree, integrate and review their results, and run this sub-plan's verification before proceeding. Never run different sub-plans concurrently
+or use worktrees.
+
+---
+
 ## Plan-file deletion
 
 Preserve this plan directory throughout your work. Do not delete, move, rename, stage for deletion, or restore a plan file or sub-plan file. Only the agent running
@@ -225,6 +233,8 @@ criteria; if the master plan has none, derive them from the steps. Include Qlty 
   sub-plan's work in that sub-plan's Context — do not point back to the master plan.
 - **Plan-file deletion.** Reproduce the `## Plan-file deletion` block verbatim in every sub-plan. Preserve all plan artifacts until every sub-plan succeeds; only
   the agent running `plan-execute` can delete the consumed directory.
+- **Parallel execution.** Reproduce the `## Parallel execution` block verbatim in every sub-plan. The orchestrator assigns parallel work when it can be safely
+  partitioned; individual coding agents do not dispatch their own agents.
 - **Fragility context.** When a slice resolves a fragility finding, reproduce the applicable requirements from
   `~/.agents/skills/fragility-commons/subplan-contract.md`. Never replace them with a pointer to the master plan.
 

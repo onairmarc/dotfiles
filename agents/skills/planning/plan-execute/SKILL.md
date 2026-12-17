@@ -144,6 +144,7 @@ Before the first coding sub-agent dispatch, complete these steps:
 
 Use `task` to launch coding subagents. Select the subagent type and model that fit the work. For independent work within the current sub-plan, dispatch a swarm
 of agents concurrently; otherwise use one agent. Process sub-plans in the order produced by Step 2, and never dispatch work from two sub-plans at once.
+The sub-plan's parallel-execution instruction directs the orchestrator; it does not require coding agents to spawn their own agents.
 
 Before a swarm, divide the current sub-plan into bounded assignments with explicit outcomes, ownership of writable files, dependencies, and verification.
 Give each agent the same sub-plan path and only its assigned work. Assign overlapping writes to one agent or sequence them; coordinate shared build outputs and
@@ -181,8 +182,8 @@ For a whole-sub-plan assignment, read and fill [Template A](resources/pending-pr
 ### 3b — Wait for completion before continuing
 
 Wait for all agents working on the current sub-plan to return and resolve their results before spawning work on the next sub-plan. After a swarm wave, assign
-any integration and remaining work to the current sub-plan, then run its required verification against the combined, stable working tree. Evidence from a test
-run before later relevant edits does not prove the final state.
+any integration and remaining work to the current sub-plan, review the combined results, then run its required verification against the combined, stable working
+tree. Evidence from a test run before later relevant edits does not prove the final state.
 
 ### 3c — Detect failure and retry automatically
 
