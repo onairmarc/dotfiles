@@ -2,7 +2,7 @@
 name: scaffold-standards
 description: >-
   Scaffold the documentation and coding-standards surface for any project. Interview the project for its stack, commands, logging, and modules, then fill templates
-  into policies, planning docs, and root and module guidance. Optional Laravel, React/Inertia, and C# policy packs apply only when their stack matches. Use when
+  into policies, planning docs, and root and module guidance. Optional Laravel PHP, Laravel Go, React/Inertia, and C# policy packs apply only when their stack matches. Use when
   bootstrapping project docs, coding standards, policies, or conventions.
 ---
 

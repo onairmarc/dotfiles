@@ -15,7 +15,7 @@ confirming it with the user; apply each policy only when its individual gate mat
 
 - `react-domain-state-composition.md` extends `frontend-component-testing.md` when that conditional core policy is written. Its canonical-record rule does not
   change component-testing ownership.
-- `inertia-wire-contracts.md` extends the project's DTO policy. When a Laravel pack replaces `data-transfer-objects.md` with `eloquent-vs-dto.md`, link there;
+- `inertia-wire-contracts.md` extends the selected server transfer policy. Link to the written replacement when a pack supersedes `data-transfer-objects.md`;
   otherwise link to the core policy.
 - `react-inertia-data-driven-tests.md` extends `testing.md`; write both and have `testing.md` link to the pack policy when it is written.
 - Add a `Frontend` section to `policies.md` when `react-domain-state-composition.md` or `inertia-wire-contracts.md` is written. Add

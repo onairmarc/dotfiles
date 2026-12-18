@@ -6,7 +6,7 @@ describe only browser state, callbacks, route parameters, or presentation-only c
 Duplicating a server contract in TypeScript turns a server field change into a silent client drift. Keeping independently produced Inertia props separate also
 preserves the ownership boundary between middleware, controllers, and client state.
 
-{{GEN:when `eloquent-vs-dto.md` was written, link to it and state that Laravel `JsonResource` owns the representation of application records in JSON responses and Inertia props; Inertia owns the page envelope. Otherwise link to `./data-transfer-objects.md` for the server-side transfer contract.}}
+{{GEN:link to the selected server transfer policy. When `eloquent-vs-dto.md` was written, state that Laravel PHP `JsonResource` owns the representation of application records in JSON responses and Inertia props. When `model-and-transfer-contracts.md` was written, name the Laravel Go response structs that represent those records. In either case Inertia owns the page envelope.}}
 
 **Rules:**
 
