@@ -161,6 +161,9 @@ avoiding accidental command execution.
 
 Run `jb_cleanup_code` inside a Git repository with one root-level solution. The function uses the SDK selected by
 `dotnet --version` at the repository root, including any applicable `global.json`, for JetBrains Cleanup Code.
+It uses the Reformat Code profile by default; pass `--full` to use the Full Cleanup profile.
+Pass `--path=.` to limit cleanup to the current directory, or `--path=relative/path` for another directory.
+Paths are resolved from the current directory and include subdirectories.
 
 ---
 

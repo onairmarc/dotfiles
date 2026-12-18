@@ -576,7 +576,23 @@ zpi() {
 }
 
 jb_cleanup_code() {
-    local repo_root sdk_version
+    local repo_root sdk_version profile arg cleanup_path
+    local -a include_args
+    profile="Built-in: Reformat Code"
+    include_args=()
+    for arg in "$@"; do
+        case "$arg" in
+            --full) profile="Built-in: Full Cleanup" ;;
+            --path=*)
+                cleanup_path=${arg#--path=}
+                if [ -z "$cleanup_path" ] || ! cleanup_path=$(cd "$cleanup_path" 2>/dev/null && pwd -P); then
+                    echo "Error: Cleanup path must be an existing directory." >&2
+                    return 1
+                fi
+                include_args=("--include=${cleanup_path%/}/**")
+                ;;
+        esac
+    done
     if ! repo_root=$(git rev-parse --show-toplevel 2>/dev/null); then
         echo "Error: Not inside a Git repository." >&2
         return 1
@@ -605,7 +621,7 @@ jb_cleanup_code() {
         return 1
     fi
 
-    jb cleanupcode "${solutions[@]}" --profile="Built-in: Full Cleanup" --dotnetcoresdk="$sdk_version" --no-build
+    jb cleanupcode "${solutions[@]}" --profile="$profile" --dotnetcoresdk="$sdk_version" --no-build "${include_args[@]}"
 }
 
 jb_configure() {
