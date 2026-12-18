@@ -576,52 +576,7 @@ zpi() {
 }
 
 jb_cleanup_code() {
-    local repo_root sdk_version profile arg cleanup_path
-    local -a include_args
-    profile="Built-in: Reformat Code"
-    include_args=()
-    for arg in "$@"; do
-        case "$arg" in
-            --full) profile="Built-in: Full Cleanup" ;;
-            --path=*)
-                cleanup_path=${arg#--path=}
-                if [ -z "$cleanup_path" ] || ! cleanup_path=$(cd "$cleanup_path" 2>/dev/null && pwd -P); then
-                    echo "Error: Cleanup path must be an existing directory." >&2
-                    return 1
-                fi
-                include_args=("--include=${cleanup_path%/}/**")
-                ;;
-        esac
-    done
-    if ! repo_root=$(git rev-parse --show-toplevel 2>/dev/null); then
-        echo "Error: Not inside a Git repository." >&2
-        return 1
-    fi
-
-    if [ -n "${ZSH_VERSION:-}" ]; then
-        setopt local_options null_glob
-    fi
-    local -a solutions
-    local solution
-    solutions=()
-    for solution in "$repo_root"/*.sln; do
-        [ -f "$solution" ] && solutions+=("$solution")
-    done
-    if (( ${#solutions[@]} != 1 )); then
-        echo "Error: Expected exactly one .sln file in the repository root; found ${#solutions[@]}." >&2
-        return 1
-    fi
-
-    if ! command -v jb >/dev/null 2>&1; then
-        dotnet tool install --global JetBrains.ReSharper.GlobalTools || return $?
-    fi
-
-    if ! sdk_version=$(cd "$repo_root" && dotnet --version); then
-        echo "Error: Unable to resolve the .NET SDK for $repo_root." >&2
-        return 1
-    fi
-
-    jb cleanupcode "${solutions[@]}" --profile="$profile" --dotnetcoresdk="$sdk_version" --no-build "${include_args[@]}"
+    bun "$DF_ROOT_DIRECTORY/tools/jb_cleanup_code.ts" "$@"
 }
 
 jb_configure() {
