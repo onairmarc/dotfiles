@@ -1,7 +1,7 @@
 # Laravel Policy Pack
 
-**Pack gate:** `composer.json` requires `laravel/framework` **or** any `illuminate/*` package (most commonly `illuminate/support`), and the resolved Laravel
-version provides `Illuminate\Database\Eloquent\Attributes\UseFactory`.
+**Pack gate:** The target uses PHP, `composer.json` requires `laravel/framework` **or** any `illuminate/*` package (most commonly `illuminate/support`), and the
+resolved Laravel version provides `Illuminate\Database\Eloquent\Attributes\UseFactory`.
 
 The component-package half of the gate lets a modern Laravel **package** adopt the pack without requiring the framework meta-package. The `UseFactory`
 requirement is the pack's minimum supported Laravel surface, so older Laravel projects keep the language-agnostic core policies. Individual policies below still

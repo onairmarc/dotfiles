@@ -5,7 +5,8 @@ A **policy pack** is a set of policy documents that are only correct for a speci
 concurrency, keep config typed) and leave the mechanism to a `{{GEN:…}}` block. A pack states the mechanism directly, because for that framework there is a
 single right answer worth writing down.
 
-Each pack directory contains:
+Discover manifests at `<framework>/_pack.md` and `<framework>/<language>/_pack.md`. Each manifest and its sibling policy files form an independent pack.
+Evaluate each pack's language and framework gate separately; a framework match does not select its other language variants. Each pack directory contains:
 
 - `_pack.md` — the **manifest**. It declares the pack's detection gate and one row per policy: filename, severity, index category, the gate that decides whether
   that individual policy is written, and which core policy the pack file **supersedes** (if any).
@@ -35,6 +36,7 @@ everything else. A written pack file must contain no `{{` token and no `TODO`, e
 
 ## Adding a pack
 
-Create `<framework>/_pack.md` plus the policy files — the leading underscore keeps the manifest sorted to the top of the directory listing. Keep a policy in a
+Create `<framework>/_pack.md` plus the policy files, or `<framework>/<language>/_pack.md` when a framework has language-specific packs. Each variant's manifest
+must identify its language and framework gate. The leading underscore keeps the manifest sorted to the top of the directory listing. Keep a policy in a
 pack **only** when it cannot be stated agnostically without losing its teeth. If the rule survives being written in terms of "the project's data-access layer"
 or "the project's validation surface", it belongs in the core templates with a `{{GEN:…}}` block instead.

@@ -114,9 +114,10 @@ Run a fast, shallow scan of the target root to pre-fill interview answers. Do no
   folders in a solution).
 - **Logging** — dependencies or config that name a logging library or sink (Serilog, Monolog, Sentry, `slog`, `winston`, `structlog`).
 
-- **Framework signature** — the dependency or directory pattern each policy pack gates on (see the pack manifests under
-  `<skill_dir>/resources/policy-packs/*/_pack.md`). Check for the framework's **component** packages too, not just its meta-package: a library or in-repo package
-  pulls in the pieces it needs (`illuminate/support` rather than `laravel/framework`) and would otherwise miss a pack that applies to it.
+- **Framework signature** — discover pack manifests at `<skill_dir>/resources/policy-packs/<framework>/_pack.md` and
+  `<skill_dir>/resources/policy-packs/<framework>/<language>/_pack.md`. Check each manifest's own language and framework gate against the target stack.
+  Check for a framework's **component** packages too, not just its meta-package: a library or in-repo package pulls in the pieces it needs
+  (`illuminate/support` rather than `laravel/framework`) and would otherwise miss a pack that applies to it.
 - **Concern signatures** — evidence that a *conditional* policy applies: a migrations directory, a queue/worker dependency, a cache/lock API (`Cache`, Redis), a
   frontend build config, an authorization/permission package. For React/Inertia packs, inspect `package.json` for `react`, an `@inertiajs/*` adapter, TanStack
   Query, and a server-contract type generator.
@@ -178,7 +179,8 @@ for a concern it does have is a gap.
 
 ### Tier 3 — framework policy packs
 
-Packs live at `<skill_dir>/resources/policy-packs/<framework>/`, each with an `_pack.md` manifest. Read
+Packs live under `<skill_dir>/resources/policy-packs/` at `<framework>/` or `<framework>/<language>/`. Each manifest and its policy files form one independent
+pack. Evaluate language variants separately; a framework match alone does not select every language variant. Read
 [`resources/policy-packs/README.md`](resources/policy-packs/README.md) before using one. The flow:
 
 1. Check every pack's manifest against the detected stack. The manifest owns both the pack gate and its individual policy gates.
