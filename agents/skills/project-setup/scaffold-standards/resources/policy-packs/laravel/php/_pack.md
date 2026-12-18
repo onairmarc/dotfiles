@@ -33,7 +33,7 @@ it with the user; adopt each individual policy only when its own gate matches.
 | `filament-panel-rbac.md`             | BLOCK    | Authorization and panels             | `filament/filament` required                                   | —                           |
 | `livewire-wire-typing.md`            | BLOCK    | Frontend                             | Livewire JS surface and a configured wire-type generator       | —                           |
 | `livewire-public-property-typing.md` | BLOCK    | Frontend                             | `livewire/livewire` required                                   | —                           |
-| `module-monorepo-workflow.md`        | BLOCK    | Modules and boundaries               | In-repo path packages with verified manifest regeneration tooling | —                         |
+| `module-monorepo-workflow.md`        | BLOCK    | Modules and boundaries               | In-repo path packages, verified manifest regeneration tooling  | —                           |
 
 **Notes for the skill:**
 

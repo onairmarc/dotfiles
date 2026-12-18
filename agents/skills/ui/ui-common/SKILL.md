@@ -43,7 +43,7 @@ All local routes are model-invoked and usable on their own. Load this baseline o
 
 | Task                                                    | Local owner             | Optional depth                                     |
 |---------------------------------------------------------|-------------------------|----------------------------------------------------|
-| New visual identity, distinctive pages, subject-led UI | `frontend-design`       | `emil-design-eng`                                  |
+| New visual identity, distinctive pages, subject-led UI  | `frontend-design`       | `emil-design-eng`                                  |
 | Hierarchy, typography, color, layout, visual polish     | `ui-visual-design`      | `emil-design-eng`                                  |
 | Forms, controls, navigation, recovery, accessibility    | `ui-interaction-design` | `emil-design-eng`, `ask-sonner`                    |
 | Add, repair, or decide against motion; gestures or jank | `ui-motion`             | `animate`, `apple-design`, `animation-performance` |

@@ -9,7 +9,7 @@ provides:
 | `{{OPTIMIZATION_SKILL}}` | The optimization skill to invoke (e.g. `laravel-optimization`).                    |
 | `{{PATH_NOUN}}`          | What a scanned path is called for this stack — `module` or `project`.              |
 | `{{DISCARD_PATHS}}`      | The build/vendor/generated directories to drop when collecting paths.              |
-| `{{FIX_EXAMPLES}}`       | Two or three representative fixes, used in the `> ⚠ Performance note:` examples.  |
+| `{{FIX_EXAMPLES}}`       | Two or three representative fixes, used in the `> ⚠ Performance note:` examples.   |
 | `{{AUDIT_LABEL}}`        | The label for the no-issues note (e.g. `Laravel performance audit`).               |
 | `{{EXTRA_STEPS}}`        | Optional stack-specific incorporation steps; omit if the stack file declares none. |
 

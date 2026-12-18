@@ -1,12 +1,12 @@
 # DTO Class Properties Over Promoted Constructors
 
-This is the `spatie/laravel-data` form of the property-shape rule in [Eloquent vs DTO](eloquent-vs-dto.md): a `Data` subclass declares plain public typed class properties
-rather than promoted constructor parameters. It applies to every **new** DTO; existing DTOs are grandfathered until next edited.
+This is the `spatie/laravel-data` form of the property-shape rule in [Eloquent vs DTO](eloquent-vs-dto.md): a `Data` subclass declares plain public typed class
+properties rather than promoted constructor parameters. It applies to every **new** DTO; existing DTOs are grandfathered until next edited.
 
-`spatie/laravel-data` hydrates a DTO from its public typed properties — it does not need a constructor to populate them, so the promoted constructor buys nothing here
-that the property list does not already state. When the constructor exists only to promote-and-assign, it is a second enumeration of every field in a fixed positional
-order, which makes adding or reordering a property noisier than it should be. A constructor earns its place only when its body does real work — normalization, derived
-defaults, invariant checks — and promotion is fine in that case.
+`spatie/laravel-data` hydrates a DTO from its public typed properties — it does not need a constructor to populate them, so the promoted constructor buys
+nothing here that the property list does not already state. When the constructor exists only to promote-and-assign, it is a second enumeration of every field in
+a fixed positional order, which makes adding or reordering a property noisier than it should be. A constructor earns its place only when its body does real work
+— normalization, derived defaults, invariant checks — and promotion is fine in that case.
 
 **Rules:**
 

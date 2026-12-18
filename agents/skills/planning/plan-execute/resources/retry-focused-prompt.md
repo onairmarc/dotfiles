@@ -11,8 +11,8 @@ orchestration agent owns the remaining work and later sub-plans.
 
 **Existing work and relevant failure evidence:** <what to preserve, relevant errors, and the next action>
 
-**Diagnosis, when needed:** <if a resumed agent stopped without explanation, ask it to identify why and any evidenced blocker briefly, then carry out this
-checkpoint in the same assignment>
+**Diagnosis, when needed:**
+<if a resumed agent stopped without explanation, ask it to identify why and any evidenced blocker briefly, then carry out this checkpoint in the same assignment>
 
 Read the sub-plan and `$PLAN_DIR/.agent-instructions.md` before acting. The sub-plan is authoritative; compare the checkpoint against the relevant requirements.
 If the checkpoint instructions are incomplete or conflict with the plan, ask the orchestrator for the missing instructions. Trace the affected code before

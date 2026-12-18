@@ -228,9 +228,9 @@ After all files are written, output:
 **Directory:** <plan file directory>
 **Sub-plans written:** N
 
-| # | File | Title | Blocked by | Blocks |
-|---|------|-------|------------|--------|
-| 01 | 01-slug.md | … | — | 02 |
+| #  | File       | Title | Blocked by | Blocks |
+|----|------------|-------|------------|--------|
+| 01 | 01-slug.md | …     | —          | 02     |
 …
 ```
 

@@ -160,18 +160,18 @@ Output a report in this format:
 
 ### Skills to disable (not in this repo's stack)
 
-| Skill | Reason |
-|-------|--------|
-| laravel-optimization | PHP/Laravel skill, repo is .NET/C# |
+| Skill                     | Reason                              |
+|---------------------------|-------------------------------------|
+| laravel-optimization      | PHP/Laravel skill, repo is .NET/C#  |
 | livewire-upgrade-analysis | Livewire/PHP skill, repo is .NET/C# |
-| code-review-php | PHP skill, repo is .NET/C# |
-| ... | ... |
+| code-review-php           | PHP skill, repo is .NET/C#          |
+| ...                       | ...                                 |
 
 ### Already disabled (no change needed)
 
-| Skill | Current state |
-|-------|---------------|
-| ... | already "off" in settings.json |
+| Skill | Current state                  |
+|-------|--------------------------------|
+| ...   | already "off" in settings.json |
 
 ### Skills kept enabled
 
@@ -185,11 +185,11 @@ All other skills are either general-purpose or apply to this repo's stack.
 
 The following skills are already configured in `skillOverrides` but may need updating:
 
-| Skill | Current | Recommended | What changed | Reason |
-|-------|---------|-------------|--------------|--------|
-| laravel-optimization | off | on | stack | composer.json now includes laravel/framework |
-| code-review-cs | on | off | skill description | skill now targets Blazor only, repo has no Blazor |
-| some-old-skill | off | remove | skill deleted | skill no longer exists in ~/.config/opencode/skills |
+| Skill                | Current | Recommended | What changed      | Reason                                              |
+|----------------------|---------|-------------|-------------------|-----------------------------------------------------|
+| laravel-optimization | off     | on          | stack             | composer.json now includes laravel/framework        |
+| code-review-cs       | on      | off         | skill description | skill now targets Blazor only, repo has no Blazor   |
+| some-old-skill       | off     | remove      | skill deleted     | skill no longer exists in ~/.config/opencode/skills |
 ```
 
 Omit the reevaluation section entirely if Step 4b produced no candidates.

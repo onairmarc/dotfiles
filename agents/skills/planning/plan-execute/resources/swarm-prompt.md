@@ -14,8 +14,8 @@ integration, the remaining sub-plan work, and later sub-plans.
 **Shared context:** <relevant existing work, other assignments, coordination details, and evidence to preserve>
 
 Read the sub-plan and `$PLAN_DIR/.agent-instructions.md`. Compare the assignment with the relevant plan requirements and ask the orchestrator for missing or
-conflicting instructions. Trace affected code before editing. Before your first change, run `git rev-parse --abbrev-ref HEAD`; stop if on the main branch. Work in
-the current working tree and branch.
+conflicting instructions. Trace affected code before editing. Before your first change, run `git rev-parse --abbrev-ref HEAD`; stop if on the main branch. Work
+in the current working tree and branch.
 
 Edit only your assigned writable files. Other agents may change other files at the same time; preserve their work. If your assignment needs a file owned by
 another agent or a shared resource is unavailable, report it to the orchestrator rather than editing or interfering. Implement and verify your assignment with

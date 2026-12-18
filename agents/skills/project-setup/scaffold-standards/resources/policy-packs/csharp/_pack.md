@@ -5,10 +5,10 @@
 Policies in this pack state .NET-specific mechanisms that the language-agnostic core templates leave open. Adopt the pack only after confirming it with the
 user; apply each policy only when its individual gate matches.
 
-| Policy file                   | Severity | Index category                  | Individual gate                                                  | Supersedes core policy |
-|-------------------------------|----------|---------------------------------|------------------------------------------------------------------|------------------------|
-| `shared-state-thread-safety.md` | BLOCK  | Concurrency and background work | Always (with pack)                                               | —                      |
-| `xunit-theories.md`           | BLOCK    | Testing and documentation       | A test project references xUnit (`xunit`, `xunit.v3`, or runner) | —                      |
+| Policy file                     | Severity | Index category                  | Individual gate                                                  | Supersedes core policy |
+|---------------------------------|----------|---------------------------------|------------------------------------------------------------------|------------------------|
+| `shared-state-thread-safety.md` | BLOCK    | Concurrency and background work | Always (with pack)                                               | —                      |
+| `xunit-theories.md`             | BLOCK    | Testing and documentation       | A test project references xUnit (`xunit`, `xunit.v3`, or runner) | —                      |
 
 **Notes for the skill:**
 

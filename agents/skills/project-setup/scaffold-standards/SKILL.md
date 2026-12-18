@@ -83,11 +83,13 @@ The templates live at `<skill_dir>/resources/`, mirroring the destination layout
    one-line `CLAUDE.md` pointer).
 6. **Discover sub-projects.** Detect the module/package/project units this repo ships so each can get its own `AGENTS.md` + `README.md`. Discovery is stack-shaped:
 
-   | Stack signal                          | Sub-project unit                                                                            |
-   |---------------------------------------|--------------------------------------------------------------------------------------------| | `app_modules/*` or
-   `modules/*` dirs   | Each directory with a `composer.json`.                                                      | | `*.sln` / multiple `*.csproj`         | Each `*.csproj` (skip `bin/`, `obj/`, and test projects unless the
-   user wants them).        | | root `package.json` `workspaces`      | Each workspace, or every `packages/*/package.json`.                                         | | multiple `go.mod` / `pyproject.toml`  | Each
-   non-root module manifest.                                                              | | single-project repo                   | No sub-projects — the root docs are the only docs.                                          |
+   | Stack signal                         | Sub-project unit                                                          |
+   |--------------------------------------|---------------------------------------------------------------------------|
+   | `app_modules/*` or `modules/*` dirs  | Each directory with a `composer.json`.                                    |
+   | `*.sln` / multiple `*.csproj`        | Each `*.csproj`; skip `bin/`, `obj/`, and test projects unless requested. |
+   | root `package.json` `workspaces`     | Each workspace, or every `packages/*/package.json`.                       |
+   | multiple `go.mod` / `pyproject.toml` | Each non-root module manifest.                                            |
+   | single-project repo                  | No sub-projects — the root docs are the only docs.                        |
 
    Use `Glob`; fall back to `find -L` via `Bash` when a source directory is symlinked. Record the list as `{ name, path }` pairs, and drop folders that exist but
    are not first-class deliverables (`examples/`, `tools/`, generated proxies) — confirm the final list with the user in the Interview Phase. If discovery finds

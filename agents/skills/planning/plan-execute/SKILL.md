@@ -80,7 +80,7 @@ presence. The sub-agent returns a classification:
 |------------|----------------------------------------------------------------------------------------------------|
 | `pending`  | No evidence of implementation found — execute normally                                             |
 | `partial`  | Some artifacts exist but the plan is not fully satisfied — execute with partial-completion context |
-| `complete` | Every acceptance criterion and required verification has current evidence — skip execution          |
+| `complete` | Every acceptance criterion and required verification has current evidence — skip execution         |
 
 **For `complete` plans:** mark as done in the dependency graph and exclude from the execution order.
 
@@ -143,22 +143,22 @@ Before the first coding sub-agent dispatch, complete these steps:
 ### 3a — Spawn sub-agents
 
 Use `task` to launch coding subagents. Select the subagent type and model that fit the work. For independent work within the current sub-plan, dispatch a swarm
-of agents concurrently; otherwise use one agent. Process sub-plans in the order produced by Step 2, and never dispatch work from two sub-plans at once.
-The sub-plan's parallel-execution instruction directs the orchestrator; it does not require coding agents to spawn their own agents.
+of agents concurrently; otherwise use one agent. Process sub-plans in the order produced by Step 2, and never dispatch work from two sub-plans at once. The
+sub-plan's parallel-execution instruction directs the orchestrator; it does not require coding agents to spawn their own agents.
 
-Before a swarm, divide the current sub-plan into bounded assignments with explicit outcomes, ownership of writable files, dependencies, and verification.
-Give each agent the same sub-plan path and only its assigned work. Assign overlapping writes to one agent or sequence them; coordinate shared build outputs and
-test resources so concurrent commands do not interfere. All agents work in the same current working tree and branch; never use worktrees. Use
+Before a swarm, divide the current sub-plan into bounded assignments with explicit outcomes, ownership of writable files, dependencies, and verification. Give
+each agent the same sub-plan path and only its assigned work. Assign overlapping writes to one agent or sequence them; coordinate shared build outputs and test
+resources so concurrent commands do not interfere. All agents work in the same current working tree and branch; never use worktrees. Use
 [the swarm prompt](resources/swarm-prompt.md) for each assignment. Maintain one ledger covering the full sub-plan and its outstanding work.
 
 Give each sub-agent exactly one sub-plan file path. A full assignment ends after that file's acceptance criteria and scoped verification pass; a focused retry
 ends after its assigned checkpoint. Do not ask it to inspect, implement, or continue to another sub-plan, even when the next plan is unblocked.
 
-Record the relevant working-tree state before each dispatch or swarm wave so reported file changes can be compared with it. In a shared working tree, use assigned
-file ownership and each agent's evidence to attribute changes; do not assume every difference came from one agent.
+Record the relevant working-tree state before each dispatch or swarm wave so reported file changes can be compared with it. In a shared working tree, use
+assigned file ownership and each agent's evidence to attribute changes; do not assume every difference came from one agent.
 
-Each agent prompt must be self-contained. Use the appropriate template based on the sub-plan's status from Step 1b. For whole-sub-plan assignments,
-derive exhaustive, ordered, step-by-step instructions from the assigned sub-plan and include them in the prompt alongside its file path. Cover all applicable
+Each agent prompt must be self-contained. Use the appropriate template based on the sub-plan's status from Step 1b. For whole-sub-plan assignments, derive
+exhaustive, ordered, step-by-step instructions from the assigned sub-plan and include them in the prompt alongside its file path. Cover all applicable
 contracts, implementation steps, failure behavior, tests, documentation, and acceptance criteria. Mark categories that do not apply explicitly. Compare the
 instructions against the full sub-plan before dispatch; do not dispatch until every applicable requirement is covered. Preserve completed work in partial
 assignments, but include the full instructions and identify what remains and what has been verified. Focused retries follow the retry procedure instead.
@@ -175,9 +175,9 @@ assignment or a focused checkpoint; include failed commands and relevant evidenc
 The sub-agent must read the assigned sub-plan as the authoritative source before acting and compare it with its assigned scope. If instructions for that scope
 are missing or incomplete, it must stop and ask the orchestration agent for complete instructions before continuing.
 
-For a whole-sub-plan assignment, read and fill [Template A](resources/pending-prompt.md) for a pending sub-plan or
-[Template B](resources/partial-prompt.md) for a partial sub-plan. Insert the full text of [the common prompt](resources/common-prompt.md) at
-`{{COMMON_PROMPT}}`. For a swarm, use the swarm prompt instead and retain the full checklist in the orchestration ledger.
+For a whole-sub-plan assignment, read and fill [Template A](resources/pending-prompt.md) for a pending sub-plan or [Template B](resources/partial-prompt.md) for
+a partial sub-plan. Insert the full text of [the common prompt](resources/common-prompt.md) at `{{COMMON_PROMPT}}`. For a swarm, use the swarm prompt instead
+and retain the full checklist in the orchestration ledger.
 
 ### 3b — Wait for completion before continuing
 

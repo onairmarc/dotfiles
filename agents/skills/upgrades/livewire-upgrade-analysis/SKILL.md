@@ -295,7 +295,7 @@ ensuring the application functions correctly after
 ## Affected components
 
 | File | Change type | Summary |
-|------|------------|---------|
+|------|-------------|---------|
 
 <!-- Populated from Step 4 findings table -->
 
@@ -322,10 +322,10 @@ registered (automatic in Laravel 11+).
 
 The following keys in `config/livewire.php` have been renamed:
 
-| Old key              | New key               |
-|----------------------|-----------------------|
-| `layout`             | `component_layout`    |
-| `lazy_placeholder`   | `component_placeholder` |
+| Old key            | New key                 |
+|--------------------|-------------------------|
+| `layout`           | `component_layout`      |
+| `lazy_placeholder` | `component_placeholder` |
 
 `smart_wire_keys` now defaults to `true` — remove explicit `false` values to adopt the default.
 

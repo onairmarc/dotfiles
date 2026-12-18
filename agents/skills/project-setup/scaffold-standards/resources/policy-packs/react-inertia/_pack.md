@@ -5,11 +5,11 @@
 Policies in this pack state client/server contract mechanisms that only apply to React applications rendered through Inertia. Adopt the pack only after
 confirming it with the user; apply each policy only when its individual gate matches.
 
-| Policy file                         | Severity | Index category | Individual gate                                                                  | Supersedes core policy |
-|-------------------------------------|----------|----------------|----------------------------------------------------------------------------------|------------------------|
-| `react-domain-state-composition.md` | BLOCK    | Frontend       | A TanStack Query dependency is installed                                         | —                      |
-| `inertia-wire-contracts.md`         | BLOCK    | Frontend       | The project generates, ships, or otherwise owns typed server-to-client contracts | —                      |
-| `react-inertia-data-driven-tests.md` | BLOCK    | Testing and documentation | A component or browser test runner supports `test.each` or `it.each` | —                      |
+| Policy file                          | Severity | Index category            | Individual gate                                                                  | Supersedes core policy |
+|--------------------------------------|----------|---------------------------|----------------------------------------------------------------------------------|------------------------|
+| `react-domain-state-composition.md`  | BLOCK    | Frontend                  | A TanStack Query dependency is installed                                         | —                      |
+| `inertia-wire-contracts.md`          | BLOCK    | Frontend                  | The project generates, ships, or otherwise owns typed server-to-client contracts | —                      |
+| `react-inertia-data-driven-tests.md` | BLOCK    | Testing and documentation | A component or browser test runner supports `test.each` or `it.each`             | —                      |
 
 **Notes for the skill:**
 
