@@ -1,7 +1,7 @@
 # Shared agent instructions
 
 Build `$PLAN_DIR/.agent-instructions.md` before the first coding dispatch. Include project-wide conventions and setup, the applicable guardrails discovered in
-preflight, and the delivery, plan-file deletion, and retry blocks below verbatim. Include the Qlty block only when its prerequisites hold. Also state
+preflight, and the delivery, new-issue scope, plan-file deletion, and retry blocks below verbatim. Include the Qlty block only when its prerequisites hold. Also state
 that every finding-specific failure contract and focused failure-path test in the sub-plan is mandatory; a generic catch, silent fallback, or untested retry
 cannot replace a specified outcome.
 
@@ -18,6 +18,12 @@ cannot replace a specified outcome.
   — with the project's own runner command, keeping its parallel flag. Do not write throwaway driver scripts, scratch `main()`/`verify.*` runners, standalone
   sandbox projects, or hand-rolled assertion/mocking layers. A focused retry runs its assigned verification; the orchestrator ensures all required module suites
   run before accepting the sub-plan. If the repository has no test tooling at all, report that instead of scaffolding a harness.
+
+## New-issue scope
+
+Do not start or request work based on hypothetical issues. Report newly discovered issues outside the approved plan, with evidence and impact, to the orchestrator
+instead of fixing them or creating a ticket. The orchestrator asks the user whether to fix, ignore, or create a ticket before authorizing related work. Continue
+independent assigned work where possible; report any issue blocking required verification or acceptance without claiming the gate passed.
 
 ## Applicable guardrails — read before editing
 

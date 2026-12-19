@@ -118,6 +118,13 @@ Print the execution order before executing:
 
 Execute one sub-plan at a time in dependency-respecting order. Blockers must pass. A swarm may work only on the current sub-plan.
 
+### Scope of new issues
+
+Do not spawn work based on hypothetical issues. When an agent reports a newly discovered issue outside the approved plan, present the evidence and impact to the
+user with `question` and ask whether to fix it, ignore it, or create a ticket. Wait for the decision before dispatching related work or creating a ticket. If the
+issue blocks required plan verification or acceptance, keep the sub-plan incomplete unless the blocker is resolved; ignoring it or creating a ticket does not
+turn a failed gate into a pass. Continue independent in-scope work where possible.
+
 ### Preflight — Prepare execution
 
 Before the first coding sub-agent dispatch, complete these steps:
