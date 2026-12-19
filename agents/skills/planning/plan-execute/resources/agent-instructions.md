@@ -27,12 +27,14 @@ independent assigned work where possible; report any issue blocking required ver
 
 ## Applicable guardrails — read before editing
 
-Read each listed skill in full before making any edit; it encodes a correction that recurs in this repo.
+Read every universal skill and every skill matching your module, operation, or affected behavior in full before editing. Include uncertain matches.
+Recheck before expanding scope. Ask the orchestrator for missing rules.
 
 - <path to each guardrail skill relevant to this repo's stack — e.g. tenant-context-guide, npm-to-bun, cache-lock-guide, no-db-constraints, the dependencies policy
   (pin/lock, no floating versions) — one bullet each, with a one-line statement of the rule it enforces>
 
-Populate the guardrail list from preflight; omit this section if none apply.
+Label each preflight rule universal or give its module, operation, or behavior trigger. Include all applicable paths in each assignment, including retries.
+Recheck triggers when scope changes. Omit this section if none apply.
 
 ## Plan-file deletion
 

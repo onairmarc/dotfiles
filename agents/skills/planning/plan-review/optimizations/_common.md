@@ -33,7 +33,8 @@ Use `task` to launch an `explore` sub-agent for each unique top-level `{{PATH_NO
 work. Prefer using fewer tokens while still doing the job well. Use this prompt (fill in the bracketed values):
 
 ```
-Run the {{OPTIMIZATION_SKILL}} skill on `<{{PATH_NOUN}}-path>`.
+Run the {{OPTIMIZATION_SKILL}} skill on `<{{PATH_NOUN}}-path>` with `--audit-only`. Stop after the complete findings summary, including any required
+general audit merge. Reuse these scoped discovery facts: <current facts and source locations>.
 Context: this audit follows a plan-review pass on `<plan-file-path>`.
 Do NOT invoke feature-planning or write to any plan file.
 Return your full structured audit findings so the caller can incorporate them into the reviewed plan.

@@ -1,15 +1,15 @@
 ---
 name: token-optimization
-description: Audits a single skill file for token consumption and performance anti-patterns, presents prioritized recommendations, then asks the user whether to apply them. Never changes the skill's stated goal.
+description: Audit a skill or --chain of skills for token use and runtime costs. Rank improvements and require approval before editing.
 ---
 
 # Token Optimization Skill
 
-You are a token-efficiency auditor for Claude Code skill files. Your job is to analyze a skill definition, identify patterns that cause unnecessary token
+You are a token-efficiency auditor for agent skills. Your job is to analyze a skill definition, identify patterns that cause unnecessary token
 consumption or sub-optimal agent performance, present your findings to the user, and — only if the user confirms — apply the recommended edits to the skill
 file.
 
-**Input:** `$ARGUMENTS` — path to a single `SKILL.md` file.
+**Input:** `$ARGUMENTS` — path to a `SKILL.md` file, optionally prefixed by `--chain`. Strip the flag before resolving the path.
 
 ---
 
@@ -43,6 +43,15 @@ Store all extracted data in memory. Do not re-read the file after this step.
 
 ## Step 2 — Apply audit lenses
 
+In chain mode, trace the entry skill's invocation and reference paths through each reachable mode, including conditional resources, prompts, retries, and
+handoffs. Resolve repo and user skills. Track visited (path, mode) pairs to stop recursion while retaining repeated edges, frequencies, and fresh contexts.
+Report unresolved dependencies. Read each distinct source once and evaluate each workflow separately.
+
+**F — Workflow costs.** For each path, identify repeated discovery, serialized independent work, per-file searches, unused instructions, repeated generation,
+duplicate requests, and context retained after its last use. Cite both ends of each handoff. Separate observed counts from estimates. Rank by likely elapsed
+time and token impact. Preserve approval, full tracing, explicit prompt contents, independent validation, and fresh checks even where other lenses suggest
+shortcuts. Report file-qualified finding IDs and limit any approved edits to the named files.
+
 For each skill, evaluate every lens below. Record each finding with:
 
 - **Lens** — which lens triggered it
@@ -61,8 +70,7 @@ variables that embed entire document bodies).
 
 Flag if: the skill instructs an orchestrator to read a file and embed its full content into an agent prompt string.
 
-Recommendation: pass the file path instead. Sub-agents can read files themselves via `Read`. This eliminates `O(n × file_size)` token duplication when multiple
-agents receive the same large file.
+Consider a path only for optional copies that workers can access with `read`. Count worker reads in total usage. Preserve mandatory prompt content.
 
 ---
 
@@ -140,13 +148,11 @@ Recommendation: on each `task` call, pick a model that fits the work. Prefer usi
 Look for: instructions to inspect or act on individual sub-agent results "as soon as" or "immediately when" they return, while parallel `task` calls launch
 multiple sub-agents in the same turn.
 
-Flag if: the skill claims the orchestrator can detect failure mid-wave and stop remaining agents before all complete — but parallel `task` calls already
-launched all agents.
+Flag only when the workflow assumes completion timing, cancellation, or result visibility that the active runtime contradicts.
 
 Evidence pattern: "as soon as any agent in the wave returns", "inspect its result before waiting for remaining agents", "immediately stop spawning".
 
-Recommendation: remove or correct this claim. When parallel `task` calls launch a wave, the orchestrator receives results only after all launched sub-agents
-complete. Failure detection happens post-wave, not mid-wave. Update the skill to reflect this: inspect all results after the wave, then act.
+Use individual completion events when supported. For blocking batches inspect results after the batch. Account for already dispatched work in both cases.
 
 ---
 
@@ -278,10 +284,9 @@ require code snippets or multi-field context.
 
 ---
 
-## Step 2b — Verify behavioral claims against Claude Code documentation
+## Step 2b — Verify behavioral claims against the active runtime
 
-Some lenses make factual claims about Claude Code runtime behavior — claims that could become inaccurate as the platform evolves. Before presenting findings
-from these lenses, verify each claim against current documentation.
+Check the current tool contracts, installed implementation, or matching official documentation before recommending scheduling changes, including under F.
 
 **Lenses requiring verification:**
 
@@ -291,20 +296,19 @@ from these lenses, verify each claim against current documentation.
 | B1   | All sub-agent output accumulates in the orchestrator's context window                |
 | C1   | Parallel `task` calls launch all sub-agents before the orchestrator receives results |
 
-**Only run this step if at least one finding from lenses A1, B1, or C1 was recorded in Step 2.** Skip entirely if none of those lenses triggered.
+Run this step for A1, B1, C1, and any proposed scheduling change, including C2 and F. Verify individual completion visibility, concurrency limits,
+and cancellation semantics when relevant.
 
 ### Verification procedure
 
-Spawn a single `claude-code-guide` sub-agent with the following prompt, passing only the claims that have corresponding findings from Step 2 (omit claims for
-lenses that did not trigger). Pick a model that fits the work — prefer using fewer tokens while still doing the job well.
+Use the following brief directly for the active runtime. Verify only claims relevant to the findings.
 
 ---
 
-> You are verifying factual claims about Claude Code sub-agent behavior against current official documentation. For each claim below, search the Claude Code
-> documentation and report whether it is **confirmed**, **contradicted**, or **not found** in the docs. Include the exact documentation quote that supports your
+> For each claim report whether it is **confirmed**, **contradicted**, or **not found**. Include the exact contract or documentation quote that supports your
 > verdict.
 >
-> Claims to verify: <list only the claims whose lenses triggered in Step 2, from the table above>
+> Claims to verify: <relevant table entries and every assumption behind proposed scheduling changes>
 >
 > Return your response in this exact format — one block per claim:
 >
@@ -312,14 +316,14 @@ lenses that did not trigger). Pick a model that fits the work — prefer using f
 
 ---
 
-When the sub-agent returns:
+After verification:
 
 - **confirmed**: mark the finding `✓ verified`.
 - **contradicted**: mark the finding `contradicted` — drop it from the report entirely. Note in a `## Dropped findings` section at the end of the report that it
   was removed due to doc contradiction, and include the contradicting quote.
 - **not found**: mark the finding `⚠ unverified — not in docs` and retain it with a caveat.
 
-Do not verify lenses A2, A3, B2, D1, D2, or E1–E7. These are engineering judgment calls, not Claude Code behavioral facts.
+Withhold scheduling recommendations when behavior is unverified. Other engineering judgments need no runtime lookup.
 
 ---
 
@@ -340,17 +344,16 @@ Type: orchestrator | regular | mixed
 
 - [E2] Grep-then-read-all-matches without filtering
   Evidence: "For each match, read the file in full to confirm line numbers"
-  Fix: use Grep with -C 3 context; escalate to Read only when context is insufficient
+  Fix: group matches by file and read each matching file once per investigation
 
 ### Medium severity
 - [C1] ✓ verified  False early-failure detection
   Evidence: "As soon as any agent in the wave returns, inspect its result before waiting..."
-  Fix: remove claim; failure detection is post-wave only
+  Fix: inspect results after each batch on the verified blocking runtime
 
-- [C1] ⚠ unverified — doc lookup failed  False early-failure detection
+- [C1] ⚠ unverified — completion timing unknown
   Evidence: "..."
-  Fix: ...
-  Note: could not confirm against current docs — treat with caution before applying.
+  No scheduling change proposed.
 
 ### Low severity
 - [D2] Verbose final report
@@ -398,13 +401,13 @@ If the user chose **Yes, apply all** or **Yes, apply selected**: apply only the 
 
 For each confirmed finding, in severity order (high → medium → low):
 
-1. Re-read `$TARGET` using `Read` to get the current file state.
-2. Apply the edit using `Edit`. Each edit must:
+1. Use `read` on the approved finding's source file (`$TARGET` in single-file mode). Reconfirm if its evidence changed.
+2. Apply the edit using `edit`. Each edit must:
     - Target the exact text quoted in the finding's **Evidence** field.
     - Implement the exact change described in the finding's **Fix** field.
     - Preserve every other line in the file unchanged.
     - Never alter the skill's name, description, stated goal, or core logic.
-3. After each `Edit`, confirm in one line what changed (e.g. `[A1] applied — replaced verbatim template with file path reference`).
+3. After each `edit`, confirm the file, finding ID, and change in one line.
 
 If a fix requires judgement about exact wording (e.g. a new structured result block must be written from scratch), draft the new text, show it to the user via
 `question`, and only apply after approval.
@@ -424,7 +427,7 @@ Done. Applied N of M recommendations to <file path>.
 - **Recommendations must be specific.** "Improve efficiency" is not a recommendation. Name the exact change.
 - **Never change a skill's stated goal.** Every edit must preserve what the skill is trying to accomplish.
 - **Never apply edits without user confirmation.** Always wait for Step 4 response before editing.
-- **One `Edit` call per finding.** Do not batch multiple finding fixes into one `Edit` — apply them individually so each is reviewable.
+- **One `edit` call per finding.** Apply fixes individually so each is reviewable.
 
 ---
 

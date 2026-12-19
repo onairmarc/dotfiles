@@ -9,9 +9,11 @@ the result, and stop. The orchestration agent dispatches every later sub-plan.
 **Ordered sub-plan instructions:**
 <exhaustive numbered steps covering the sub-plan's contracts, implementation, failure behavior, tests, documentation, and acceptance criteria; explicitly mark categories that do not apply and identify verified work and remaining work>
 
-**What is already implemented:** <bullet list of artifacts confirmed present during pre-execution check>
+**What is already implemented:**
+<completed artifacts confirmed present during pre-execution check, as a bullet list>
 
-**What still needs to be done:** <bullet list of deliverables not yet satisfied, derived from the plan's acceptance criteria>
+**What still needs to be done:**
+<remaining deliverables derived from the plan's acceptance criteria, as a bullet list>
 
 If something listed as missing is already present and correct, skip it and continue.
 

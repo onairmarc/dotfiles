@@ -14,6 +14,8 @@ files.
 
 ## Required loading protocol
 
+Use [discovery.md](discovery.md) before repository discovery or consuming an audit handoff. Apply it throughout this workflow.
+
 1. Read this index before the calling skill's first operational step, including pre-flight and task-list setup. Identify the calling workflow and known scope.
 2. Evaluate every condition below. Read each required reference in full before the stage that uses it; don't load references whose conditions don't apply. When
    scope is still unknown, defer scope-dependent selection until the idea, plan, or changes have been read, before drafting or evaluating them.

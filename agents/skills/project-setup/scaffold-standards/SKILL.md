@@ -281,6 +281,11 @@ shape (statement, rationale, rules, example, severity) and give it an index row.
 **Project-specific standards.** Fill `technology-stack.md` from the manifests and lockfiles, then make version-bearing docs link to it rather than restating a
 version. Write `decisions/README.md` without an ADR until the project has a significant accepted decision; do not invent one during scaffolding.
 
+Render selected templates with `bun <skill-dir>/scaffold.ts render '<template>' '<JSON>'`. Supply `{"values":{"PROJECT_NAME":"Example"},"generated":[]}`
+with all actual simple values and one approved replacement per `GEN` token in order (empty string for intentional omissions). Pass only nonsensitive data,
+quoted as literal arguments. The helper prints proposed text. Review, apply conditional omissions and collision decisions, then use approved file tools.
+If Bun is unavailable, perform equivalent substitutions and checks manually.
+
 **Before writing each file, scan it for any remaining `{{` or the string `TODO`.** If either is present, the file is not ready — resolve it (loop back to
 detection/knowledge/interview) before writing. A written file with a leftover token is a skill failure.
 
@@ -340,6 +345,16 @@ modules in the root `README.md` Architecture section. Every `{{ROOT_RELATIVE}}/A
 ---
 
 ## Review-Lens Phase
+
+Run `bun <skill-dir>/scaffold.ts check '<root>' '<JSON>'` on the generated surface each round. Supply the confirmed selection, with paths relative to root:
+
+```json
+{"docs":"docs/standards","planning":"docs/_planning","modules":[],"mandatory":[],"policies":{"code-comments.md":"BLOCK"},"replacements":{}}
+```
+
+Include every expected policy filename and severity, every module path, all mandatory filenames beyond the fixed five (including pack requirements), and
+each adopted supersession as `"core.md":"pack.md"` in `replacements`. Reconcile skipped files and nonstandard Markdown manually. Inspect same-name
+replacements for actual pack content. Resolve every discrepancy and keep all five lenses, approvals, and final checks.
 
 After every file is written and wired, re-read the whole generated surface and pass it through five lenses. This is an **iterate-until-clean** loop, not a
 one-shot checklist — each round drives concrete edits, then re-runs every lens.

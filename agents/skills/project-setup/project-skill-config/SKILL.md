@@ -1,15 +1,6 @@
 ---
 name: project-skill-config
 description: Detects user-level skills that do not apply to the current repository and disables them in the repo's .claude/settings.json via skillOverrides. Discovers skills dynamically at invocation, analyzes the repo's tech stack, reasons about relevance, and asks for confirmation before writing.
-    - Read
-    - Edit
-    - Write
-    - Glob
-    - Grep
-    - Bash(ls *)
-    - Bash(find *)
-    - Bash(find -L *)
-    - question
 ---
 
 # Project Skill Config
@@ -24,19 +15,15 @@ Set these variables for use throughout the skill:
 
 - `$REPO_ROOT` — current working directory (the repository root)
 - `$REPO_SETTINGS` — `$REPO_ROOT/.claude/settings.json`
-- `$USER_SKILLS_DIR` — `~/.config/opencode/skills`
+- `$USER_SKILLS_DIR` — the installed user skill root (`~/.agents/skills/` by default, or the configured location)
 
 ---
 
 ## Step 1 — Discover user-level skills
 
-The skills directory may be a symlink to a centrally managed location. Use `find -L` (follows symlinks) rather than Glob for all skill discovery — Glob does not
-traverse symlinked directories.
-
-Run:
-
-1. **Local skills:** Run `find -L ~/.config/opencode/skills -name SKILL.md -maxdepth 2`. For each path returned, read its YAML frontmatter to extract `name` and
-   `description`. Record as `{ name, description, source: "local", path }`.
+Run `bun <skill-dir>/inventory.ts "$USER_SKILLS_DIR"` alongside Step 2. It follows directory symlinks, deduplicates physical directories, and returns
+`{name, description, source, path}` records. If unavailable, enumerate linked directories and read frontmatter in batches. Resolve incomplete output,
+broken links, or invalid metadata before proposing changes. Keep ambiguous skills enabled.
 
 Record the resulting list as `$ALL_SKILLS`.
 

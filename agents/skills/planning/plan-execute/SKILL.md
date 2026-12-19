@@ -90,6 +90,11 @@ Pre-execution: N complete (skipped), M partial, P pending
 
 ## Step 2 — Build the execution order
 
+Run `bun <planning-commons>/plans.ts check '<dir>' '<real runner>' '{"done":[]}'` using only verified complete filenames in `done`. Include the
+`groundwork` filename in that JSON only for justified groundwork. Set `"legacy":true` only for older splits that predate execution checklists and build
+missing lists manually. Compare with Step 1. Stop on structural errors. If Bun or the helper is unavailable,
+apply the same checks manually. Never pass the master plan to the helper.
+
 Resolve the dependency graph into a single ordered list using topological sort. Treat `complete` plans as already satisfied when resolving blockers — their
 dependents are unblocked even though they will not be re-executed.
 
@@ -170,6 +175,14 @@ assignment or a focused checkpoint; include failed commands and relevant evidenc
 
 The sub-agent must read the assigned sub-plan as the authoritative source before acting and compare it with its assigned scope. If instructions for that scope
 are missing or incomplete, it must stop and ask the orchestration agent for complete instructions before continuing.
+
+Use the verified `## Execution checklist` as the ordered steps in the ledger and whole assignments. Complete any gaps from the authoritative sub-plan,
+including for older plans without that section. For whole assignments with a complete checklist, run
+`bun <planning-commons>/plans.ts assignment '<sub-plan path>' '<current evidence>' '{"guardrails":["path"]}'` with all applicable paths. For partial or
+retry assignments add a `progress` object with `mode` (`partial` or `retry`) and a `status` array in checklist order (`verified complete`, `incomplete`,
+or `unverified`). For partial include `completed` and `remaining` text. For retry include `failure`, `diagnosis`, and any `clarification` instructions.
+Use literal, nonsensitive arguments. Assemble manually for sensitive inputs, unavailable tools, or incompatible templates. Compare output with the full plan
+and add missing requirements before sending. Keep focused and report-only retries scoped.
 
 For a whole-sub-plan assignment, read and fill [Template A](resources/pending-prompt.md) for a pending sub-plan or [Template B](resources/partial-prompt.md) for
 a partial sub-plan. Insert the full text of [the common prompt](resources/common-prompt.md) at `{{COMMON_PROMPT}}`. For a swarm, use the swarm prompt instead

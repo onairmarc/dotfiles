@@ -76,7 +76,15 @@ If tools are found, ask the user for permission before running them:
 - For each static analyzer found: "Found `<tool>`. Run static analysis on changed files?"
 - For each test runner found: "Found `<tool>`. Run tests for changed files?"
 
-Use the question tool. If denied, continue with manual review only.
+Group independent permissions in `question` within the applicable limit. Keep each tool's decision separate. Run only approved tools.
+
+---
+
+### Scheduling (applies after every Step 4 override)
+
+Group independent permission prompts within tool limits. Schedule Steps 6 and 7 as soon as their approvals and targets are known. Overlap safe analysis with Step 5 and start scoped
+tests when their resources are free. Serialize conflicting builds, caches, and test resources. Honor runner isolation. At Steps 6 and 7 collect each result
+once, reconcile it with manual findings (including complexity and coverage), and finish all checks before Step 8. Repeat checks after relevant edits.
 
 ---
 
@@ -89,9 +97,10 @@ evidence-backed concern or explicit skip to the review record.
 
 #### Get File Diff
 
-```bash
-git diff origin/main...HEAD -- path/to/file
-```
+Fetch `git diff origin/main...HEAD` once for the selected scope, using literal path arguments after `--` for filtered or bounded batches. Group patches by
+file. Preserve Step 2's language filters, both sides of renames, deletions, binary and mode changes, and exact hunk locations. Include both rename paths
+in the same batch. Compare against the complete Step 2 inventory. Split oversized batches and recover truncated or missing sections before review.
+Read the actual source and trace affected unchanged callers and consumers. Reuse the test change inventory for Step 5E.
 
 #### Severity tiers
 

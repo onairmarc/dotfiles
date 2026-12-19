@@ -59,7 +59,7 @@ No separate output directory argument is accepted or needed.
 
 ## Step 1 — Analyze and decompose the plan
 
-Read the plan in full. Identify the natural units of work that can be split into separate sub-plans.
+Use the full current Step 0 read. Identify the natural units of work that can be split into separate sub-plans.
 
 ### Build a coverage matrix before proposing a split
 
@@ -126,6 +126,10 @@ For each sub-plan, determine:
 - Plans with no dependencies get empty lists for both fields.
 - Do not invent dependencies that are not implied by the plan.
 
+Run `bun <planning-commons>/plans.ts split '[{"slug":"first","blockedBy":[]},{"slug":"second","blockedBy":["first"]}]'` with the actual ordered
+slice array. Use the returned filenames, mirrored headers, and order for the proposal. Repeat after corrections. The helper only prints results. If Bun or
+the helper is unavailable, apply the same checks manually. Resolve validation errors before proceeding.
+
 ---
 
 ## Step 2 — Confirm the proposed split with the user
@@ -158,6 +162,10 @@ Once the user approves, write each sub-plan following the **Sub-plan structure**
 mirror-image `**Blocked by:**` / `**Blocks:**` filename lists; the `## Delivery constraints` and `## Plan-file deletion` blocks reproduced verbatim (mandatory,
 never pointers); every sub-plan self-contained, with steps copied verbatim from the master plan and the applicable subset of `$PROJECT_STANDARDS` carried into
 each sub-plan's Context. Write all files before proceeding to Step 4.
+
+Use `bun <planning-commons>/plans.ts blocks '<real runner>'` for the three canonical blocks. Turn the approved matrix into the execution checklist
+specified in `plan-format.md`. Keep the full source sections. Before the completeness audit, run `bun <planning-commons>/plans.ts check '<dir>' '<real runner>'`
+with optional final argument `'{"groundwork":"01-setup.md"}'` only for justified groundwork. Repair and recheck any structural errors.
 
 ### Required extraction depth
 

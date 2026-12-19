@@ -63,7 +63,7 @@ a concrete risk or proposed edit as far as needed to establish its impact; do no
 
 # 4. Audit the audit
 
-Read [`audit-commons/validation.md`](../audit-commons/validation.md) and follow the audit-the-audit pass. Scope the coverage check to the changed files — if the
+Use Step 3's `validation.md` for the fresh audit-the-audit pass. Scope the coverage check to the changed files — if the
 pass finds a real omission within the change set, add an explicit subsystem row and audit it.
 
 # 5. Implement the fixes

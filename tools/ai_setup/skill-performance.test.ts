@@ -1,0 +1,146 @@
+import {afterEach, expect, test} from "bun:test";
+import {mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {dirname, join} from "node:path";
+import {assignment, blocks, check, split} from "../../agents/skills/planning/planning-commons/plans.ts";
+import {inventory} from "../../agents/skills/project-setup/project-skill-config/inventory.ts";
+import {render, validate} from "../../agents/skills/project-setup/scaffold-standards/scaffold.ts";
+import {analyze} from "../../agents/skills/upgrades/package-dependency-tree-upgrade/dependencies.ts";
+
+const root = join(import.meta.dir, "../../agents/skills");
+
+test("dependency tiers preserve bridges, remove redundant links, and reject cycles", () => {
+    const graph = {a: ["b", "c"], b: ["bridge"], bridge: ["other", "c"], other: ["bridge"], c: []};
+    expect(analyze(graph, ["a", "b", "c"])).toEqual({tiers: [["c"], ["b"], ["a"]], blockers: [["c", "b"], ["b", "a"]]});
+    expect(() => analyze({...graph, c: ["a"]}, ["a", "b", "c"])).toThrow("cycle");
+    expect(() => analyze(graph, ["missing"])).toThrow("absent");
+});
+const skills = inventory(root);
+const dirs: string[] = [];
+function fixture() {
+    const dir = mkdtempSync(join(tmpdir(), "skill-test-"));
+    dirs.push(dir);
+    return dir;
+}
+afterEach(() => {
+    for (const dir of dirs.splice(0)) rmSync(dir, {recursive: true, force: true});
+});
+
+test("inventory follows directory links once and validates metadata", () => {
+    const dir = fixture();
+    const target = dirname(skills[0].path);
+    symlinkSync(target, join(dir, "a"), "dir");
+    symlinkSync(target, join(dir, "b"), "dir");
+    symlinkSync(dir, join(dir, "loop"), "dir");
+    expect(inventory(dir).map(s => s.name)).toEqual([skills[0].name]);
+    expect(new Set(skills.map(s => s.name)).size).toBe(skills.length);
+    writeFileSync(join(dir, "SKILL.md"), "---\nname: bad\n---");
+    expect(() => inventory(dir)).toThrow("Invalid skill metadata");
+});
+
+const routes: Record<string, Record<number, string>> = {
+    "tanstack-optimization": {99: "Step 2", 119: "Coexistence", 131: "Query", 155: "Table", 167: "Router", 179: "Form", 191: "Virtual", 203: "Step 3", 272: "Step 4"},
+    "react-optimization": {75: "Step 1.5", 91: "Step 1.6", 219: "Waterfalls", 229: "Server", 240: "Client", 249: "Inertia", 295: "Step 3", 360: "Step 4"},
+    "cs-optimization": {70: "Step 1.5", 87: "Step 2", 110: "Persistence", 119: "O(N)", 229: "Step 3", 292: "Step 4"},
+    "avalonia-optimization": {81: "Step 2", 142: "AXAML", 153: "Step 3", 221: "Step 4"},
+    "laravel-optimization": {119: "Database", 133: "Routing", 139: "Architecture", 150: "Disambiguation", 185: "Step 3", 228: "Step 4"},
+    "filament-service-conversion": {67: "Standards reconciliation", 83: "Step 2", 118: "Live-binding", 126: "Step 3"},
+    "no-db-constraints": {109: "Step 1", 128: "Step 2", 321: "Step 6", 356: "Guidelines"},
+    "livewire-upgrade-analysis": {189: "Step 1", 199: "Step 1b", 222: "Step 2", 232: "Step 3", 242: "Step 4", 274: "Archived", 535: "Guidelines"},
+};
+for (const [name, boundaries] of Object.entries(routes)) {
+    test(`${name} routes cover active sections and match their boundaries`, () => {
+        const path = skills.find(skill => skill.name === name)!.path;
+        const router = readFileSync(path, "utf8");
+        const lines = readFileSync(join(dirname(path), "reference.md"), "utf8").split("\n");
+        for (const [number, heading] of Object.entries(boundaries)) {
+            expect(lines[Number(number) - 1]).toContain(heading);
+        }
+        const ranges = [...router.matchAll(/(\d+)–(\d+|end)/g)].map(([, a, b]) => [Number(a), b === "end" ? lines.length : Number(b)]);
+        const uncovered = lines.flatMap((line, i) => {
+            if (i < 5 || !line.trim() || line === "---" || (name === "livewire-upgrade-analysis" && i >= 273 && i < 534)) return [];
+            return ranges.some(([start, end]) => start <= i + 1 && i + 1 <= end) ? [] : [i + 1];
+        });
+        expect(uncovered).toEqual([]);
+    });
+}
+
+const slices = [{slug: "first", blockedBy: ["second"]}, {slug: "second", blockedBy: []}, {slug: "third", blockedBy: []}];
+const runner = "bun test";
+const content = ["Context", "Steps", "Owned master-plan scope", "Contracts", "Failure behavior", "Verification", "Documentation", "Acceptance Criteria"]
+    .map(name => `## ${name}\n\nConcrete ${name}`).join("\n\n");
+const plans: Record<string, string> = Object.fromEntries(split(slices).headers.map(({file, header}) =>
+    [file, [`# ${file}`, header, ...blocks(runner), content, "## Execution checklist\n\n1. Implement.\n2. Verify."].join("\n\n---\n\n")]));
+
+test("split, validate, resume and assemble a full assignment without executing it", () => {
+    expect(check(plans, runner)).toEqual(["02-second.md", "01-first.md", "03-third.md"]);
+    expect(check(plans, runner, ["02-second.md"])).toEqual(["01-first.md", "03-third.md"]);
+    const prompt = assignment("02-second.md", plans["02-second.md"], ["guard.md"], "existing work");
+    for (const text of ["1. Implement.\n2. Verify.", "guard.md", "existing work", "02-second.md", "RESULT:", "TESTS:", "FILES:"]) {
+        expect(prompt).toContain(text);
+    }
+    expect(prompt).not.toContain("<exhaustive");
+    expect(prompt).not.toContain("{{COMMON_PROMPT}}");
+    const partial = assignment("dir/02-second.md", plans["02-second.md"], [], "changed", {
+        mode: "partial", status: ["verified complete", "unverified"], completed: "done items", remaining: "open items",
+    });
+    for (const value of ["done items", "open items", "[unverified]", "dir/.agent-instructions.md"]) expect(partial).toContain(value);
+    const retry = assignment("dir/02-second.md", plans["02-second.md"], [], "changed", {
+        mode: "retry", status: ["incomplete", "unverified"], failure: "failed $&", diagnosis: "repeat step",
+    });
+    for (const value of ["failed $&", "repeat step", "[incomplete]"]) expect(retry).toContain(value);
+    expect(() => assignment("old.md", plans["02-second.md"], [], "changed", {mode: "retry", status: []})).toThrow("Missing status");
+    expect(() => assignment("old.md", content, [], "none")).toThrow("legacy");
+});
+
+test("require ordered checklists for new splits and preserve exact block spacing", () => {
+    const file = "01-first.md";
+    const change = (from: string, to: string) => ({...plans, [file]: plans[file].replace(from, to)});
+    const old = change("## Execution checklist", "## Extra");
+    expect(() => check(old, runner)).toThrow("checklist");
+    expect(check(old, runner, [], undefined, true)).toEqual(check(plans, runner));
+    expect(() => check(change("2. Verify.", "3. Verify."), runner)).toThrow("Nonsequential");
+    expect(() => check(change("## Parallel execution\n", "## Parallel execution\n\n"), runner)).toThrow("Parallel execution");
+});
+
+test("reject cycles, missing blockers, duplicate edges, incomplete plans and changed canonical blocks", () => {
+    expect(() => split([{slug: "one", blockedBy: ["one"]}])).toThrow("cycle");
+    expect(() => split([slices[0]])).toThrow("Unknown dependency");
+    expect(() => split([...slices, {slug: "more", blockedBy: ["first", "first"]}])).toThrow("Duplicate edge");
+    for (const [from, to] of [["02-second.md", "none"], ["## Documentation", "## Other"], ["bun test", "other"], ["Never run different", "Run different"]]) {
+        const broken = plans["01-first.md"].replace(from, to);
+        expect(broken).not.toBe(plans["01-first.md"]);
+        expect(() => check({...plans, "01-first.md": broken}, runner)).toThrow();
+    }
+});
+
+test("render nested generation tokens literally and reject unresolved values", () => {
+    expect(render("{{NAME}} {{GEN:use {{NAME}}}}", {NAME: "$&"}, ["example"])).toBe("$& example");
+    expect(() => render("{{NAME}}", {}, [])).toThrow("Missing");
+    expect(() => render("{{GEN:value}}", {}, ["TODO"])).toThrow("Unresolved");
+});
+
+test("scaffold verification checks the selected policies, modules and links", () => {
+    const dir = fixture();
+    const put = (path: string, body: string) => {
+        mkdirSync(dirname(join(dir, path)), {recursive: true});
+        writeFileSync(join(dir, path), body);
+    };
+    for (const path of ["README.md", "AGENTS.md", "docs/glossary.md", "docs/technology-stack.md", "docs/decisions/README.md", "plans/README.md"]) {
+        put(path, "# Documentation");
+    }
+    const files = ["code-style", "code-comments", "documentation", "simplicity-first", "version-control"].map(f => `${f}.md`);
+    const policies = Object.fromEntries(files.map(file => [file, "BLOCK" as const]));
+    const selection = {docs: "docs", planning: "plans", policies, mandatory: [], modules: [], replacements: {}};
+    const rows = files.map(f => `| [policy](./policies/${f}) | BLOCK |`).join("\n");
+    for (const file of files) put(`docs/policies/${file}`, "> Severity for plan review: **BLOCK**.");
+    const index = `## Mandatory policies (always read)\n${rows}\n## Policies\n${rows}`;
+    put("docs/policies.md", index);
+    expect(validate(dir, selection)).toEqual([]);
+    put("docs/policies.md", `${index}\n${rows.split("\n")[0]}`);
+    put("docs/policies/documentation.md", "TODO [missing](missing.md) [heading](../glossary.md#bad)");
+    const errors = validate(dir, {...selection, modules: ["app"], mandatory: ["missing.md"], replacements: {"other.md": "missing.md"}}).join("\n");
+    for (const error of ["duplicate", "Mandatory", "Supersession", "Missing:", "Severity", "Unfinished", "broken link", "missing anchor"]) {
+        expect(errors).toContain(error);
+    }
+});

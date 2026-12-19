@@ -8,10 +8,8 @@ tracks all of them, and wire up the correct blocker relationships so the team kn
 
 **Always present findings to the user for confirmation before writing anything to SP Projects.**
 
-> **SP Projects MCP tool surface.** The read tools `mcp__sp_projects__getProjects` and `mcp__sp_projects__getFeatures` are the stable, documented surface. The
-> write/link tools referenced below (`mcp__sp_projects__createFeature`, `mcp__sp_projects__linkFeatures`) follow the same `mcp__sp_projects__*` naming convention
-> but the write API is still landing — verify the exact tool names and parameters against the live MCP before relying on them. If a needed SP Projects tool is
-> unavailable, fall back to the manual report described in **Graceful fallback** below rather than failing.
+> Discover live ServicePoint tools and configuration first. Treat legacy `mcp__sp_projects__*` names below as operation labels. Use the live project ID,
+> ticket numbers, typed links, and required fields. Fall back to the manual report when the required operation has no equivalent.
 
 ---
 
@@ -31,10 +29,14 @@ Parse these from `$ARGUMENTS`:
 
 ### Resolving the SP Projects project
 
-Call `mcp__sp_projects__getProjects` to list the accessible projects. Match `sp-project` against the returned project names or IDs. If exactly one matches, use
+Reuse the wrapper's resolved identity for the same project and connection. Otherwise list accessible projects. Match `sp-project` by name or ID. If exactly one matches, use
 it and store its ID. If multiple match, ask the user which one to target. If the tool is unavailable, see **Graceful fallback**.
 
 ---
+
+Keep a per-run ticket index. Resolve live ServicePoint equivalents and required fields before use. Reuse a result only when its project, parent, filters,
+fields, and all pages cover the query. Include closed records for duplicate checks. Before each approved write batch, refresh relevant records and links,
+drop already satisfied operations, and reconfirm changed proposals. Batch only independent requests. Index successful writes before resolving dependents.
 
 ## Step 0 — Resolve the upgrade initiative (parent feature)
 
@@ -64,23 +66,23 @@ Use the `question` tool to ask:
 
 > "What should the new umbrella feature be titled?"
 
-Create the umbrella feature using `mcp__sp_projects__createFeature` with:
+Stage this umbrella for explicit confirmation with the Step 3 findings. Create it first in Step 4 if approved, with:
 
 - **Project:** the resolved project ID
 - **Name:** the title the user provided
 - **Status:** `Planned` (or the project's default planning status)
 - **Description:** `{framework-package} is currently on v{current-version}. First-party packages need upgrading before the project can move to v{next-version}.`
 
-Set `parent-feature` to the newly created feature and continue to Step 1.
+Use its proposed title until creation returns the ID. Continue to Step 1.
 
-> If the SP Projects model does not support parent/child feature references, treat `parent-feature` as a naming prefix and grouping label instead — record the
-> relationship in each child feature's description and in the report.
+> If the tracker lacks a parent field, use a naming prefix and group in the report. Keep ticket relationships out of descriptions.
 
 ---
 
 ## Step 1 — Identify candidate packages
 
-Read the lockfile and collect every package whose name starts with one of the given prefixes. For each, record:
+Read the lockfile once. Index every package's constraints and `require` edges, including intermediate packages outside the prefixes. For each package
+whose name starts with one of the given prefixes, record:
 
 - Package name
 - The constraint (s) on `framework-package` (or any matching wildcard if a wildcard prefix like `illuminate/*` is given)
@@ -97,7 +99,7 @@ Classify each package:
 
 ## Step 2 — Cross-reference existing SP Projects features
 
-Fetch the project's features with `mcp__sp_projects__getFeatures` using the resolved project ID. If a `parent-feature` is set and the model supports it, scope
+Use the complete index or fetch missing data for the resolved project ID. If an existing `parent-feature` is set and the model supports it, scope
 the list to that feature's children; otherwise pull the full feature list and filter by name pattern.
 
 For each existing feature, extract the package name from its name. The expected pattern is:
@@ -124,27 +126,31 @@ Show the user a table with three sections:
 
 ## Step 4 — Create missing features
 
-For each package without a feature, create an SP Projects feature with `mcp__sp_projects__createFeature`:
+Before approval, verify how to attach tickets to the resolved project. `projects-create-ticket` may lack a project field. If membership can't be
+established, use the manual report before any write. Refresh the approved missing set, including closed tickets (`open_only: false`). Skip newly tracked
+packages. For each remaining package use `projects-create-ticket`:
 
 - **Project:** the resolved project ID
-- **Parent:** `{parent-feature}` (if the model supports parent references; otherwise prefix the name and note it in the description)
+- **Parent:** `{parent-feature}` (if the model supports parent references; otherwise prefix the name)
 - **Name:** `Upgrade {package} to support {framework-package} {next-version}`
 - **Status:** `Planned` (or the project's default planning status)
 - **Description:**
   `The {package} package constrains {framework-package} to {current constraint}, blocking the upgrade to {next-version}. Update the constraint from {current constraint} to {current constraint}|^{next-version}, verify compatibility, and release a new version.`
 
-Record the newly created feature ID for each package. Batch the create calls where the API allows it.
-
-> **Feature shape:** SP Projects features are name + status + description. There are no required components, issue types, or rich-text fields to discover — so
-> there is no field-metadata discovery step. If the live SP Projects schema requires additional fields, a create call will surface the error; resolve the missing
-> field and retry.
+Resolve required fields from live configuration before submitting. Batch independent approved creates where supported. Record each ticket number.
+Reconcile uncertain outcomes with the project inventory before retrying.
 
 ---
 
 ## Step 5 — Map inter-package dependencies
 
-Re-read the lockfile. For every package in the **full feature list** (existing + newly created), look at its `require` section and record only dependencies that
-are also in the feature list.
+Use Step 1's graph. If the lockfile changed or freshness is uncertain, rebuild it and reconcile classification and approvals before proceeding. From each
+tracked package, follow every branch through untracked packages to the first tracked dependencies. Track visited nodes, report cycles, and exclude redundant
+transitive links. In manual mode use the proposed package set.
+
+Use `bun <skill-dir>/dependencies.ts '{"a":["bridge"],"bridge":["b"],"b":[]}' a b` with the actual reachable graph from Step 1 and tracked names.
+It returns tiers and `[blocker, blocked]` pairs. If Bun is unavailable or the graph exceeds argument limits, use the same traversal above. Resolve cycles
+and missing tracked packages before proposing links.
 
 This produces directed edges: `A requires B` means **B must be upgraded before A**.
 
@@ -168,17 +174,12 @@ Include the proposed blocker relationships in a table:
 
 ## Step 6 — Record blocker relationships
 
-For each confirmed `A requires B` relationship (where both have features), record that B blocks A using `mcp__sp_projects__linkFeatures`:
-
-- **Relationship:** `blocks` (B blocks A) / `depends-on` (A depends on B) — use whichever direction the SP Projects link API expresses
-- **Blocker:** B's feature ID
-- **Blocked:** A's feature ID
+For each confirmed `A requires B` relationship, use `projects-create-ticket-link` with B's `ticket_number`, A's `target_ticket_number`, and `link_type: blocks`.
 
 Before recording, check each feature for an existing blocker relationship and skip any pair already linked to avoid duplicates. Only record **direct**
 dependency links — do not add transitive links already implied by the chain (if A→B and B→C, you do not need A→C).
 
-> If SP Projects has no feature-to-feature link API, encode the order in each feature's description (`Blocked by: {blocker feature} — upgrade first`) and rely on
-> the tier table from Step 5 as the authoritative upgrade order. Note this limitation to the user.
+> If typed links are unavailable, use the manual report and state the limitation. Never substitute prose in ticket descriptions.
 
 ---
 
@@ -206,4 +207,4 @@ If `mcp__sp_projects__getProjects`/`getFeatures` are unavailable, or the write/l
 - **Use the lockfile, not the manifest** — the lockfile contains the resolved, installed versions and their actual constraints; the manifest only shows what the
   root project requires.
 - **Batch parallel requests where possible** — feature creation and link creation can be parallelised for speed.
-- **Verify SP Projects write/link tool names** against the live MCP before relying on them — the read tools are stable, the write API is still landing.
+- **Verify all operations** against the live MCP before relying on them.

@@ -21,7 +21,8 @@ change relevance gate. Record the specific causal link for every accepted findin
    findings.
 2. Review bounded, non-overlapping subsystems. Use fresh read-only workers where available. Trace failure modes only where the code proves they exist, including
    throws, rejections, error results, cancellation, cleanup, callbacks, and partial success. Each worker returns at most two findings or an explicit skip.
-3. Independently retrace each candidate. Reject speculative, duplicate, intentional, irrelevant, or incomplete chains. Record accepted findings and evidence-backed
+3. Independently retrace each candidate as results arrive where supported. Finish all reviews before ranking. Reject speculative, duplicate, intentional,
+   irrelevant, or incomplete chains. Record accepted findings and evidence-backed
    skips. Apply each lens in `audit-commons/workflow-lenses.md` once per scoped subsystem to eligible failure paths, not general improvements.
 4. Check coverage, registrations, duplicate chains, proof, report completeness, and ranking. Review every proved omission within the established scope; do not
    expand scope because inspection revealed another subsystem.

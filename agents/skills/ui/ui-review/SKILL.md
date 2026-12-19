@@ -14,7 +14,8 @@ Load `ui-common` once. Evaluate the interface against its users and task, not a 
 1. Establish scope and mode: review-only by default; implement repairs only when requested. Read the brief, design constraints, affected screen, shared primitives,
    data flow, state transitions, and tests. For a diff, read its surrounding behavior and consumers, not only changed lines.
 2. Inspect the rendered UI if available. Reproduce the main task and the relevant failure states. Record the viewport, fixture, theme, and input method.
-3. Load the local owner for each applicable lens below; use optional specialists only when their scope and invocation rules fit. Don't load every skill.
+3. Share the screen, state, primitive, fixture, and entry-point inventory across applicable owners. Refresh after changes. Run each applicable lens and keep
+   code, automation, browser, and hardware evidence distinct. Use optional specialists only when their scope and invocation rules fit.
 4. Confirm each finding against the actual implementation. Separate observed defects, source-supported risks, and preference-based alternatives.
 5. Rank by consequence and reach. In fix mode, repair confirmed in-scope defects and verify them; in review-only mode, return actionable findings without edits.
 

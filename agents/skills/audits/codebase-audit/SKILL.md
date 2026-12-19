@@ -33,7 +33,7 @@ recommendation or explicit skip.
 
 # 4. Audit the audit
 
-Read [`audit-commons/validation.md`](../audit-commons/validation.md) and follow the audit-the-audit pass.
+Use Step 3's `validation.md` for the fresh audit-the-audit pass.
 
 If the coverage pass finds a real omission, add an explicit subsystem row and audit it. Do not hide it by broadening a previously completed boundary.
 

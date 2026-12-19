@@ -11,7 +11,8 @@ Use fresh, read-only agents where available. Pick a model that fits the work —
 distinct subsystem with an exact, non-overlapping ownership boundary.
 
 Keep concurrency bounded to the number of lanes you can actively coordinate. Use one consolidated wait mechanism, do not interrupt productive workers merely
-because they are slow, and close completed workers after harvesting their results.
+because they are slow, and close completed workers after harvesting their results. When individual completions arrive, independently validate finished
+findings while other reviews run. Otherwise validate each bounded batch on return. Track validated rows, then reconcile all results before final passes.
 
 ---
 

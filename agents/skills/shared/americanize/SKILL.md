@@ -37,7 +37,9 @@ The path may be absolute or relative. Treat it as-is.
 
 ### 3. Scan and Replace
 
-For each collected file, use Grep to check if any British spellings are present before reading. Only read and edit files that have at least one match.
+Keep the complete eligible inventory for the scanned count. Search directories with `grep` in bounded pattern batches covering the table, casing variants,
+and obvious variant families. Intersect hits with the inventory. Split truncated results by path or pattern until coverage is complete, including hidden
+eligible files. Group matches by file, read each matching file once, and check for additional variants before editing. Preserve per-word counts.
 
 Apply **all** substitutions from the reference table below. Replacements are **case-sensitive and case-preserving**: match the casing pattern of the found word
 and apply the same pattern to the replacement.

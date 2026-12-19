@@ -22,7 +22,8 @@ scope.
 
 ## 2. Run bounded reviews
 
-Use fresh, read-only workers where available. Give each worker one exact, non-overlapping subsystem.
+Use bounded batches of fresh, read-only workers where available. Give each worker one exact, non-overlapping subsystem. Start Step 3's independent retrace
+on individual completions when supported. Wait for all reviews before final synthesis and ranking.
 
 Require each worker to trace synchronous throws, rejected async work, typed error results, validation failures, cancellation, transaction and cleanup failures,
 event and callback failures, and partial-success paths only when the code proves they exist. Require the proof contract for every candidate.

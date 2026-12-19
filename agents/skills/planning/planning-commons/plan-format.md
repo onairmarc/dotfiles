@@ -200,6 +200,12 @@ detail. Each step actionable without referring back to the master plan.>
 
 ---
 
+## Execution checklist
+
+<From the approved coverage matrix, number every requirement in execution order. Include concrete paths, symbols, contracts, decisions, implementation,
+ordering, edge cases, prohibited approaches, failures, tests, commands, expected results, documentation, and acceptance criteria. Mark inapplicable
+categories explicitly. Check the list against every owned clause. This full assignment supplements the copied steps.>
+
 ## Acceptance Criteria
 
 <The acceptance criteria from the master plan that apply to this sub-plan's deliverable. Reproduce only the subset this sub-plan is responsible for. Never omit acceptance

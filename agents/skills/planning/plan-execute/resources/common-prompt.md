@@ -1,8 +1,5 @@
 # Common sub-plan prompt
 
-Insert this entire text at `{{COMMON_PROMPT}}` when assembling a pending, partial, or whole-sub-plan retry prompt. Focused and report-only retries use their own
-templates. Do not send the placeholder or a resource link instead.
-
 Read `$PLAN_DIR/.agent-instructions.md` (mandatory — its delivery constraints bind you) and the sub-plan file using the `read` tool before implementing. The
 sub-plan is authoritative. Compare it with the instructions above; if those instructions are missing or incomplete, stop and ask the orchestration agent for
 complete instructions before continuing.

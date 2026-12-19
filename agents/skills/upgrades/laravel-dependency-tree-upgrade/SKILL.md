@@ -31,17 +31,17 @@ find . -name "composer.lock" -not -path "*/vendor/*" -maxdepth 3
 
 ### 2. Identify package prefixes to audit
 
-Read `composer.json` and note the vendor namespaces used for first-party and organization packages (e.g. `acme/`, `myorg/`). These are the packages your team
+Read `composer.json` once for Steps 2–3. Note the vendor namespaces used for first-party and organization packages (e.g. `acme/`, `myorg/`). These are the packages your team
 owns and must upgrade — third-party packages from Packagist are maintained externally.
 
 ### 3. Determine the current Laravel major version
 
-Read `composer.json` and extract the constraint on `laravel/framework`. The current major version is the highest version currently supported (e.g. `^11|^12` →
+Extract the constraint on `laravel/framework` from that read. The current major version is the highest version currently supported (e.g. `^11|^12` →
 current is `12`).
 
 ### 4. Resolve the SP Projects project
 
-Call `mcp__sp_projects__getProjects` to list your projects and match the one for this repo (infer the name from the repo or `APP_NAME` in `.env` if unsure).
+Use the live ServicePoint project list to match this repo (infer the name from the repo or `APP_NAME` if unsure). Confirm ambiguous matches.
 Store the project name or ID to pass as `sp-project`. If the SP Projects MCP is unavailable, `package-dependency-tree-upgrade` falls back to a manual report.
 
 ---
@@ -73,7 +73,7 @@ Once you have gathered the above context, run the full `package-dependency-tree-
 - **framework-package:** `laravel/framework` (also check `illuminate/*` sub-packages as described)
 - **current-version:** determined from `composer.json`
 - **next-version:** `$ARGUMENTS[0]`
-- **sp-project:** the SP Projects project name or ID resolved via `mcp__sp_projects__getProjects`
+- **sp-project:** pass the confirmed project ID, name, and current connection context from Step 4, or the unavailable result
 - **parent-feature:** `$ARGUMENTS[1]` if provided — otherwise omit and let `package-dependency-tree-upgrade` Step 0 handle initiative discovery or creation
 
 Follow all confirmation steps from `package-dependency-tree-upgrade` — present findings before creating features, and present the dependency graph before

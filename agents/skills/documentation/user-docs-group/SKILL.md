@@ -32,10 +32,10 @@ Otherwise, use `question` to ask the user:
 
 Once you have a path:
 
-1. Use `Glob` to find all Markdown files recursively under the directory (pattern: `**/*.md`).
+1. Use `glob` to find all Markdown files recursively under the directory (pattern: `**/*.md`). Reuse a current inventory for this exact scope.
 2. If no Markdown files are found, tell the user and stop.
-3. Read every discovered file with the `Read` tool to gain full context — this includes plan files, sub-plans, design decisions, and any other documentation in the
-   directory.
+3. Use `read` for every file whose full current text isn't already in context. When both audiences run together, apply both Step 1 checklists during
+   this pass. Keep separate source checks and deliverables.
 
 Also resolve from `$ARGUMENTS` or ask:
 
@@ -47,7 +47,9 @@ Also resolve from `$ARGUMENTS` or ask:
 
 ## Addition: Step 1 — Extract user-facing scope from plans
 
-Read all plan files in full. Do not treat plans as factual descriptions of what exists — treat them as a navigational guide to user-facing features. Extract:
+Extract during Step 0's full reads. Group references by resolved UI surface and workflow, keeping each plan path and claim, including conflicts. Share the
+inventory and verified locations with `dev-docs-group` when both run. Refresh changed inputs. Verify each surface once against the user checklist, compare
+every claim separately, and keep both audiences' checks and deliverables. Use plans to locate code. Extract:
 
 1. **Feature boundaries** — which workflows, screens, or user-facing capabilities does this epic touch?
 2. **Named UI surfaces** — page names, button labels, field names, menu items, modals, and settings mentioned across all plans.

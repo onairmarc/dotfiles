@@ -35,7 +35,8 @@ Run these discovery steps in parallel:
       file that could be run with `bun`), or `"tsx"` as the executable
 4. Check if `$ROOT/.gitlab-ci.yml` or files under `$ROOT/.gitlab/ci/` exist — note them in the summary but do not modify them.
 
-Present a summary of what was found before proceeding.
+Group command searches by file type across this inventory. Recover any truncated batches and keep all sites per path. Reuse that map in Step 1, refreshing
+changed inputs. Present a summary of what was found before proceeding.
 
 ---
 

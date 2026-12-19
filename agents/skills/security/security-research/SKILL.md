@@ -16,6 +16,9 @@ security boundary.
 
 ## Method
 
+Share one scoped entry-point, configuration, and consumer inventory across applicable language overlays. Recheck changed inputs and each runtime boundary.
+Keep every overlay's checks, installed-framework verification, and independent source validation.
+
 1. Establish the review boundary. Identify the changed files or requested subsystem, repository language and framework, exposed entry points, sensitive assets,
    trust boundaries, and relevant prior security controls.
 2. Build the attack surface. Locate HTTP, RPC, CLI, queue, webhook, file, deserialization, template, database, filesystem, process, and outbound-network entry
