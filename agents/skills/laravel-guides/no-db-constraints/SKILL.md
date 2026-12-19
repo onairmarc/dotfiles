@@ -14,8 +14,7 @@ with equivalent application-level enforcement.
 
 Read and follow `~/.agents/skills/file-operations/SKILL.md`.
 
-When `$ARGUMENTS` contains `--standalone`, run the focused tests and available static analysis for the changed module, then load `change-audit` with the `skill`
-tool. In all other runs, do not invoke `change-audit`; the parent plan's terminal gate owns that one-time audit.
+When changing application code, run the focused tests and available static analysis for the changed module.
 
 ---
 

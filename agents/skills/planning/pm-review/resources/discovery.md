@@ -136,7 +136,7 @@ null.>
 ## Failure behavior and recovery expectations
 
 <For each product invariant affected by failure, state what a user, caller, or operator must observe; whether retry, rollback, or partial completion is allowed; and what
-must never be reported as successful. This informs the `fragility-plan-audit` skill; it does not prove a code failure path.>
+must never be reported as successful.>
 
 ## Open questions for planning
 

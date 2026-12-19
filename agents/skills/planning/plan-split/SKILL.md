@@ -30,14 +30,10 @@ The delivery constraints selected by the shared index have two consequences for 
   is checked out, on a new branch created off main by the first sub-plan to run — and each verifies itself with the repository's own test tooling. Reproduce both
   rules in every sub-plan (see Step 3).
 
-## Fragility contracts
-
-Preserve each finding's failure contract when extracting sub-plans, and place final verification after `change-audit`, using the indexed fragility contracts.
-
 ## Qlty code-smell reduction
 
 When the master plan records an available Qlty baseline, preserve every assigned smell remediation and its affected-path scan in the owning behavioral sub-plan.
-The final verification sub-plan must run the repository-wide final scan. Do not add Qlty work when the master plan records Qlty as unavailable.
+Assign the repository-wide final scan to the last sub-plan. Do not add Qlty work when the master plan records Qlty as unavailable.
 
 ---
 
@@ -68,8 +64,8 @@ Read the plan in full. Identify the natural units of work that can be split into
 ### Build a coverage matrix before proposing a split
 
 Before Step 2, create an internal coverage matrix. List every master-plan implementation step, API contract, schema rule, configuration key, failure-path
-contract, test requirement, documentation update, and final gate. Assign each item to exactly one behavioral sub-plan, except shared facts that must be copied
-into every sub-plan that uses them. Do not present the proposed split until every item has an owner.
+contract, test requirement, documentation update, and final gate. Assign each item to exactly one sub-plan, except shared facts that must be copied into every
+sub-plan that uses them. Do not present the proposed split until every item has an owner.
 
 For each proposed sub-plan, list its owned master-plan sections and the concrete behavior that proves the slice is complete. If one master-plan step spans
 multiple behaviors, split the step at the behavioral boundary and assign each resulting part. Do not leave a clause unassigned because it seems like
@@ -109,19 +105,6 @@ testable state.
 **Shared groundwork exception:** groundwork that several slices depend on and that genuinely cannot be co-located with the first slice (e.g. a migration three
 slices read, or a package install) may become sub-plan `01`. Keep it as small as possible and state in that sub-plan's Context why it could not live inside the
 first behavioral slice. Anything that _can_ live inside the first slice must.
-
-**1. Change-audit sub-plan:** create the second-to-last sub-plan before plan-directory cleanup as the change-audit gate. It is blocked by every behavioral
-sub-plan and blocks the final fragility-verification sub-plan. It invokes `change-audit` (`~/.agents/skills/change-audit/SKILL.md`) to audit every file changed
-on the branch for materially useful simplifications, implement every accepted fix, and confirm all scoped tests pass after those fixes. Use the change-audit
-coverage and skip contract from `planning-commons/plan-format.md`: preserve evidence-backed skips and avoid adding speculative tracing requirements.
-
-**2. Fragility-verification sub-plan:** create the final sub-plan before plan-directory cleanup as the fragility-verification gate. It is blocked only by the
-change-audit sub-plan and blocks nothing except plan deletion. It loads `fragility-verify-changes` with the `skill` tool, following
-`~/.agents/skills/fragility-commons/verification-contract.md`. Carry the requested outcome and acceptance criteria into this sub-plan. If verification finds an
-eligible proved issue, remediate it within this sub-plan, run the focused tests, and re-verify until clean. Do not create or request another plan. Stop before
-plan deletion only when remediation needs a user decision.
-
-Always create these two dedicated sub-plans in this order. If the master plan omits either gate, add it before presenting the proposed split.
 
 ### Producing the split
 
@@ -190,27 +173,24 @@ Each behavioral sub-plan must contain these sections in addition to the canonica
 
 - `## Owned master-plan scope`: exact headings and step ranges extracted from the master plan.
 - `## Contracts`: relevant API, schema, state, configuration, authorization, and cross-module contracts copied from the master plan.
-- `## Failure behavior`: each assigned fragility finding's proof, target behavior, cleanup, logging, and focused test requirements.
+- `## Failure behavior`: assigned failure handling, cleanup, logging, and focused test requirements.
 - `## Verification`: the exact affected suites, browser or integration tests when required, and scoped PHPStan command.
 - `## Documentation`: every assigned durable-document update, including ADR and module-isolation updates when the slice introduces the public surface.
 
-The change-audit and fragility-verification sub-plans include only their terminal-gate work, but must reproduce every applicable final-gate condition from the
-master plan. Assign durable documentation to the behavioral slice that introduces the documented surface; never leave all documentation as an implied final
-cleanup task.
+Assign durable documentation to the behavioral slice that introduces the documented surface; never leave all documentation as an implied final cleanup task.
 
 ### Mandatory post-write completeness audit
 
 After writing every sub-plan and before Step 4, re-read the master plan and every emitted sub-plan. Use the coverage matrix to verify all of the following:
 
-1. Every master-plan implementation clause has exactly one owning behavioral sub-plan, or is copied as shared context wherever it is required.
+1. Every in-scope master-plan implementation clause has exactly one owning sub-plan, or is copied as shared context wherever it is required.
 2. Every sub-plan is independently executable without reading the master plan or a sibling plan.
-3. Every fragility finding is reproduced in the context, steps, and acceptance criteria of each slice that remediates it.
+3. Every assigned failure-handling requirement is reproduced in the context, steps, and acceptance criteria of its owning slice.
 4. Every new route, model, migration, configuration value, job, middleware, service, and durable documentation update has a named owning sub-plan.
 5. Every behavioral sub-plan ends with the precise repository-native tests and scoped static analysis required for its changes.
 6. The delivery-constraints, parallel-execution, and plan-file-deletion blocks are copied verbatim from `plan-format.md` into every sub-plan.
 7. Dependency headers remain mirror images after any repair.
-8. Every Qlty remediation and affected-path scan belongs to its owning behavioral sub-plan, and the final repository-wide scan belongs to the final verification
-   sub-plan.
+8. Every Qlty remediation and affected-path scan belongs to its owning behavioral sub-plan, and the final repository-wide scan belongs to the last sub-plan.
 
 If any check fails, repair the affected sub-plan files, re-read them, and repeat this audit. Do not output the final summary or claim the split is complete
 until every check passes.

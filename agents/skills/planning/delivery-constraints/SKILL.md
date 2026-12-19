@@ -99,14 +99,8 @@ one.
 
 ## 4. Prove and verify failure behavior
 
-Before finalizing a plan that changes executable behavior, load `fragility-plan-audit` with the `skill` tool over the intended affected behavior and its
-required call paths. Supply the requested outcome, acceptance criteria, planned changes, and affected paths or symbols. Apply the change-scoped relevance gate
-in `fragility-commons/change-relevance.md`. Embed the validated report under `## Fragility audit report` after `## Goal` and follow
-`~/.agents/skills/fragility-commons/planning-contract.md`. Never invoke the skill through OpenCode, a shell command, or a slash command.
-
-After all behavioral slices and the `change-audit` skill complete, load `fragility-verify-changes` with the `skill` tool as the final engineering gate.
-Remediate every eligible proved finding during that same execution, test it, and re-verify until clean; do not defer it to another plan. Do not delete the plan
-directory while it reports an eligible proved finding. Follow `~/.agents/skills/fragility-commons/verification-contract.md`.
+Specify the expected failure behavior for the planned changes, including observable outcomes, cleanup, and focused tests where applicable. Carry those
+requirements into the slices that implement them and verify them with the repository's own tooling.
 
 ---
 

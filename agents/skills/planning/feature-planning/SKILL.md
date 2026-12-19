@@ -26,12 +26,6 @@ currently checked-out branch — or, if that branch is main, on a new branch cre
 repository's own test tooling rather than a bespoke harness. These constraints are enforced by Lens E in Step 2 and must be reproduced in the plan itself so an
 implementing agent reading only the plan is bound by them.
 
-## Fragility contracts
-
-Under the fragility contracts selected by the shared index, plans that change executable behavior require a validated `fragility-plan-audit` handoff and a final
-`fragility-verify-changes` gate. Load these skills with the `skill` tool; never invoke them as OpenCode, shell, or slash commands. These rules are enforced by
-Lens F and Lens G.
-
 ## General Design Principles
 
 Apply these throughout every phase. They are non-negotiable constraints, not suggestions.
@@ -151,12 +145,7 @@ there by combining every available source, then asking the user **only** about w
 
 ---
 
-## Step 0.5 — Audit fragility
-
-If the plan changes executable behavior, identify the requested outcome, acceptance criteria, intended behavior changes, affected paths or symbols, and required
-call paths from Step 0. Supply this boundary when loading `fragility-plan-audit` with the `skill` tool, then retain the validated report as `$FRAGILITY_REPORT`.
-If a standalone `fragility-audit` skill handoff supplied a validated report for its requested audit scope, consume it instead of running a second audit. If the
-plan changes no executable behavior, record why the audit does not apply.
+## Step 0.5 — Record the Qlty baseline
 
 When the Qlty prerequisites hold, run `qlty smells --all` from the repository root and record findings relevant to the intended affected code as
 `$QLTY_BASELINE`. Otherwise record `$QLTY_BASELINE = unavailable` and continue without Qlty.
@@ -165,12 +154,10 @@ When the Qlty prerequisites hold, run `qlty smells --all` from the repository ro
 
 ## Step 1 — Draft the plan
 
-Using the answers from Step 0,
-`$FRAGILITY_REPORT`, and the context discovered in Pre-flight, draft the plan following the **Master plan structure** in `~/.agents/skills/planning-commons/plan-format.md`. Write it to `$PLAN_DIR/<kebab-case-feature-name>/plan.md`,
-creating the directory if it does not exist. Embed the report immediately after `## Goal`, reproduce that doc's `## Delivery constraints` block verbatim into
-the plan with the project's real test runner command filled in, organize `## Implementation steps` as vertical `### Slice N —` sections, and make the final step
-assign plan-directory deletion to the agent running `plan-execute`. Fill every section from the Pre-flight context, Step 0 answers, and the fragility handoff —
-leave no placeholder.
+Using the answers from Step 0 and the context discovered in Pre-flight, draft the plan following the **Master plan structure** in
+`~/.agents/skills/planning-commons/plan-format.md`. Write it to `$PLAN_DIR/<kebab-case-feature-name>/plan.md`, creating the directory if needed. Reproduce that
+doc's `## Delivery constraints` block verbatim with the project's real test runner command, organize `## Implementation steps` as vertical `### Slice N —`
+sections, and assign plan-directory deletion to the agent running `plan-execute`. Fill every section; leave no placeholder.
 
 When `$QLTY_BASELINE` is available, assign each relevant existing smell to the behavioral slice that changes its code. Include the exact
 `qlty smells --all <affected paths>` command in that slice's verification and require its baseline findings to be removed without introducing new smells.
@@ -241,24 +228,6 @@ Hold the plan against `~/.agents/skills/delivery-constraints/SKILL.md`. Every fi
   plan require an explicit `git rev-parse --abbrev-ref HEAD` check before the first change, with a branch-off-main step if that check shows main?
 - Does the Tests section name the project's real framework and runner command, and do all tests live in the project's existing test layout?
 - Does any step introduce a throwaway driver script, scratch runner, sandbox project, or bespoke assertion/mocking layer that duplicates existing project tooling?
-
-### Lens F — Change audit step (blocker)
-
-- Does the plan include a third-to-last step that loads `change-audit` with the `skill` tool after all behavioral slices are complete and all tests pass?
-- Does the change-audit step explicitly require all tests to pass after fixes are applied?
-- If the step is missing, absent, or placed in the wrong position, this is a blocker — add it per the template in
-  `~/.agents/skills/planning-commons/plan-format.md`.
-
-### Lens G — Fragility audit and verification (blocker)
-
-Follow `~/.agents/skills/fragility-commons/review-contract.md`.
-
-- Does every plan that changes executable behavior contain a validated `## Fragility audit report` immediately after `## Goal`?
-- Does each remediation slice map to finding IDs and define the target flow, error handling, cleanup, logging, observable behavior, and focused failure-path
-  tests?
-- Does the plan evaluate simplification before selecting a more complex recovery design?
-- Does the second-to-last step load `fragility-verify-changes` with the `skill` tool after the `change-audit` skill, remediate and test every accepted finding in
-  that same execution, re-verify until clean, and finish before plan deletion without creating another plan?
 
 ---
 

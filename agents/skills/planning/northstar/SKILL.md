@@ -98,8 +98,7 @@ Ask the following in a **single `question` call**:
 Guiding principles are the heart of the northstar. The `feature-planning` skill will read each principle and its BLOCK/WARN annotation when reviewing a plan. A
 principle is only useful if it is specific enough to cause a real plan to fail.
 
-When a product needs specific failure or recovery behavior, capture it in an applicable guiding principle. `feature-planning` carries that requirement into its
-`fragility-plan-audit` skill handoff; a northstar does not itself prove code failure paths.
+When a product needs specific failure or recovery behavior, capture it in an applicable guiding principle for feature plans to follow.
 
 Ask in a **single `question` call**:
 

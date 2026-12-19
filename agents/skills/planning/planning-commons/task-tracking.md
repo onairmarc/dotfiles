@@ -76,7 +76,6 @@ Seed before Step 0:
 | Lens C — missing information             | high     |
 | Lens D — scope and completeness          | high     |
 | Lens E — delivery constraints            | high     |
-| Lens F — fragility audit and remediation | high     |
 | Lens G — Qlty code-smell reduction       | high     |
 | Compile and group questions              | high     |
 | Review loop until clean                  | high     |
@@ -104,7 +103,6 @@ Seed before Step 0:
 | Lens E — ordering and dependency drift | high     |
 | Lens F — standards and policy drift    | high     |
 | Lens G — delivery constraint drift     | high     |
-| Lens H — fragility audit drift         | high     |
 | Lens I — Qlty code-smell drift         | high     |
 | Classify mechanical vs ask             | high     |
 | Review loop until clean                | high     |

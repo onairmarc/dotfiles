@@ -18,8 +18,7 @@ it operates in.
 Read `~/.agents/skills/audit-commons/workflow-lenses.md` once before refining executable code. Apply deletion-first and simplicity-first once to every proposed
 refinement. Apply outage readiness when the code can run in production. Keep each lens result separate.
 
-When `$ARGUMENTS` contains `--standalone`, run the focused tests and available static analysis for the refined module, then load `change-audit` with the `skill`
-tool. In all other runs, do not invoke `change-audit`; the parent plan's terminal gate owns that one-time audit.
+Run the focused tests and available static analysis for the refined module.
 
 You will analyze recently modified code and apply refinements that:
 

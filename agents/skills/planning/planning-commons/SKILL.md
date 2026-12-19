@@ -2,7 +2,7 @@
 name: planning-commons
 description: >-
   Required entry point for planning workflows. Read before feature-planning, northstar, pm-review, plan-review, plan-resync, plan-split, or plan-execute;
-  selects shared references for paths, questions, plan formats, task tracking, delivery, fragility, Qlty, and UI design by scope and workflow stage.
+  selects shared references for paths, questions, plan formats, task tracking, delivery, Qlty, and UI design by scope and workflow stage.
 ---
 
 # Planning commons
@@ -60,18 +60,6 @@ skill before Step 0 and keep it current. `feature-planning`, `northstar`, and `p
 Read the `delivery-constraints` skill before creating, reviewing, resyncing, splitting, or executing an implementation plan. Applies to `feature-planning`,
 `plan-review`, `plan-resync`, `plan-split`, and `plan-execute`, not vision-only or PM discovery/review work. Preserve the constraints in emitted artifacts and
 execution instructions as required by the plan format and calling workflow.
-
-### Proven failure-path contracts
-
-When an implementation plan changes executable behavior or carries fragility findings, read the following contracts under the discovered `fragility-commons`
-skill directory before designing, reviewing, extracting, or dispatching that work:
-
-- `feature-planning` and `plan-resync`: `planning-contract.md` and `review-contract.md`.
-- `plan-review`: `review-contract.md`.
-- `plan-split` and `plan-execute`: `subplan-contract.md` and `verification-contract.md`.
-
-The calling workflow still owns audit invocation, gate order, and remediation. For non-executable work, preserve any final gates the calling workflow requires;
-don't invent a failure-path finding to justify them. `northstar` and `pm-review` describe product expectations, not code-level fragility proof.
 
 ### Configured Qlty code smells
 

@@ -268,8 +268,8 @@ Once confirmed, load `feature-planning` with the `skill` tool and pass the compl
 conventions, and target Livewire version as the feature description. Require the plan to preserve the upgrade's stated scope: remediate confirmed Livewire 4
 breaking changes only, without adopting optional Livewire 4 features.
 
-`feature-planning` owns plan creation, workflow lenses, delivery constraints, fragility audit and verification, change-audit, plan review, and the plan
-lifecycle. Do not write a second plan or apply the local review lenses after this handoff. Stop when `feature-planning` completes.
+`feature-planning` owns plan creation, workflow lenses, delivery constraints, plan review, and the plan lifecycle. Do not write a second plan or apply the
+local review lenses after this handoff. Stop when `feature-planning` completes.
 
 ## Archived direct-plan template (do not execute)
 

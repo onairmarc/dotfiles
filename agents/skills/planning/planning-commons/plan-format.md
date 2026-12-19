@@ -48,12 +48,6 @@ Written to `$PLAN_DIR/<kebab-case-feature-name>/plan.md` (create the directory i
 
 One paragraph: what problem this solves and what success looks like.
 
-## Fragility audit report
-
-Required when the plan changes executable behavior. Place this section immediately after `## Goal`. Include the validated findings, explicit skips, rejected
-speculative candidates, simplification assessments, and remediation order. If the plan changes no executable behavior, state that and explain why no fragility audit
-applies.
-
 ## Out of scope
 
 Explicit list of things this plan does NOT cover. If nothing is out of scope, say so.
@@ -87,17 +81,6 @@ Each step must be:
 - Specific enough to settle material behavior, safety, scope, and implementation decisions; routine local choices follow repository conventions
 - Scoped to one logical unit of work (one class, one migration, one endpoint)
 - Explicit about file paths
-
-The **third-to-last step** of every plan must run a change-audit pass on the branch. Load the `change-audit` skill with the `skill` tool
-(`~/.agents/skills/change-audit/SKILL.md`) to audit every file changed on the branch for materially useful simplifications and implement accepted fixes.
-Account for each changed file and allow an evidence-backed skip when no material candidate exists. Require full impact tracing for accepted edits, not speculative
-recursive tracing to justify a no-finding review; applicable repository instructions still govern.
-This step runs after all behavioral slices are complete and all tests pass. State it explicitly, e.g.: "Load `change-audit` with the `skill` tool. Audit all changed
-files on this branch for data-structure, state-representation, and control-flow simplifications, implement the accepted fixes, and ensure all tests pass."
-
-The **second-to-last step** of every plan must load `fragility-verify-changes` with the `skill` tool after `change-audit`. Follow
-`~/.agents/skills/fragility-commons/verification-contract.md`. Never invoke the skill as an OpenCode, shell, or slash command. If it finds an eligible proved issue,
-remediate it in the current verification sub-plan, run the focused tests, and re-verify until clean. Do not create or request another remediation plan.
 
 When the plan's Pre-flight found an already-installed, already-configured Qlty CLI, each behavioral slice that owns a baseline smell must run
 `qlty smells <affected paths>` after its repository-native tests. The final verification step must also run `qlty smells --all` from the repository root, compare
@@ -183,8 +166,8 @@ kebab-case name (`create-user-model`). **Location:** the same directory as the s
 ## Context
 
 <One paragraph: why this unit of work exists, what it produces, how it fits the overall feature. Include any constraints or decisions from the master plan relevant to
-this sub-plan only. For fragility work, include the finding IDs, proved failure chain, required handling behavior, selected simplification, and focused tests. State in
-one line what behavior is observable once this slice is complete. If this is a shared-groundwork sub-plan, state why the groundwork could not live inside the first
+this sub-plan only. Include relevant failure behavior and focused tests. State in one line what behavior is observable once this slice is complete. If this is a
+shared-groundwork sub-plan, state why the groundwork could not live inside the first
 behavioral slice.>
 
 ---
@@ -235,8 +218,7 @@ criteria; if the master plan has none, derive them from the steps. Include Qlty 
   the agent running `plan-execute` can delete the consumed directory.
 - **Parallel execution.** Reproduce the `## Parallel execution` block verbatim in every sub-plan. The orchestrator assigns parallel work when it can be safely
   partitioned; individual coding agents do not dispatch their own agents.
-- **Fragility context.** When a slice resolves a fragility finding, reproduce the applicable requirements from
-  `~/.agents/skills/fragility-commons/subplan-contract.md`. Never replace them with a pointer to the master plan.
+- **Failure behavior.** Copy the relevant failure handling and test requirements into each slice that implements them.
 
 ---
 

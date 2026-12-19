@@ -30,16 +30,10 @@ vertical slices, in place on the currently checked-out branch — or on a new br
 branch check shows main is checked out — and verified with the repository's own test tooling. Reproduce them in `.agent-instructions.md` (preflight) before
 coding dispatch.
 
-## Fragility contracts
-
-Under the indexed fragility contracts, confirm the execution set ends with the `change-audit` skill followed by the `fragility-verify-changes` skill. The final
-verification sub-plan must remediate accepted findings, run focused tests, and re-verify until clean; it must not create another plan. Do not delete the plan
-directory after a failed final verification.
-
 ## Qlty code-smell reduction
 
 Check the indexed Qlty prerequisites once before spawning sub-agents. When available, reproduce the Qlty rule in `.agent-instructions.md`: sub-agents run
-assigned affected-path scans and fix assigned baseline smells without adding new ones; the final verification sub-plan runs `qlty smells --all`. When
+assigned affected-path scans and fix assigned baseline smells without adding new ones; the last sub-plan runs `qlty smells --all`. When
 unavailable, do not ask any sub-agent to install or configure Qlty.
 
 ---
@@ -61,10 +55,6 @@ its `## Dependencies` section, empty when `none`), and `content` (the full file 
 `plan → set of plans it is waiting on`.
 
 Every discovered sub-plan belongs to the execution set. Do not select one file from it or silently omit a discovered sub-plan.
-
-Verify the final two sub-plans load the `change-audit` skill, then load the `fragility-verify-changes` skill. Verify the latter remediates accepted findings in
-the same sub-plan, runs focused tests, re-verifies until clean, and does not create another plan. Stop and report a malformed plan set when either gate is
-missing, ordered incorrectly, or lacks its required acceptance criteria.
 
 ---
 
@@ -126,8 +116,7 @@ Print the execution order before executing:
 
 ## Step 3 — Execute the sub-plans
 
-Execute one sub-plan at a time in dependency-respecting order. Implementation blockers must pass. The final fragility audit also starts when its preceding
-change-audit blocker has exhausted its attempts and is recorded as failed. A swarm may work only on the current sub-plan.
+Execute one sub-plan at a time in dependency-respecting order. Blockers must pass. A swarm may work only on the current sub-plan.
 
 ### Preflight — Prepare execution
 
@@ -194,15 +183,14 @@ Treat any of the following as an immediate failed attempt:
 - Result contains `[Tool result missing due to internal error]`
 - Result is empty or contains no meaningful output
 - Result explicitly reports an error, exception, or states it could not proceed
-- Agent provides no evidence of work. A no-finding audit with complete coverage, explicit skips, required verification, and a completion report is valid even when
-  no files changed.
+- Agent provides no evidence of work. A sub-plan with complete evidence and no needed file changes may still be valid.
 - Result omits the required `RESULT`, `FILES`, or `TESTS` block, reports a result other than `done`, or reports failed or unrun required tests
 
 For a reported success, compare `FILES` against the working tree, including staged and untracked files, the pre-dispatch state, and the sub-plan's expected
-deliverables. Investigate discrepancies before accepting the result; an unchanged file may already satisfy a partially completed plan. A terminal audit with no
-accepted findings may report `none` when its coverage and verification evidence is complete. This check does not replace the acceptance criteria or audit gates.
+deliverables. Investigate discrepancies before accepting the result; an unchanged file may already satisfy a partially completed plan. This check does not
+replace the acceptance criteria or required verification.
 
-**On failure:** follow [the retry procedure](resources/retry-procedure.md), including its template selection, diagnosis gate, audit attempt limit, and evidence
+**On failure:** follow [the retry procedure](resources/retry-procedure.md), including its template selection, diagnosis gate, and evidence
 rules. A focused checkpoint's success is not sub-plan success; update the ledger and dispatch the remaining work. Do not retry an assignment concurrently with
 another agent that owns the same writable files or shared resources.
 
@@ -213,9 +201,8 @@ required verification have current evidence. Then proceed to the next sub-plan.
 
 ## Step 4 — Final report
 
-After every implementation sub-plan is done or verified `complete`, and both terminal audits have passed or exhausted their five attempts, perform Step 5 and
-then report implementation and verification outcomes separately, followed by a one-line-per-item status list. Say verification failed if either audit failed; do
-not call the whole execution successful. Do not report implementation complete when an implementation sub-plan is incomplete.
+After every sub-plan is done or verified `complete`, perform Step 5 and report implementation and verification outcomes separately, followed by a
+one-line-per-item status list. Do not report execution complete when a sub-plan is incomplete.
 
 ```
 Execution complete — <$PLAN_DIR> — N sub-plans
@@ -253,17 +240,13 @@ artifact. A missing or staged-deleted plan directory at commit time is intention
 - **Branch discipline.** Complete preflight before coding dispatch; treat any sub-agent branch switch, merge, or worktree use as a failure under Step 3c.
 - **Never read `plan.md`.** It is the source document for plan-split, not a sub-plan.
 - **One active sub-plan.** Concurrent agents may work only on the same sub-plan. Resolve all of them and verify the combined result before starting the next.
-- **Dependencies.** Respect `blocked_by` for implementation work. An exhausted terminal change-audit is recorded as failed but does not block the final fragility
-  audit.
-- **Separate outcomes.** Every implementation sub-plan must pass. Report each terminal audit as passed or failed and preserve the plan directory if an audit
-  failed.
+- **Dependencies.** Respect `blocked_by`; a failed sub-plan blocks its dependents.
 - **One sub-plan per coding agent.** Pass one file path to each sub-agent. A focused retry may cover only a checkpoint; the orchestrator dispatches remaining work
   and later sub-plans.
 - **Pass instructions and the file path.** Give each sub-agent the appropriate full or focused assignment and the sub-plan file path; it must read the
   authoritative sub-plan via `read` before acting.
 - **Retry failures automatically.** Follow Step 3c and the required retry-policy block in shared agent instructions. Preserve work and adapt each retry.
-  Implementation failures block dependents; terminal audits stop after five failed attempts and are reported failed. Ask only for genuine decisions or
-  permissions, not retry authorization.
+  Ask only for genuine decisions or permissions, not retry authorization.
 - **`[Tool result missing due to internal error]` = failed attempt.** Preserve this exact error in the retry context and follow the retry procedure.
 
 ---

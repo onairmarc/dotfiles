@@ -37,10 +37,6 @@ on the currently checked-out branch — or on a new branch created off main when
 repository's own test tooling. Lens G holds the remaining work against these. Restructuring leftover horizontal phases into vertical slices is a reconciliation,
 not a scope change — it does not alter what "done" means and does not need user approval, though a restructure that drops or adds outcomes does.
 
-## Fragility contracts
-
-Apply the fragility contracts selected by the shared index. Lens H keeps the embedded audit report and each remediation contract accurate as the code changes.
-
 ## Step 0 — Resolve the plan file
 
 If `$ARGUMENTS` contains a file path, use it.
@@ -157,14 +153,6 @@ Hold the plan's remaining work against `~/.agents/skills/delivery-constraints/SK
   plan's test strategy to the current tooling.
 - **Bespoke harnesses.** Does the remaining work prescribe a throwaway driver script, scratch runner, sandbox project, or hand-rolled assertion layer? Replace it
   with the repository's own tooling. If already-implemented work left such a harness behind, surface it as remediation the resynced plan should cover.
-
-### Lens H — Fragility audit drift (highest priority)
-
-For plans that change executable behavior, verify every finding in `## Fragility audit report` against the current code. Mark a finding complete only when the
-required handling behavior and focused failure-path tests exist. When changed code invalidates the report's proof, changes a required call path, or adds a
-directly relevant error boundary, load `fragility-plan-audit` with the `skill` tool and run its change-scoped audit. Supply the requested outcome, acceptance
-criteria, remaining behavior changes, affected paths or symbols, and required call paths. Update the report and remaining steps from the validated result; do
-not preserve stale evidence.
 
 ### Lens I — Qlty code-smell drift (conditional)
 
