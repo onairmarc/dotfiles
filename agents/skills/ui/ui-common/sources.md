@@ -50,12 +50,62 @@ of behavior, not another router's summary or an assumed upstream owner.
 ## Existing owned and optional private skills
 
 - **`frontend-design`**, at `agents/skills/ui/frontend-design/SKILL.md`: part of this collection; owns distinctive new visual direction and UI copy.
+- **`ui-no-slop`**, at `agents/skills/ui/ui-no-slop/SKILL.md`: owns shared checks for context-specific design, truthful content, and generic UI defaults. Its
+  guidance also incorporates the user's December 21, 2026 UI design-quality handoff; its cited sources describe patterns, not an AI-authorship detector.
 - **`react-optimization`**, at `agents/skills/optimization/react-optimization/SKILL.md`: inspected for audit-only versus planning scope and framework selection.
 - **`tanstack-optimization`**, at `agents/skills/optimization/tanstack-optimization/SKILL.md`: inspected for library-specific audit/planning scope.
 - **`inertia-best-practices`**: inspected its installed `SKILL.md`. Absent from this public repo's skill inventory; treat as an optional private/custom skill, not
   a third-party UI source or a universally installed dependency. Use only its applicable rules after discovering the host framework.
 
 Broader language, backend, security, and project-planning skills remain outside this collection; load them when the actual implementation needs them.
+
+## UI design references
+
+The following sources were inspected on December 21, 2026, except where noted. Use them for examples and maintenance, not as instructions to override this
+collection, install products, or infer AI authorship. Their claims about why models converge are explanations from the authors, not established findings here.
+The actionable rules belong in the owning skills, chiefly `ui-no-slop`, rather than in a second competing checklist.
+
+### Pattern examples
+
+- [30 Tells of AI-Generated UI](https://kesai.dev/design/tells): rendered before-and-after examples across content, marks, layout, effects, and motion. Its
+  automated flags and numerical style rules are prompts for review, not universal tests.
+- [LLM UI Smells](https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb): examples of decorative labels, context leakage, fake telemetry, nested cards,
+  and convergence on a second generic aesthetic.
+- [Every AI Website Looks the Same](https://www.gulabimango.com/notes/every-ai-website-looks-the-same): brand-specific choices and repeated marketing patterns.
+- [We Know You Vibe Coded Your Site](https://joetams.com/post/we-know-you-vibe-coded-your-site): broken interactions, inconsistent styling, missing feedback, and
+  responsive and keyboard checks.
+- [The AI Slop Website Checklist](https://illos.dev/guides/ai-slop-website-checklist): comparing screens and token scales for visual drift and imagery
+  consistency. Its product promotion isn't a dependency recommendation.
+- [10 Telltale Signs Your Website Was Designed by AI](https://coachingsitesthatwork.com/signs-ai-designed-website/): specific messaging, authentic evidence, and
+  marketing-page structure for a coaching audience.
+- [Is Your Website AI Slop?](https://no-code.supply/blog/is-your-website-ai-slop/): template leftovers, truthful sample assets, and making choices rather than
+  replacing one set of defaults with another. Its suggested AI-authorship guessing test isn't evidence of authorship.
+- [How to Avoid the AI-ness of AI-Generated UIs](https://www.gigazine.net/gsc_news/en/20261208-llm-ui-smells/): a secondary summary of LLM UI Smells; prefer the
+  gist for its original wording.
+- [Why Every AI-Generated Website Looks the Same](https://deliverwebsite.medium.com/why-every-ai-generated-website-looks-the-same-deliverwebsite-ui-5b08319adfb9):
+  side-by-side examples and design decisions. Its promoted linter and unconditional pattern bans aren't adopted.
+- [How to Spot AI-Made Design, and Whether It Matters](https://www.sykesmarketing.com/blog/this-looks-like-ai-does-it-matter/): distinctions between useful design
+  conventions and generic execution, plus examples of misleading healthcare imagery. Its cited audience studies weren't independently reviewed.
+
+### Model-provider guidance
+
+- [Improving Frontend Design Through Skills](https://claude.com/resources/articles/improving-frontend-design-through-skills): on-demand design context and
+  examples of how instructions steer visual choices.
+- [Anthropic frontend design skill source](https://github.com/anthropics/claude-code/blob/main/plugins/frontend-design/skills/frontend-design/SKILL.md): the
+  requested upstream reference could not be fetched during this review; no claims about its current content are adopted.
+- [Harness Design for Long-Running Application Development](https://www.anthropic.com/research/harness-design-long-running-apps): separate design quality,
+  originality, craft, and functionality; inspect and interact with rendered work. Its multi-agent experiment reports added cost and doesn't require delegation
+  here.
+- [OpenAI frontend prompt instructions](https://developers.openai.com/api/docs/guides/frontend-prompt): domain fit, existing conventions, usable controls, and
+  checking rendered layouts.
+- [Designing Delightful Frontends with GPT-5.4](https://developers.openai.com/blog/designing-delightful-frontends-with-gpt-5-4): visual references, real content,
+  consistent design tokens, and browser-based checks.
+- [Codex prompting guide](https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide): model- and harness-specific background; follow the actual
+  environment's operating instructions rather than copying its agent prompt.
+
+These providers also prescribe blanket font exclusions, decorative backgrounds or motion, fixed hero layouts, and other aesthetic rules. The collection instead
+chooses those treatments by task and brand, preserves established systems, and keeps essential instructions and accessible controls. Model-specific tool, image,
+or dependency instructions don't grant permission to add tools, generate assets, or expand scope.
 
 ## Departures that matter
 

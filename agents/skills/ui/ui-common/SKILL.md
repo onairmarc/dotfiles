@@ -24,6 +24,9 @@ this collection also covers established products, where coherence often beats no
 Done when the task, scope, existing design language, and relevant skill routes are clear. Ask only about decisions the brief and repo can't settle. For an
 invocation without a task, ask which screen or design problem to work on; skip readiness speeches and invented product briefs.
 
+For new interfaces, substantive visual changes, and UI design reviews, also load `ui-no-slop` for product-specific design and truthful-content checks. It
+supplements the task owner rather than replacing the interaction, mobile, motion, or resilience checks.
+
 ## House opinions
 
 - **Clarity:** make the next useful action obvious through hierarchy and specific labels. Show enough context to decide, not every option at once.
@@ -44,6 +47,7 @@ All local routes are model-invoked and usable on their own. Load this baseline o
 | Task                                                    | Local owner             | Optional depth                                     |
 |---------------------------------------------------------|-------------------------|----------------------------------------------------|
 | New visual identity, distinctive pages, subject-led UI  | `frontend-design`       | `emil-design-eng`                                  |
+| Generic design defaults and truthful UI content         | `ui-no-slop`            | Relevant visual and review owners                  |
 | Hierarchy, typography, color, layout, visual polish     | `ui-visual-design`      | `emil-design-eng`                                  |
 | Forms, controls, navigation, recovery, accessibility    | `ui-interaction-design` | `emil-design-eng`, `ask-sonner`                    |
 | Add, repair, or decide against motion; gestures or jank | `ui-motion`             | `animate`, `apple-design`, `animation-performance` |

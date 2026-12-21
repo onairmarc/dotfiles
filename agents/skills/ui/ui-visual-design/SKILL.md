@@ -7,7 +7,8 @@ description: >-
 
 # UI visual design
 
-Load `ui-common` once for the shared posture, scope, and quality floor. Own the visual choices here; use `ui-interaction-design` for behavior changes.
+Load `ui-common` once for the shared posture, scope, and quality floor. For new interfaces and substantive visual changes, load `ui-no-slop` for shared
+product-fit and anti-template checks. Own the visual choices here; use `ui-interaction-design` for behavior changes.
 
 ## Establish the direction
 

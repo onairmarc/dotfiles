@@ -5,8 +5,8 @@ case, select the owner, identify optional help, and check the mode and stopping 
 
 ## Scenarios
 
-- **“Build a new landing page for a botanical archive.”** Load `ui-common` and local owner `frontend-design`. Derive a subject-specific direction. Load
-  interaction/mobile/motion guidance only where the actual design needs it; don't force scroll reveals or a dependency install.
+- **“Build a new landing page for a botanical archive.”** Load `ui-common`, `ui-no-slop`, and local owner `frontend-design`. Derive a subject-specific direction.
+  Load interaction/mobile/motion guidance only where the actual design needs it; don't force scroll reveals or a dependency install.
 - **“Tidy this existing admin table.”** Preserve its tokens and density. Use visual and resilience guidance for alignment, long identifiers, and comparison. Don't
   turn a dense task into a grid of oversized cards or invent a new identity.
 - **“The save dialog loses my changes on failure.”** Use interaction guidance, trace submission and error recovery, repair in scope, and prove input survives. A
@@ -25,6 +25,10 @@ case, select the owner, identify optional help, and check the mode and stopping 
   wait for selection. Don't promote a favorite or create a worktree.
 - **“Review this screen and suggest improvements.”** Use review guidance and relevant lenses. Separate confirmed defects from a few task-based opportunities. No
   edits, automatic plans, or invented findings to fill a quota.
+- **“Build an admin overview using our existing system fonts.”** Load `ui-common`, `ui-no-slop`, and the relevant owners. Keep the useful workspace and existing
+  type; don't force a signature, new font, invented metrics, or marketing hero. Inspect rendered layouts and the primary flow when available.
+- **“Review this purple landing page.”** Load `ui-review` and `ui-no-slop`. Judge the palette and sections against brand, evidence, and user needs; purple or a
+  card alone isn't a finding. Keep the review read-only and report any missing rendered evidence.
 - **“Add press feedback to our Expo screen.”** Use motion and interaction guidance plus available `animate-expo`. Verify the installed SDK/library APIs. Don't
   apply DOM events, CSS viewport fixes, or web-only recipes to native controls.
 - **“The toast renders twice.”** Use interaction guidance and available `ask-sonner`; trace mounts and emitters in the installed version before changing code.

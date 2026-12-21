@@ -7,15 +7,17 @@ description: >-
 
 # UI review
 
-Load `ui-common` once. Evaluate the interface against its users and task, not a preferred aesthetic. A review may conclude that no change is needed.
+Load `ui-common` and `ui-no-slop` once. Evaluate the interface against its users and task, not a preferred aesthetic. A review may conclude that no change is
+needed.
 
 ## Review workflow
 
 1. Establish scope and mode: review-only by default; implement repairs only when requested. Read the brief, design constraints, affected screen, shared primitives,
    data flow, state transitions, and tests. For a diff, read its surrounding behavior and consumers, not only changed lines.
-2. Inspect the rendered UI if available. Reproduce the main task and the relevant failure states. Record the viewport, fixture, theme, and input method.
-3. Share the screen, state, primitive, fixture, and entry-point inventory across applicable owners. Refresh after changes. Run each applicable lens and keep
-   code, automation, browser, and hardware evidence distinct. Use optional specialists only when their scope and invocation rules fit.
+2. Inspect rendered desktop and mobile views if available. Exercise the main task, representative controls, and relevant failure states. Record the viewport,
+   fixture, theme, and input method.
+3. Share the screen, state, primitive, fixture, and entry-point inventory across applicable owners. Refresh after changes. Run each applicable lens and keep code,
+   automation, browser, and hardware evidence distinct. Use optional specialists only when their scope and invocation rules fit.
 4. Confirm each finding against the actual implementation. Separate observed defects, source-supported risks, and preference-based alternatives.
 5. Rank by consequence and reach. In fix mode, repair confirmed in-scope defects and verify them; in review-only mode, return actionable findings without edits.
 
@@ -26,6 +28,8 @@ user's scope. Stop rather than padding the review with speculative issues or dec
 
 - **Task and interaction:** `ui-interaction-design`—discovery, action labels, forms, keyboard/focus, feedback, cancellation, and recovery.
 - **Visual hierarchy:** `ui-visual-design`—reading path, grouping, density, type, color, alignment, and fit with the established product.
+- **Design quality:** `ui-no-slop`—product fit, contextual originality, craft, truthful content, and working functionality. Treat a familiar style as a prompt for
+  context, not evidence of AI authorship or a defect on its own.
 - **Motion:** `ui-motion`—purpose, frequency, responsiveness, interruption, reduced motion, and measured performance. A static interface isn't inherently lacking.
 - **Mobile:** `ui-mobile`—touch, viewport, scroll, keyboard, fixed UI, safe areas, and hardware coverage.
 - **Resilience:** `ui-resilience`—content extremes, missing data, full states, locale, zoom, and collection bounds.
