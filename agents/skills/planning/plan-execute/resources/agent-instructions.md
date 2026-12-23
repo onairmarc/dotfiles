@@ -1,9 +1,9 @@
 # Shared agent instructions
 
 Build `$PLAN_DIR/.agent-instructions.md` before the first coding dispatch. Include project-wide conventions and setup, the applicable guardrails discovered in
-preflight, and the delivery, new-issue scope, plan-file deletion, and retry blocks below verbatim. Include the Qlty block only when its prerequisites hold. Also state
-that every finding-specific failure contract and focused failure-path test in the sub-plan is mandatory; a generic catch, silent fallback, or untested retry
-cannot replace a specified outcome.
+preflight, and the delivery, new-issue scope, transient verification failures, plan-file deletion, and retry blocks below verbatim. Include the Qlty block only
+when its prerequisites hold. Also state that every finding-specific failure contract and focused failure-path test in the sub-plan is mandatory; a generic catch,
+silent fallback, or untested retry cannot replace a specified outcome.
 
 ## Delivery constraints
 
@@ -24,6 +24,11 @@ cannot replace a specified outcome.
 Do not start or request work based on hypothetical issues. Report newly discovered issues outside the approved plan, with evidence and impact, to the orchestrator
 instead of fixing them or creating a ticket. The orchestrator asks the user whether to fix, ignore, or create a ticket before authorizing related work. Continue
 independent assigned work where possible; report any issue blocking required verification or acceptance without claiming the gate passed.
+
+## Transient verification failures
+
+Report every required check that fails and later passes to the orchestrator, including the failed output and the passing command and result. The orchestrator
+follows the transient verification failure procedure in `plan-execute` before accepting the sub-plan.
 
 ## Applicable guardrails — read before editing
 

@@ -9,8 +9,9 @@ branch, stop and report that instead of implementing. Do not create or switch br
 everything it touches must be wired up and observable when done.
 
 Run the sub-plan's required verification and the repository-native suites scoped to each touched module, using existing test directories, helpers, and runner
-options. Do not create a scratch harness. Preserve verified work on retries; repeat completed actions only for a specific verification reason. Fix failures
-before reporting done. If verification cannot pass, report the failing commands and their output rather than declaring success.
+options. Do not create a scratch harness. Preserve verified work on retries; repeat completed actions only for a specific verification reason. Report any
+transient verification failures as required by the shared instructions. Fix persistent failures before reporting done. If verification cannot pass, report the
+failing commands and their output rather than declaring success.
 
 End your response with exactly this block:
 

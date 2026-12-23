@@ -131,6 +131,14 @@ user with `question` and ask whether to fix it, ignore it, or create a ticket. W
 issue blocks required plan verification or acceptance, keep the sub-plan incomplete unless the blocker is resolved; ignoring it or creating a ticket does not
 turn a failed gate into a pass. Continue independent in-scope work where possible.
 
+### Transient verification failures
+
+When a required check fails and a retry passes, retain the failed output and the passing command and result. Present the evidence to the user and ask whether to
+investigate and fix the intermittent failure or create a ticket for separate work. If the user chooses a ticket, create it and record its reference with the
+verification evidence. Once the ticket exists, treat the intermittent failure as resolved for plan execution, not as a claim that its cause was fixed. Accept
+the passing check only if it applies to the final relevant state and all other acceptance criteria and required checks pass. A ticket cannot replace a passing
+check or resolve a failure that persists.
+
 ### Preflight — Prepare execution
 
 Before the first coding sub-agent dispatch, complete these steps:
