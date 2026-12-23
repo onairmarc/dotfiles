@@ -1,7 +1,7 @@
 import {strict as assert} from "node:assert";
 import {readFileSync} from "node:fs";
 import {join} from "node:path";
-import {assignment, blocks, check, split} from "../../agents/skills/planning/planning-commons/plans.ts";
+import {assignment, blocks, check, split} from "../../agents/sdk/plans.ts";
 
 // Run from the repo root with two fixed Git revisions. First samples include startup, without forcing an OS cache flush.
 const [base, head] = Bun.argv.slice(2);

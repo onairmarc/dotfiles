@@ -21,7 +21,8 @@ Set these variables for use throughout the skill:
 
 ## Step 1 — Discover user-level skills
 
-Run `bun <skill-dir>/inventory.ts "$USER_SKILLS_DIR"` alongside Step 2. It follows directory symlinks, deduplicates physical directories, and returns
+Run `bun "$(cd -P <skill-dir> && pwd -P)/../../../sdk/inventory.ts" "$USER_SKILLS_DIR"` alongside Step 2.
+It follows directory symlinks, deduplicates physical directories, and returns
 `{name, description, source, path}` records. If unavailable, enumerate linked directories and read frontmatter in batches. Resolve incomplete output,
 broken links, or invalid metadata before proposing changes. Keep ambiguous skills enabled.
 

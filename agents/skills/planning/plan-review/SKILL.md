@@ -53,7 +53,8 @@ that Qlty is unavailable and continue without it.
 Use the full current Step 0 read. Identify its requested outcome, acceptance criteria, and scope, then evaluate every section against the following lenses. Record issues
 that materially affect the requested work, including the exact quote or section. Inspect surrounding code as needed without expanding the requested scope.
 
-For a long plan, `bun <planning-commons>/plans.ts outline '<plan-file>'` can index level-two headings and line numbers. If the helper is unavailable or
+For a long plan, run `bun "$(cd -P <planning-commons> && pwd -P)/../../../sdk/plans.ts" outline '<plan-file>'` to index level-two headings and line numbers.
+If the helper is unavailable or
 rejects the document, index it manually. The outline does not replace the full plan read or any review lens.
 
 Read `~/.agents/skills/audit-commons/workflow-lenses.md` once. Apply every lens it requires once. Loading the index provides the lens rules and evidence

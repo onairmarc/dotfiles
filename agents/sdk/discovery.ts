@@ -1,6 +1,6 @@
 import {existsSync, readFileSync, readdirSync, realpathSync, statSync} from "node:fs";
 import {dirname, join, resolve} from "node:path";
-import {inventory} from "../../project-setup/project-skill-config/inventory.ts";
+import {inventory} from "./inventory.ts";
 
 export function discover(root: string) {
     const skills = inventory(root);
@@ -10,16 +10,24 @@ export function discover(root: string) {
 
         function visit(path: string) {
             const actual = realpathSync(path);
-            if (seen.has(actual)) return;
+            if (seen.has(actual)) {
+                return;
+            }
             seen.add(actual);
             for (const entry of readdirSync(path, {withFileTypes: true})) {
                 const child = join(path, entry.name);
-                if (entry.isDirectory()) visit(child);
-                else if (entry.isSymbolicLink()) {
+                if (entry.isDirectory()) {
+                    visit(child);
+                } else if (entry.isSymbolicLink()) {
                     const target = statSync(child);
-                    if (target.isDirectory()) visit(child);
-                    else if (target.isFile()) files.push(child);
-                } else if (entry.isFile()) files.push(child);
+                    if (target.isDirectory()) {
+                        visit(child);
+                    } else if (target.isFile()) {
+                        files.push(child);
+                    }
+                } else if (entry.isFile()) {
+                    files.push(child);
+                }
             }
         }
 
@@ -28,7 +36,9 @@ export function discover(root: string) {
         for (const source of files.filter(file => file.endsWith(".md"))) {
             const body = readFileSync(source, "utf8");
             for (const [, target] of body.matchAll(/\[[^\]\n]*\]\(([^)\s]+)\)/g)) {
-                if (/^(?:[a-z]+:|\/\/|#)/i.test(target)) continue;
+                if (/^(?:[a-z]+:|\/\/|#)/i.test(target)) {
+                    continue;
+                }
                 if (/[<>{}$~]/.test(target)) {
                     references.push({source, target, status: "dynamic"});
                     continue;
@@ -49,6 +59,8 @@ export function discover(root: string) {
 
 if (import.meta.main) {
     const root = Bun.argv[2];
-    if (!root) throw Error("Supply a skills directory");
+    if (!root) {
+        throw Error("Supply a skills directory");
+    }
     console.log(JSON.stringify(discover(root)));
 }

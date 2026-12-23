@@ -126,7 +126,8 @@ For each sub-plan, determine:
 - Plans with no dependencies get empty lists for both fields.
 - Do not invent dependencies that are not implied by the plan.
 
-Run `bun <planning-commons>/plans.ts split '[{"slug":"first","blockedBy":[]},{"slug":"second","blockedBy":["first"]}]'` with the actual ordered
+Run `bun "$(cd -P <planning-commons> && pwd -P)/../../../sdk/plans.ts" split '[{"slug":"first","blockedBy":[]},{"slug":"second","blockedBy":["first"]}]'`
+with the actual ordered
 slice array. Use the returned filenames, mirrored headers, and order for the proposal. Repeat after corrections. The helper only prints results. If Bun or
 the helper is unavailable, apply the same checks manually. Resolve validation errors before proceeding.
 
@@ -163,8 +164,9 @@ mirror-image `**Blocked by:**` / `**Blocks:**` filename lists; the `## Delivery 
 never pointers); every sub-plan self-contained, with steps copied verbatim from the master plan and the applicable subset of `$PROJECT_STANDARDS` carried into
 each sub-plan's Context. Write all files before proceeding to Step 4.
 
-Use `bun <planning-commons>/plans.ts blocks '<real runner>'` for the three canonical blocks. Turn the approved matrix into the execution checklist
-specified in `plan-format.md`. Keep the full source sections. Before the completeness audit, run `bun <planning-commons>/plans.ts check '<dir>' '<real runner>'`
+Use `bun "$(cd -P <planning-commons> && pwd -P)/../../../sdk/plans.ts" blocks '<real runner>'` for the three canonical blocks. Turn the approved matrix
+into the execution checklist specified in `plan-format.md`. Keep the full source sections. Before the completeness audit, run
+`bun "$(cd -P <planning-commons> && pwd -P)/../../../sdk/plans.ts" check '<dir>' '<real runner>'`
 with optional final argument `'{"groundwork":"01-setup.md"}'` only for justified groundwork. Repair and recheck any structural errors.
 
 ### Required extraction depth

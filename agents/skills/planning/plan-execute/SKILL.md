@@ -90,7 +90,8 @@ Pre-execution: N complete (skipped), M partial, P pending
 
 ## Step 2 — Build the execution order
 
-Run `bun <planning-commons>/plans.ts check '<dir>' '<real runner>' '{"done":[]}'` using only verified complete filenames in `done`. Include the
+Run `bun "$(cd -P <planning-commons> && pwd -P)/../../../sdk/plans.ts" check '<dir>' '<real runner>' '{"done":[]}'` using only verified complete filenames
+in `done`. Include the
 `groundwork` filename in that JSON only for justified groundwork. Set `"legacy":true` only for older splits that predate execution checklists and build
 missing lists manually. Compare with Step 1. Stop on structural errors. If Bun or the helper is unavailable,
 apply the same checks manually. Never pass the master plan to the helper.
@@ -178,7 +179,8 @@ are missing or incomplete, it must stop and ask the orchestration agent for comp
 
 Use the verified `## Execution checklist` as the ordered steps in the ledger and whole assignments. Complete any gaps from the authoritative sub-plan,
 including for older plans without that section. For whole assignments with a complete checklist, run
-`bun <planning-commons>/plans.ts assignment '<sub-plan path>' '<current evidence>' '{"guardrails":["path"]}'` with all applicable paths. For partial or
+`bun "$(cd -P <planning-commons> && pwd -P)/../../../sdk/plans.ts" assignment '<sub-plan path>' '<current evidence>' '{"guardrails":["path"]}'` with all
+applicable paths. For partial or
 retry assignments add a `progress` object with `mode` (`partial` or `retry`) and a `status` array in checklist order (`verified complete`, `incomplete`,
 or `unverified`). For partial include `completed` and `remaining` text. For retry include `failure`, `diagnosis`, and any `clarification` instructions.
 Use literal, nonsensitive arguments. Assemble manually for sensitive inputs, unavailable tools, or incompatible templates. Compare output with the full plan

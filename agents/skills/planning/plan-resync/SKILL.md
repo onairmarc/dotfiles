@@ -47,7 +47,8 @@ Otherwise, use `question` to ask the user for the path:
 
 Once you have a path, read the file with the `Read` tool. If the file does not exist, tell the user and stop.
 
-For a long plan, `bun <planning-commons>/plans.ts outline '<plan-file>'` can index level-two headings and line numbers. If the helper is unavailable or
+For a long plan, run `bun "$(cd -P <planning-commons> && pwd -P)/../../../sdk/plans.ts" outline '<plan-file>'` to index level-two headings and line numbers.
+If the helper is unavailable or
 rejects the document, index it manually. The outline does not replace the full read or reference verification.
 
 Store the resolved path — you will write back to it after every round of questions.

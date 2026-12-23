@@ -2,12 +2,13 @@ import {afterEach, expect, test} from "bun:test";
 import {mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {dirname, join} from "node:path";
-import {assignment, blocks, check, outline, split} from "../../agents/skills/planning/planning-commons/plans.ts";
-import {inventory} from "../../agents/skills/project-setup/project-skill-config/inventory.ts";
-import {render, validate} from "../../agents/skills/project-setup/scaffold-standards/scaffold.ts";
-import {analyze, composerGraph} from "../../agents/skills/upgrades/package-dependency-tree-upgrade/dependencies.ts";
-import {discover} from "../../agents/skills/shared/token-optimization/discovery.ts";
-import {matchTests} from "../../agents/skills/code-review/code-review/test-inventory.ts";
+import {assignment, blocks, check, outline, split} from "../../agents/sdk/plans.ts";
+import {inventory} from "../../agents/sdk/inventory.ts";
+import {render, validate} from "../../agents/sdk/scaffold.ts";
+import {analyze, composerGraph} from "../../agents/sdk/dependencies.ts";
+import {discover} from "../../agents/sdk/discovery.ts";
+import {matchTests} from "../../agents/sdk/test-inventory.ts";
+import * as sdk from "../../agents/sdk/index.ts";
 
 const root = join(import.meta.dir, "../../agents/skills");
 
@@ -79,6 +80,35 @@ test("skill audit discovery inventories resources without repeating linked direc
     expect(found[0].references.map(reference => reference.status)).toEqual(["found", "missing", "dynamic"]);
     symlinkSync(join(dir, "missing"), join(skill, "broken"), "dir");
     expect(() => discover(dir)).toThrow();
+});
+
+test("SDK commands work through an installed skill link from another directory", () => {
+    const dir = fixture();
+    const link = join(dir, "planning-commons");
+    symlinkSync(join(root, "planning/planning-commons"), link, "dir");
+    const template = join(dir, "template.md");
+    writeFileSync(template, "Hello {{NAME}}");
+    const run = (module: string, ...args: string[]) => {
+        const result = Bun.spawnSync([
+            "bash", "-c", 'SDK="$(cd -P "$1" && pwd -P)/../../../sdk"; exec bun "$SDK/$2" "${@:3}"',
+            "sdk-test", link, module, ...args,
+        ], {cwd: dir});
+        expect(result.exitCode).toBe(0);
+        return result.stdout.toString().trim();
+    };
+    expect(JSON.parse(run("inventory.ts", root)).length).toBe(skills.length);
+    expect(JSON.parse(run("discovery.ts", root)).length).toBe(skills.length);
+    expect(run("scaffold.ts", "render", template, JSON.stringify({values: {NAME: "world"}, generated: []}))).toBe("Hello world");
+    expect(JSON.parse(run("dependencies.ts", '{"a":[]} ', "a"))).toEqual({tiers: [["a"]], blockers: []});
+    expect(JSON.parse(run("test-inventory.ts", '{"candidates":[],"existing":[],"changed":[]}'))).toEqual([]);
+    expect(run("plans.ts", "blocks", "bun test")).toContain("## Delivery constraints");
+    expect(sdk.plans.outline("## First")).toEqual([{heading: "First", line: 1}]);
+    const invalid = Bun.spawnSync([
+        "bash", "-c", 'SDK="$(cd -P "$1" && pwd -P)/../../../sdk"; exec bun "$SDK/dependencies.ts" "$2" "$3"',
+        "sdk-test", link, '{"a":["a"]}', "a",
+    ], {cwd: dir});
+    expect(invalid.exitCode).not.toBe(0);
+    expect(invalid.stderr.toString()).toContain("Dependency cycle");
 });
 
 const routes: Record<string, Record<number, string>> = {
