@@ -1,4 +1,4 @@
-import {existsSync, readFileSync, readdirSync, realpathSync, statSync} from "node:fs";
+import {existsSync, readdirSync, readFileSync, realpathSync, statSync} from "node:fs";
 import {dirname, join, resolve} from "node:path";
 import {inventory} from "./inventory.ts";
 
@@ -13,9 +13,12 @@ export function discover(root: string) {
             if (seen.has(actual)) {
                 return;
             }
+
             seen.add(actual);
+
             for (const entry of readdirSync(path, {withFileTypes: true})) {
                 const child = join(path, entry.name);
+
                 if (entry.isDirectory()) {
                     visit(child);
                 } else if (entry.isSymbolicLink()) {
@@ -32,17 +35,21 @@ export function discover(root: string) {
         }
 
         visit(dirname(skill.path));
+
         const references: { source: string; target: string; status: "found" | "missing" | "dynamic" }[] = [];
+
         for (const source of files.filter(file => file.endsWith(".md"))) {
             const body = readFileSync(source, "utf8");
             for (const [, target] of body.matchAll(/\[[^\]\n]*\]\(([^)\s]+)\)/g)) {
                 if (/^(?:[a-z]+:|\/\/|#)/i.test(target)) {
                     continue;
                 }
+
                 if (/[<>{}$~]/.test(target)) {
                     references.push({source, target, status: "dynamic"});
                     continue;
                 }
+
                 let path: string;
                 try {
                     path = resolve(dirname(source), decodeURIComponent(target.split("#")[0]));
@@ -50,9 +57,11 @@ export function discover(root: string) {
                     references.push({source, target, status: "dynamic"});
                     continue;
                 }
+
                 references.push({source, target: path, status: existsSync(path) ? "found" : "missing"});
             }
         }
+
         return {...skill, files: files.sort(), references};
     });
 }
@@ -62,5 +71,6 @@ if (import.meta.main) {
     if (!root) {
         throw Error("Supply a skills directory");
     }
+
     console.log(JSON.stringify(discover(root)));
 }

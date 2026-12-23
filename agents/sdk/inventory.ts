@@ -10,20 +10,26 @@ export function inventory(root: string) {
         if (seen.has(actual)) {
             return;
         }
+
         seen.add(actual);
+
         const path = join(directory, "SKILL.md");
         if (existsSync(path)) {
             const yaml = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(readFileSync(path, "utf8"));
             if (!yaml) {
                 throw Error(`Missing frontmatter: ${path}`);
             }
+
             const {name, description} = Bun.YAML.parse(yaml[1]) as Record<string, unknown>;
             if (typeof name !== "string" || !name.trim() || typeof description !== "string" || !description.trim()) {
                 throw Error(`Invalid skill metadata: ${path}`);
             }
+
             skills.push({name, description, source: "local", path});
+
             return;
         }
+
         for (const entry of readdirSync(directory, {withFileTypes: true})) {
             const next = join(directory, entry.name);
             if (entry.isDirectory() || (entry.isSymbolicLink() && statSync(next).isDirectory())) {
@@ -33,6 +39,7 @@ export function inventory(root: string) {
     }
 
     visit(resolve(root));
+
     return skills.sort((a, b) => a.name.localeCompare(b.name));
 }
 
