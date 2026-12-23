@@ -2,10 +2,12 @@ import {afterEach, expect, test} from "bun:test";
 import {mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {dirname, join} from "node:path";
-import {assignment, blocks, check, split} from "../../agents/skills/planning/planning-commons/plans.ts";
+import {assignment, blocks, check, outline, split} from "../../agents/skills/planning/planning-commons/plans.ts";
 import {inventory} from "../../agents/skills/project-setup/project-skill-config/inventory.ts";
 import {render, validate} from "../../agents/skills/project-setup/scaffold-standards/scaffold.ts";
-import {analyze} from "../../agents/skills/upgrades/package-dependency-tree-upgrade/dependencies.ts";
+import {analyze, composerGraph} from "../../agents/skills/upgrades/package-dependency-tree-upgrade/dependencies.ts";
+import {discover} from "../../agents/skills/shared/token-optimization/discovery.ts";
+import {matchTests} from "../../agents/skills/code-review/code-review/test-inventory.ts";
 
 const root = join(import.meta.dir, "../../agents/skills");
 
@@ -14,6 +16,28 @@ test("dependency tiers preserve bridges, remove redundant links, and reject cycl
     expect(analyze(graph, ["a", "b", "c"])).toEqual({tiers: [["c"], ["b"], ["a"]], blockers: [["c", "b"], ["b", "a"]]});
     expect(() => analyze({...graph, c: ["a"]}, ["a", "b", "c"])).toThrow("cycle");
     expect(() => analyze(graph, ["missing"])).toThrow("absent");
+});
+
+test("Composer graph includes production and development requirements and rejects malformed input", () => {
+    const graph = composerGraph({
+        packages: [{name: "org/a", require: {"org/b": "^1", php: "^8"}}, {name: "org/b"}],
+        "packages-dev": [{name: "org/test", require: {"org/a": "^1"}}],
+    });
+    expect({...graph}).toEqual({"org/a": ["org/b", "php"], "org/b": [], "org/test": ["org/a"]});
+    expect(analyze(graph, ["org/a", "org/b", "org/test"]).tiers).toEqual([["org/b"], ["org/a"], ["org/test"]]);
+    expect(() => composerGraph({packages: [{name: "a"}, {name: "a"}]})).toThrow("duplicate");
+    expect(() => composerGraph({packages: [{name: "a", require: []}]})).toThrow("requirements");
+    expect(() => composerGraph({packages: {}})).toThrow("package lists");
+});
+
+test("test inventory returns all existing matches and their changed status", () => {
+    expect(matchTests(
+        [{source: "a.ts", tests: ["a.test.ts", "a.spec.ts", "a.test.ts"]}, {source: "b.ts", tests: ["b.test.ts"]}],
+        ["a.test.ts", "a.spec.ts"], ["a.spec.ts"],
+    )).toEqual([
+        {source: "a.ts", matches: [{path: "a.test.ts", changed: false}, {path: "a.spec.ts", changed: true}]},
+        {source: "b.ts", matches: []},
+    ]);
 });
 const skills = inventory(root);
 const dirs: string[] = [];
@@ -36,6 +60,25 @@ test("inventory follows directory links once and validates metadata", () => {
     expect(new Set(skills.map(s => s.name)).size).toBe(skills.length);
     writeFileSync(join(dir, "SKILL.md"), "---\nname: bad\n---");
     expect(() => inventory(dir)).toThrow("Invalid skill metadata");
+});
+
+test("skill audit discovery inventories resources without repeating linked directories", () => {
+    const dir = fixture();
+    const skill = join(dir, "group", "example");
+    mkdirSync(join(skill, "resources"), {recursive: true});
+    writeFileSync(join(skill, "SKILL.md"),
+        "---\nname: example\ndescription: Example skill\n---\n[reference](resources/reference.md) [missing](missing.md) [dynamic]({path})\n");
+    writeFileSync(join(skill, "resources", "reference.md"), "# Reference\n");
+    symlinkSync(join(skill, "resources"), join(skill, "alias"), "dir");
+    symlinkSync(skill, join(dir, "duplicate"), "dir");
+    const found = discover(dir);
+    expect(found).toHaveLength(1);
+    expect(found[0].name).toBe("example");
+    expect(found[0].files.filter(path => path.endsWith("SKILL.md"))).toHaveLength(1);
+    expect(found[0].files.filter(path => path.endsWith("reference.md"))).toHaveLength(1);
+    expect(found[0].references.map(reference => reference.status)).toEqual(["found", "missing", "dynamic"]);
+    symlinkSync(join(dir, "missing"), join(skill, "broken"), "dir");
+    expect(() => discover(dir)).toThrow();
 });
 
 const routes: Record<string, Record<number, string>> = {
@@ -66,6 +109,13 @@ for (const [name, boundaries] of Object.entries(routes)) {
 }
 
 const slices = [{slug: "first", blockedBy: ["second"]}, {slug: "second", blockedBy: []}, {slug: "third", blockedBy: []}];
+
+test("plan outline indexes headings outside code fences with original line numbers", () => {
+    expect(outline("# Plan\r\n## First\r\n```md\r\n## Example\r\n```\r\n## First\r\n")).toEqual([
+        {heading: "First", line: 2}, {heading: "First", line: 6},
+    ]);
+    expect(() => outline("## Plan\n~~~\n## Example")).toThrow("Unclosed");
+});
 const runner = "bun test";
 const content = ["Context", "Steps", "Owned master-plan scope", "Contracts", "Failure behavior", "Verification", "Documentation", "Acceptance Criteria"]
     .map(name => `## ${name}\n\nConcrete ${name}`).join("\n\n");

@@ -1,6 +1,6 @@
 ---
 name: token-optimization
-description: Audit a skill or --chain of skills for token use and runtime costs. Rank improvements and require approval before editing.
+description: Audit a skill, chain, or directory of skills for token use and runtime costs. Rank improvements and preserve each workflow's outcomes.
 ---
 
 # Token Optimization Skill
@@ -9,7 +9,7 @@ You are a token-efficiency auditor for agent skills. Your job is to analyze a sk
 consumption or sub-optimal agent performance, present your findings to the user, and — only if the user confirms — apply the recommended edits to the skill
 file.
 
-**Input:** `$ARGUMENTS` — path to a `SKILL.md` file, optionally prefixed by `--chain`. Strip the flag before resolving the path.
+**Input:** `$ARGUMENTS` — path to a Markdown skill file or skills directory, optionally prefixed by `--chain` for a single-file audit.
 
 ---
 
@@ -17,13 +17,35 @@ file.
 
 Parse `$ARGUMENTS`.
 
-- If it is a path to an existing `.md` file: set `$TARGET` to that path.
-- If `$ARGUMENTS` is empty or is not a `.md` file path: abort with:
+- If it is a path to an existing `.md` file: set `$TARGET` to that path and retain the existing single-file or chain workflow.
+- If it is a directory: run the directory audit below. Do not treat a directory as an implicit request to edit.
+- If `$ARGUMENTS` is empty or is neither a Markdown file nor a directory: abort with:
   ```
-  Error: path to a SKILL.md file required. Usage: /token-optimization <path/to/SKILL.md>
+  Error: supply a Markdown skill file or skills directory.
   ```
 
 Verify `$TARGET` exists. If it does not, abort with an error.
+
+---
+
+## Directory audit
+
+Run `bun <token-optimization-skill-dir>/discovery.ts '<directory>'` to inventory skill metadata, files, and candidate Markdown links. The helper lists
+candidates, not optimization findings; its link scan is not a complete Markdown or instruction parser. Verify missing links in context, including examples.
+If Bun or the helper is unavailable, enumerate skill directories and their files manually. Resolve inventory failures or report the affected scope as
+unreviewed; never claim full coverage from a partial inventory.
+
+Read each discovered `SKILL.md` in full. Trace its reachable references, invocations, conditional branches, prompts, and handoffs as in chain mode. Use the
+inventory to find local resources, but resolve external and dynamic references separately; report missing and unresolved dependencies. Track reviewed
+`(path, mode)` pairs and retain distinct handoff edges. Account for each inventoried file as reviewed, excluded with a reason, or unresolved. Do not mistake
+an inventory or a search for a completed review.
+
+Apply the audit lenses to every workflow. Identify opportunities to reduce elapsed time, token use, repeated discovery, and deterministic manual work while
+preserving outcomes, approvals, explicit prompt content, independent validation, fresh checks, and full tracing. Inspect existing deterministic helpers and
+their callers before recommending reuse. Recommend shared functions only where actual contracts match; retain semantic judgment and verify runtime assumptions.
+Rank findings by likely impact, cite exact file and line evidence, separate estimates from measurements, and state coverage and limitations.
+
+Report findings directly in the session. Do not create a research document, ask to apply changes, or edit files during a directory audit. Stop after reporting.
 
 ---
 

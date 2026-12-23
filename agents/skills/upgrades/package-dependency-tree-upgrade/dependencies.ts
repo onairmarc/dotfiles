@@ -1,3 +1,24 @@
+import {readFileSync} from "node:fs";
+
+export function composerGraph(lock: unknown) {
+    if (!lock || typeof lock !== "object" || Array.isArray(lock)) throw Error("Invalid Composer lockfile");
+    const data = lock as Record<string, unknown>;
+    if (!Array.isArray(data.packages) || (data["packages-dev"] !== undefined && !Array.isArray(data["packages-dev"]))) {
+        throw Error("Invalid Composer package lists");
+    }
+    const graph: Record<string, string[]> = Object.create(null);
+    for (const item of [...data.packages, ...(data["packages-dev"] ?? []) as unknown[]]) {
+        if (!item || typeof item !== "object" || Array.isArray(item)) throw Error("Invalid Composer package");
+        const pkg = item as Record<string, unknown>;
+        if (typeof pkg.name !== "string" || !pkg.name || Object.hasOwn(graph, pkg.name)) throw Error("Invalid or duplicate Composer package name");
+        if (pkg.require !== undefined && (!pkg.require || typeof pkg.require !== "object" || Array.isArray(pkg.require))) {
+            throw Error(`Invalid requirements: ${pkg.name}`);
+        }
+        graph[pkg.name] = Object.keys(pkg.require ?? {});
+    }
+    return graph;
+}
+
 export function analyze(graph: Record<string, string[]>, tracked: string[]) {
     const pending = new Set(tracked);
     const edges = new Map<string, Set<string>>();
@@ -36,5 +57,10 @@ export function analyze(graph: Record<string, string[]>, tracked: string[]) {
 
 if (import.meta.main) {
     const [graph, ...tracked] = Bun.argv.slice(2);
-    console.log(JSON.stringify(analyze(JSON.parse(graph), tracked)));
+    if (graph === "--composer-graph") {
+        if (tracked.length !== 1) throw Error("Supply one Composer lockfile");
+        console.log(JSON.stringify(composerGraph(JSON.parse(readFileSync(tracked[0], "utf8")))));
+    } else {
+        console.log(JSON.stringify(analyze(JSON.parse(graph), tracked)));
+    }
 }

@@ -95,6 +95,12 @@ For each changed file, collect findings using the structure below. This powers b
 Read `../audits/audit-commons/workflow-lenses.md`. Apply each required lens once across the changed behavior and its required unchanged call paths. Add every
 evidence-backed concern or explicit skip to the review record.
 
+For Step 5E and its language overrides, build one current test-file inventory for relevant roots and reuse Step 2's changed-file inventory. Generate every
+candidate path required by the active language override and project conventions. When useful, run `bun <code-review-skill-dir>/test-inventory.ts '<JSON>'`
+with `{"candidates":[{"source":"src/example.ts","tests":["src/example.test.ts"]}],"existing":["src/example.test.ts"],"changed":["src/example.ts"]}`
+using the actual complete path lists. The helper returns existing matches and whether each changed. If Bun is unavailable or the input is too large, match
+the same lists manually. Keep semantic exclusions and coverage judgments in the review; a filename match alone does not prove coverage.
+
 #### Get File Diff
 
 Fetch `git diff origin/main...HEAD` once for the selected scope, using literal path arguments after `--` for filtered or bounded batches. Group patches by

@@ -87,6 +87,10 @@ whose name starts with one of the given prefixes, record:
 - Package name
 - The constraint (s) on `framework-package` (or any matching wildcard if a wildcard prefix like `illuminate/*` is given)
 
+For a Composer lockfile, `bun <skill-dir>/dependencies.ts --composer-graph '<lockfile>'` can build the package `require` graph, including development
+packages. Keep the lockfile's constraints for classification. If Bun is unavailable or the helper rejects the input, build the graph from the lockfile manually
+and resolve malformed or duplicate package records before proceeding. Do not infer framework version compatibility from the graph.
+
 Classify each package:
 
 | Classification         | Criteria                                                             |

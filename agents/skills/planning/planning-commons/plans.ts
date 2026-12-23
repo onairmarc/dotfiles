@@ -70,17 +70,32 @@ export function split(slices: Slice[]) {
     return {sequence, headers};
 }
 
-function sections(text: string, expected: string[] = []) {
-    const result = new Map<string, string>();
-    let current = "";
+export function outline(text: string) {
+    const headings: {heading: string; line: number}[] = [];
     let fence = "";
-    for (const line of text.split("\n")) {
+    for (const [index, line] of text.replaceAll("\r\n", "\n").split("\n").entries()) {
         const marker = /^ {0,3}(`{3,}|~{3,})/.exec(line)?.[1];
         if (fence) {
             if (marker?.startsWith(fence) && line.trim() === marker) fence = "";
         } else if (marker) {
             fence = marker;
         } else if (line.startsWith("## ")) {
+            headings.push({heading: line.slice(3), line: index + 1});
+        }
+    }
+    if (fence) {
+        throw Error("Unclosed code fence");
+    }
+
+    return headings;
+}
+
+function sections(text: string, expected: string[] = []) {
+    const result = new Map<string, string>();
+    let current = "";
+    const headingLines = new Set(outline(text).map(heading => heading.line));
+    for (const [index, line] of text.split("\n").entries()) {
+        if (headingLines.has(index + 1)) {
             current = line.slice(3);
             if (result.has(current)) throw Error(`Duplicate heading: ${current}`);
             result.set(current, "");
@@ -88,7 +103,6 @@ function sections(text: string, expected: string[] = []) {
         }
         if (current) result.set(current, result.get(current) + line + "\n");
     }
-    if (fence) throw Error("Unclosed code fence");
     for (const block of expected) {
         const name = block.slice(3, block.indexOf("\n"));
         const body = result.get(name)?.replace(/(?:\n---\n*)?$/, "").replace(/\n+$/, "");
@@ -172,6 +186,7 @@ export function assignment(path: string, text: string, guardrails: string[], evi
 if (import.meta.main) {
     const [action, input, ...args] = Bun.argv.slice(2);
     if (action === "split") console.log(JSON.stringify(split(JSON.parse(input)), null, 2));
+    else if (action === "outline") console.log(JSON.stringify(outline(read(input))));
     else if (action === "blocks") console.log(blocks(input).join("\n\n---\n\n"));
     else if (action === "check") {
         const [runner, options = "{}"] = args;

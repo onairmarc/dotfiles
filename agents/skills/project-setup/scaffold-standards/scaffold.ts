@@ -26,7 +26,7 @@ type Selection = {
     replacements: Record<string, string>;
 };
 
-function links(path: string, body: string, errors: string[]) {
+function links(path: string, body: string, errors: string[], readCurrent: (path: string) => string) {
     for (const [, url] of body.matchAll(/\[[^\]\n]*\]\(([^)\s]+)\)/g)) {
         if (/^(?:[a-z]+:|\/\/)/i.test(url)) continue;
         const [target, anchor] = decodeURIComponent(url).split("#");
@@ -34,20 +34,27 @@ function links(path: string, body: string, errors: string[]) {
         if (!existsSync(file)) {
             errors.push(`${path}: broken link ${url}`);
         } else if (anchor && statSync(file).isFile() && file.endsWith(".md")) {
-            const headings = [...read(file).matchAll(/^#{1,6}\s+(.+)$/gm)].map(([, heading]) =>
+            const contents = readCurrent(file);
+            const headings = [...contents.matchAll(/^#{1,6}\s+(.+)$/gm)].map(([, heading]) =>
                 heading.trim().toLowerCase().replace(/[^\p{L}\p{N}_ -]/gu, "").replaceAll(" ", "-"));
-            if (!headings.includes(anchor) && !read(file).includes(`id="${anchor}"`)) errors.push(`${path}: missing anchor ${url}`);
+            if (!headings.includes(anchor) && !contents.includes(`id="${anchor}"`)) errors.push(`${path}: missing anchor ${url}`);
         }
     }
 }
 
 export function validate(root: string, selection: Selection) {
+    const cache = new Map<string, string>();
+    const readCurrent = (path: string) => {
+        const key = resolve(path);
+        if (!cache.has(key)) cache.set(key, read(key));
+        return cache.get(key)!;
+    };
     const {docs, planning, modules, policies, replacements} = selection;
     const errors: string[] = [];
     const directory = resolve(root, docs);
     const policyDir = join(directory, "policies");
     const actual = readdirSync(policyDir).filter(file => file.endsWith(".md"));
-    const index = read(join(directory, "policies.md"));
+    const index = readCurrent(join(directory, "policies.md"));
     const rows = new Map<string, string[]>();
     const mandatory: string[] = [];
     let inMandatory = false;
@@ -68,13 +75,13 @@ export function validate(root: string, selection: Selection) {
             errors.push(`Missing, unexpected, or duplicate policy: ${file}`);
             continue;
         }
-        const severity = /Severity for plan review:\s*\*\*(BLOCK|WARN)\*\*/i.exec(read(join(policyDir, file)))?.[1];
+        const severity = /Severity for plan review:\s*\*\*(BLOCK|WARN)\*\*/i.exec(readCurrent(join(policyDir, file)))?.[1];
         if (!severity || severity !== entries[0] || severity !== policies[file]) errors.push(`Severity: ${file}`);
     }
     for (const [core, pack] of Object.entries(replacements)) {
         if (!actual.includes(pack) || (core !== pack && actual.includes(core))) errors.push(`Supersession: ${core} -> ${pack}`);
         const original = join(import.meta.dir, "resources/docs/standards/policies", core);
-        if (!existsSync(original) || !read(original).includes(`Severity for plan review: **${policies[pack]}**`)) {
+        if (!existsSync(original) || !readCurrent(original).includes(`Severity for plan review: **${policies[pack]}**`)) {
             errors.push(`Superseded severity: ${core}`);
         }
     }
@@ -88,9 +95,9 @@ export function validate(root: string, selection: Selection) {
             errors.push(`Missing: ${path}`);
             continue;
         }
-        const body = read(path);
+        const body = readCurrent(path);
         if (!body.trim() || unfinished.test(body)) errors.push(`Unfinished: ${path}`);
-        links(path, body, errors);
+        links(path, body, errors, readCurrent);
     }
     return errors;
 }
