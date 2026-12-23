@@ -5,28 +5,20 @@ description: Canonical file operation rules shared across all skills. Read this 
 
 # File Operation Rules
 
-Use the dedicated file tools for all file operations:
+Follow any higher-priority runtime tool requirements.
 
-- **`read`** to read files
-- **`edit`** or **`apply_patch`** to modify existing files
-- **`write`** to create new files
-- **`grep`** / **`glob`** for discovery only
-- **`bash` with `rm`** to delete files — always confirm with the user before deleting
-
-Never manipulate files via `bash` (`echo >`,
-`cat <<EOF`, `sed -i`, `awk -i`, `tee`, redirection, etc.). `edit`, `apply_patch`, and `write` are the only approved methods of file editing. `rm` is the only approved method of file deletion.
+- Use `read` for file contents and `grep` or `glob` for discovery.
+- Use `edit` or `apply_patch` for targeted edits to existing files; use `write` for new files.
+- Use CLI tools such as `sed`, `awk`, or scripts for the same deterministic transformation across multiple files, or for generated content. Inspect the
+  affected files and resulting diff. Do not use them for a one-off targeted edit; use `edit` or `apply_patch` instead.
+- Use native copy or move commands only for file organization. For content changes, use the editing rules above.
+- Use `rm` only under the deletion rules below and after user confirmation.
 
 Keep every file-editing tool call small and focused. Large patch preparation and large patch calls can take too long, trigger timeouts, and interfere with
 `todotracker` enforcement. A timeout in this situation is not a permission or harness block.
 
-After a timeout or required `todotracker` update, do not retry the same large operation. Break it into smaller, progressive edits, complete one focused change
-per tool call, and continue from the updated file state. Treat edits as related only when each is necessary for the same indivisible behavior change, such as
-its implementation and direct test. If an edit can be applied, reviewed, or verified independently, it is unrelated and must use a separate tool call. When in
-doubt, split the calls.
-
-## When to Copy or Move Files
-
-If the task at hand is purely file organization, you may run the platform native copy or move command.
+A focused patch may contain up to five independently reviewable edits for the same task. After a timeout or required `todotracker` update, do not retry the
+same large operation. Break it into smaller, progressive edits, complete one focused change per tool call, and continue from the updated file state.
 
 ## When to Delete a File
 
