@@ -104,9 +104,9 @@ else
 }
 
 # Symlink shell startup files to the repository.
-foreach ($name in @(".zshrc", ".bashrc", ".bash_profile", ".zshenv"))
+foreach ($name in @(".zshrc", ".bashrc", ".bash_profile", ".zshenv", ".bash_env"))
 {
-    $targetName = if ($name -eq ".zshenv") { ".zshenv" } else { ".zshrc" }
+    $targetName = if ($name -in @(".zshenv", ".bash_env")) { ".zshenv" } else { ".zshrc" }
     $Target = Join-Path $DotfilesDirectory $targetName
     $rc = Join-Path $env:USERPROFILE $name
     $item = Get-Item -LiteralPath $rc -Force -ErrorAction SilentlyContinue

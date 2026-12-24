@@ -24,6 +24,7 @@ if [ -n "$ZSH_VERSION" ]; then
   ZSH_COLORIZE_TOOL=chroma
   ZSH_COLORIZE_STYLE="colorful"
 else
+  export BASH_ENV="$HOME/.bash_env"
   source "$DF_ROOT_DIRECTORY/framework/bash_loader.sh"
 fi
 

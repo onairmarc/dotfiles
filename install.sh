@@ -53,10 +53,10 @@ else
 fi
 
 # Symlink shell startup files to the repository.
-for name in .zshrc .bashrc .zshenv; do
+for name in .zshrc .bashrc .zshenv .bash_env; do
     rc="$HOME/$name"
     target="$DF_ROOT_DIRECTORY/.zshrc"
-    [ "$name" != .zshenv ] || target="$DF_ROOT_DIRECTORY/.zshenv"
+    case "$name" in .zshenv|.bash_env) target="$DF_ROOT_DIRECTORY/.zshenv" ;; esac
     if [ -L "$rc" ]; then
         current="$(readlink "$rc")"
         if [ "$current" = "$target" ]; then
