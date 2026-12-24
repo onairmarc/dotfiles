@@ -111,6 +111,7 @@ test("SDK commands work through an installed skill link from another directory",
     expect(JSON.parse(run("cli.ts", "dependencies", "analyze", '{"a":[]}', "a"))).toEqual({tiers: [["a"]], blockers: []});
     expect(JSON.parse(run("cli.ts", "test-inventory", '{"candidates":[],"existing":[],"changed":[]}'))).toEqual([]);
     expect(run("cli.ts", "plans", "blocks", "bun test")).toContain("## Delivery constraints");
+    expect(run("cli.ts", "plans", "blocks", "bun test")).toContain("ai plans preflight");
     expect(run("cli.ts", "plans", "--help")).toContain("preflight");
     expect(sdk.plans.outline("## First")).toEqual([{heading: "First", line: 1}]);
     const invalid = Bun.spawnSync([

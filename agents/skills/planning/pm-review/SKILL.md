@@ -30,8 +30,9 @@ Read `~/.agents/skills/planning-commons/SKILL.md` before Step 0. Follow its shar
 
 Scan `$ARGUMENTS`:
 
-- If it contains `--review` → **MODE = review**. Verify a git repo and a non-`main` branch (`git rev-parse --git-dir`, `git branch --show-current`); if not in a
-  repo or sitting on `main`, tell the user there is nothing to review and stop.
+- If it contains `--review` → **MODE = review**. Run `ai plans preflight '<repository directory>'` and proceed only when `ok` is true and `branch.action` is
+  `continue`. If the repository or main branch is unknown, HEAD is detached, or main is checked out, tell the user and stop. Do not create or switch branches.
+  If `ai` is unavailable, verify repository and branch identity with Git and stop if either branch is unknown, detached, or main is checked out.
 - Otherwise → **MODE = discovery**. The remaining non-flag text of `$ARGUMENTS` is the feature idea / problem statement. If it is empty, ask the user for the idea
   (one or two sentences) with `question` before continuing.
 

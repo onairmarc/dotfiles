@@ -23,9 +23,10 @@ Reproduce these verbatim — they bind the implementing agent:
 
 - **Vertical slice.** This unit of work cuts through every layer it touches — schema, domain, service, transport, UI — and ends with that behavior wired up and
   observable. Nothing is left registered, injected, or created but uncalled, and wiring is never deferred to a later unit.
-- **In place, on the current branch — unless it is main.** Before the first change, run `git rev-parse --abbrev-ref HEAD` to read the branch actually checked out; never
-  assume from memory or from this document. If it is not the repository's main branch, work in place on it. If it is main, run `git checkout -b <descriptive-branch-name>`
-  first and work on that new branch. Either way, do not switch to an existing branch, merge, or use a git worktree.
+- **In place, on the current branch — unless it is main.** Before the first change, run `ai plans preflight '<repository directory>'` and use its branch result;
+  never assume the branch from memory or this document. Stop if the result is missing, `ok` is false, or `branch.action` is `stop`. If `ai` is unavailable,
+  verify both branches with Git and stop if either is unknown or HEAD is detached. If the current branch is not main, work in place on it. If it is main, run
+  `git checkout -b <descriptive-branch-name>` first and work on that new branch. Either way, do not switch to an existing branch, merge, or use a git worktree.
 - **Repository-native verification.** Choose checks proportional to the work and its risks. Use focused existing tests or a direct check when enough, and a broader
   scoped suite when warranted. Use the project's own runner and test conventions; do not create bespoke test harnesses.
 ```

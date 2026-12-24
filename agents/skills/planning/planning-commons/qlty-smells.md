@@ -8,6 +8,11 @@ Use this workflow only when the repository already has both prerequisites:
 When either prerequisite is missing, record that Qlty is unavailable for this run and continue without it. Do not install Qlty, run `qlty init`, create or edit
 `.qlty/qlty.toml`, or change Qlty settings. Configuration belongs to the project, not to this workflow.
 
+For the readiness check, run `ai plans preflight '<repository directory>'` and use its `qlty.qualified` result. A branch-related `stop` can produce a nonzero exit
+even when `ok` is true and the Qlty result is valid; branch status does not block planning or review. The command does not change branches or run the baseline.
+If `ai` is unavailable or the result has `ok: false`, check both prerequisites above manually. Do not treat a missing or failed result as an unavailable Qlty
+installation without checking. `plan-execute` applies its own branch gate separately.
+
 ## Scan and use the results
 
 When Qlty is available, run `qlty smells --all` from the repository root before planning or reviewing implementation work. Treat its findings as a baseline:

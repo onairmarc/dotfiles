@@ -83,6 +83,8 @@ test("instruction assembly retains canonical blocks and conditional guardrails",
     const rendered = instructions("Use bun test.", [{path: "skill.md", trigger: "universal", rule: "Read before edits"}], true);
     expect(rendered).toContain(mandatory);
     expect(rendered).toContain("Only the agent running `plan-execute` may delete the consumed plan directory.");
+    expect(rendered).toContain("ai plans preflight");
+    expect(rendered).toContain("`branch.action` is `continue`");
     expect(rendered).toContain("skill.md — universal: Read before edits");
     expect(rendered).toContain("## Qlty code-smell reduction");
     expect(rendered).not.toContain("<path to each guardrail");

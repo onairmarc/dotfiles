@@ -43,8 +43,8 @@ Before analyzing the plan, locate where this project documents its coding standa
 single one. Follow the standards-discovery procedure in `~/.agents/skills/planning-commons/paths.md` and record the extracted rules as `$PROJECT_STANDARDS` —
 the checklist Lens 0 holds the plan against.
 
-Also read `~/.agents/skills/planning-commons/qlty-smells.md`. When its prerequisites hold, run the baseline scan and record `$QLTY_BASELINE`; otherwise record
-that Qlty is unavailable and continue without it.
+Also read `~/.agents/skills/planning-commons/qlty-smells.md` and use its `ai plans preflight` readiness check. When the prerequisites hold, run the baseline scan
+and record `$QLTY_BASELINE`; otherwise record that Qlty is unavailable and continue without it.
 
 ---
 
@@ -126,7 +126,7 @@ Hold the plan against `~/.agents/skills/delivery-constraints/SKILL.md`. Every fi
 - **Groundwork exception.** If a leading groundwork phase exists, does the plan state explicitly why it cannot live inside the first slice? If not, either fold it
   in or add the justification.
 - **Branch discipline.** Does any step switch to an existing branch, merge, or use a git worktree, or assume the work lands anywhere but the currently checked-out
-  branch? Remove it. Does the plan require the implementing agent to run `git rev-parse --abbrev-ref HEAD` before the first change — rather than trusting memory
+  branch? Remove it. Does the plan require the implementing agent to run `ai plans preflight` before the first change — rather than trusting memory
   or the plan text — and to create a new branch off main if that check shows main is checked out? If not, add it.
 - **Repository-native verification.** Does the plan name the project's real test framework and runner command? Do its tests live in the project's existing test
   directories and build on its existing base classes, factories, and helpers?

@@ -16,7 +16,8 @@ orchestration agent owns the remaining work and later sub-plans.
 
 Read the sub-plan and `$PLAN_DIR/.agent-instructions.md` before acting. The sub-plan is authoritative; compare the checkpoint against the relevant requirements.
 If the checkpoint instructions are incomplete or conflict with the plan, ask the orchestrator for the missing instructions. Trace the affected code before
-editing. Run `git rev-parse --abbrev-ref HEAD` before the first change; stop if on the main branch. Work in place and preserve existing changes.
+editing. Run `ai plans preflight '<repository directory>'` before the first change; work only if `branch.action` is `continue`. If `ai` is unavailable, use Git to
+verify both branches; stop if either is unknown, detached, or main is checked out. Work in place and preserve existing changes.
 
 Implement the checkpoint and run its assigned verification using repository-native tooling. A task's size, incomplete trace, or proposed edit is not a reason to
 stop: finish the needed trace and perform the work. If a confirmed blocker prevents it, report what you tried and the supporting evidence.

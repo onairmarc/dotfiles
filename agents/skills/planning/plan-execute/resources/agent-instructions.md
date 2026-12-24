@@ -9,10 +9,10 @@ silent fallback, or untested retry cannot replace a specified outcome.
 
 - **Vertical slices.** Implement the sub-plan as a slice through every layer it touches, ending with behavior that is wired up and observable. A focused retry may
   finish an intermediate checkpoint, but the orchestrator must complete wiring within the same sub-plan before accepting it.
-- **In place, on the current branch.** Before your first change, run `git rev-parse --abbrev-ref HEAD` to confirm what branch is actually checked out — never
-  assume from memory or from the plan text. The orchestrator has already branched off main if that was needed, so the checked-out branch should not be the
-  repository's main branch. Work in place on it. If the check unexpectedly shows the main branch, stop and report that instead of implementing. Do not switch
-  branches, merge, or use a git worktree.
+- **In place, on the current branch.** Before your first change, run `ai plans preflight '<repository directory>'` to check the actual branch. The orchestrator has
+  already branched off main if needed. Work in place only if `branch.action` is `continue`; stop and report a main branch, detached HEAD, or unknown main branch.
+  If `ai` is unavailable, use Git to verify the current and main branches and stop if either is unknown, detached, or main is checked out. Do not switch branches,
+  merge, or use a git worktree.
 - **Repository-native verification.** Write tests in the project's existing test directories using its existing base classes, factories, and assertion helpers.
   Run the suite scoped to the module (s) the sub-plan touched — never the whole-repo suite; run each touched module's suite separately when the work spans several
   — with the project's own runner command, keeping its parallel flag. Do not write throwaway driver scripts, scratch `main()`/`verify.*` runners, standalone

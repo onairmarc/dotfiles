@@ -43,9 +43,10 @@ why it cannot live inside the first vertical slice. Anything that _can_ live ins
 All implementation work happens in place, in the main working tree, on the branch that is already checked out — **provided that branch is not the repository's
 main branch**.
 
-**Always check the branch before deciding.** Immediately before any implementation work begins, run `git rev-parse --abbrev-ref HEAD` to read the branch that is
-actually checked out right now, and `git symbolic-ref --short refs/remotes/origin/HEAD` (falling back to `main`, then `master`) to identify the repository's
-main branch. Never rely on memory, on an earlier check in the same session, or on what a plan file says the branch is — re-run the check every time.
+**Always check the branch before deciding.** Immediately before implementation, run `ai plans preflight '<repository directory>'` and use its `branch.name`,
+`branch.main`, and `branch.action`. The command reads the current branch and identifies main from `origin/HEAD` or an unambiguous local `main` or `master`. Stop if
+the result is missing, `ok` is false, or the action says `stop`. If `ai` is unavailable, verify the current and main branches with Git; stop if either is unknown
+or HEAD is detached. Never rely on memory, an earlier check, or a plan's branch name — repeat the check before implementation.
 
 **If the current branch is not the main branch:**
 

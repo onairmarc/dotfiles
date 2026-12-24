@@ -75,8 +75,8 @@ Before analyzing drift, ground yourself in the current state of the relevant cod
 4. **Discover project standards & policies (mandatory).** Standards drift too — a policy the plan predates may now forbid something it prescribes. Follow the
    standards-discovery procedure in `~/.agents/skills/planning-commons/paths.md` and record the extracted rules as `$PROJECT_STANDARDS` for Lens F.
 
-5. **Check Qlty readiness.** Read `~/.agents/skills/planning-commons/qlty-smells.md`. When its prerequisites hold, run the baseline scan and record
-   `$QLTY_BASELINE`; otherwise record that Qlty is unavailable and continue without it.
+5. **Check Qlty readiness.** Read `~/.agents/skills/planning-commons/qlty-smells.md` and use its `ai plans preflight` readiness check. When the prerequisites
+   hold, run the baseline scan and record `$QLTY_BASELINE`; otherwise record that Qlty is unavailable and continue without it.
 
 Record findings in a working list — you do not write to the plan yet.
 
@@ -152,7 +152,7 @@ Hold the plan's remaining work against `~/.agents/skills/delivery-constraints/SK
 - **Orphaned scaffolding.** Did already-implemented work leave anything registered, injected, or created but uncalled? Call it out and give the remaining plan a
   slice that either wires it up or removes it.
 - **Branch discipline.** Does any remaining step switch to an existing branch, merge, or use a git worktree? Remove it — the remaining work lands in place on the
-  currently checked-out branch. Does the plan still require a `git rev-parse --abbrev-ref HEAD` check before the next change, with a branch-off-main step if that
+  currently checked-out branch. Does the plan still require an `ai plans preflight` check before the next change, with a branch-off-main step if that
   check shows main is checked out? Add it if the plan predates that rule.
 - **Test tooling drift.** Has the project's test framework, runner command, base test case, or factory layout changed since the plan was written? Update the
   plan's test strategy to the current tooling.

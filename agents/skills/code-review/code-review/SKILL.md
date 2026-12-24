@@ -27,14 +27,9 @@ This controls Step 8 (report generation) entirely. All analysis steps (1–7) ru
 
 ### 1. Verify Git Repository
 
-Verify you're in a git repository and not on the main branch:
-
-```bash
-git rev-parse --git-dir
-git branch --show-current
-```
-
-If not in a git repo or on main branch, inform the user and exit gracefully.
+Run `ai plans preflight '<repository directory>'` to check repository and branch identity. Proceed only when `ok` is true and `branch.action` is `continue`.
+If the repository is missing, main is checked out, HEAD is detached, or the main branch is unknown, tell the user and stop. Do not create or switch branches.
+If `ai` is unavailable, check the repository, current branch, and main branch with Git and stop if any is unknown or main is checked out.
 
 ---
 

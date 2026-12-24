@@ -15,7 +15,9 @@ report to disk.
 
 # 0. Determine the change set
 
-Identify the base branch this branch diverged from (typically `main` or `master`). Run:
+Identify the base branch this branch diverged from. Run `ai plans preflight '<repository directory>'` and use `branch.main` as a candidate when `ok` is true.
+Confirm the actual comparison base from repository evidence; a branch can diverge from a different base. A branch-related `stop` does not itself prevent this
+audit, and this check does not authorize branch creation. If `ai` is unavailable or cannot identify main, determine the base using Git. Run:
 
 ```
 git diff --name-only --diff-filter=d $(git merge-base HEAD <base-branch>)..HEAD

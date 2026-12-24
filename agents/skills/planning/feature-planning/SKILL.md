@@ -103,8 +103,8 @@ Before gathering requirements, orient yourself to the repository:
    `$DISCOVERY_BRIEF` and read it in full — it carries the impacted domains, invariants at risk, affected personas, edge cases, success metrics, vision fit, risks/constraints, resolved open questions, and a recommended scope. If none is found, record `$DISCOVERY_BRIEF = null`.
    Never invent a brief; its absence just means discovery was not run through `pm-review`. The brief is durable — never delete or move it during plan cleanup.
 
-6. **Check Qlty readiness** — read `~/.agents/skills/planning-commons/qlty-smells.md` and determine whether its prerequisites hold. Do not install or configure
-   Qlty.
+6. **Check Qlty readiness** — read `~/.agents/skills/planning-commons/qlty-smells.md` and use its `ai plans preflight` readiness check to determine whether the
+   prerequisites hold. Do not install or configure Qlty.
 
 ---
 
@@ -169,6 +169,9 @@ Include the repository-wide final scan in the final verification step.
 
 After drafting, re-read the plan against all lenses below. Note every issue.
 
+For a long plan, use `ai plans outline '<plan-file>'` to index section headings and line numbers. If the helper is unavailable or rejects the plan, index it
+manually. The outline doesn't replace the full read or any review lens.
+
 Read `~/.agents/skills/audit-commons/workflow-lenses.md` once. Apply every lens it requires once. Loading the index provides the lens rules and evidence
 requirements; it is not a separate evaluation.
 
@@ -225,7 +228,7 @@ Hold the plan against `~/.agents/skills/delivery-constraints/SKILL.md`. Every fi
 - Does any slice leave something registered, injected, or created but not wired up?
 - Is a "Slice 0" present without an explicit justification for why the groundwork cannot live inside Slice 1?
 - Does any step switch to an existing branch, merge, or use a git worktree, or otherwise assume the work lands somewhere other than the current branch? Does the
-  plan require an explicit `git rev-parse --abbrev-ref HEAD` check before the first change, with a branch-off-main step if that check shows main?
+  plan require `ai plans preflight` before the first change, with a branch-off-main step if that check shows main and a stop when branch identity is unknown?
 - Does the Tests section name the project's real framework and runner command, and do all tests live in the project's existing test layout?
 - Does any step introduce a throwaway driver script, scratch runner, sandbox project, or bespoke assertion/mocking layer that duplicates existing project tooling?
 
