@@ -26,10 +26,8 @@ Reproduce these verbatim — they bind the implementing agent:
 - **In place, on the current branch — unless it is main.** Before the first change, run `git rev-parse --abbrev-ref HEAD` to read the branch actually checked out; never
   assume from memory or from this document. If it is not the repository's main branch, work in place on it. If it is main, run `git checkout -b <descriptive-branch-name>`
   first and work on that new branch. Either way, do not switch to an existing branch, merge, or use a git worktree.
-- **Repository-native verification.** Use the project's own test framework and runner command (substitute the real one, e.g.
-  `vendor/bin/pest --parallel`) with its existing test directories, base classes, and factories. Run the suite scoped to the module (s) this unit touched — never the
-  whole-repo suite; run each touched module's suite separately when the work spans several — and keep the runner's parallel flag. Do not write throwaway driver scripts,
-  scratch runners, sandbox projects, or bespoke assertion helpers.
+- **Repository-native verification.** Choose checks proportional to the work and its risks. Use focused existing tests or a direct check when enough, and a broader
+  scoped suite when warranted. Use the project's own runner and test conventions; do not create bespoke test harnesses.
 ```
 
 Fill in the real runner command, discovered from the plan or the repository — never leave it as a placeholder, and never replace this block with a pointer to
@@ -104,8 +102,8 @@ If no migration is required, say so explicitly.
 
 Name the project's test framework and the exact runner command up front. Every test below uses that tooling and lives in the project's existing test directories — no
 bespoke harness, scratch script, or standalone sandbox. For each slice: what is being tested (unit, integration, or end-to-end); which test project or directory, and
-which existing base class / factory / fixture it builds on; key scenarios (happy path + at least one failure/edge case per logical unit); the runner command that must
-pass before the next slice starts. If the repository has no test tooling, say so explicitly and state how each slice is verified with what does exist instead.
+which existing base class / factory / fixture it builds on; material scenarios; and the checks for each slice. A direct check may suffice for a small, low-risk
+change. If the repository has no test tooling, state how each slice is verified with what does exist instead.
 
 When Qlty was available during Pre-flight, list its assigned baseline smells alongside the owning slice's tests, including the exact affected-path command and the
 required final repository-wide `qlty smells --all` scan. Otherwise, state that Qlty was unavailable and no Qlty verification is included.

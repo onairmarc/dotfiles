@@ -85,8 +85,8 @@ The load-bearing rules an agent must not violate:
   work without override — see [Dependency licensing]({{DOCS_PATH}}/policies/dependency-licensing.md).
 
 {{GEN:add the bullet "**Do not put per-test cost back into the suite**" linking to `test-suite-performance.md` (always written). If `module-isolation.md` was
-written, add the bullet "**Every cross-module read and write goes through a service method on the owning module** — never query or mutate another module's
-models directly, even for a single call site" linking to it. If `react-domain-state-composition.md` was written, add a bullet that server-backed React records
-have canonical query keys and ID-only collections. Then add one bullet for each other BLOCK-severity policy that was written whose rule an agent could plausibly
+written, add a bullet to preserve owning-module invariants and established boundaries while allowing simple direct reads, linking to it. If
+`react-domain-state-composition.md` was written, add a bullet to use simple queries and normalize only when consistency needs justify it. Then add one bullet
+for each other BLOCK-severity policy that was written whose rule an agent could plausibly
 violate without noticing — especially the project-specific policies authored during the interview. Link each bullet to its policy file under
 {{DOCS_PATH}}/policies/. Omit any that are already covered above.}}

@@ -55,8 +55,7 @@ it with the user; adopt each individual policy only when its own gate matches.
   manifest), and note that the resolved tree lives in the root `composer.lock` even for requirements declared in a module manifest.
 - For relational data, write both `no-db-facade.md` and `no-raw-sql.md`, including when existing code uses `DB::table`. Cache or file storage alone does not
   activate either rule. If both relational and other stores are used, carry the applicable core rules for the other stores into the replacement.
-- `eloquent-vs-dto.md` owns Laravel boundary contracts: Form Requests for HTTP input, `JsonResource` subclasses for HTTP output, and `Data` objects for structured
-  cross-module and serialization contracts.
+- `eloquent-vs-dto.md` guides the choice between framework-native shapes and dedicated boundary types when a contract or reuse warrants them.
 - When a replacement gates out, write its core counterpart only if Tier 1 or selected under Tier 2.
 - Two categories in this manifest (`Authorization and panels`, `Frontend`) do not exist in the core index. Add the section to `policies.md` only when a policy
   lands in it.

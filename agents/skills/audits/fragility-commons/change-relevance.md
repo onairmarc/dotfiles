@@ -5,3 +5,6 @@ is necessary to implement the requested change safely. Record the specific causa
 
 Reading a caller, dependency, or neighboring code to prove a chain does not make its unrelated failures eligible. Exclude proved pre-existing failures that do
 not meet this test from the plan and its verification gate; surface one separately only when it needs an immediate user decision.
+
+Rank eligible failures by likelihood and impact. Plan or fix material risks; accept and record reasonable residual risks rather than adding handling for every
+reachable failure.

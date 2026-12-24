@@ -16,8 +16,8 @@ and test those changes separately from the structural move. For a review-only re
    each affected boundary. Inspect installed framework and library behavior when the design depends on it.
 2. Record the observable contract: inputs and outputs, public entry points, side effects and ordering, asynchronous work, cancellation, retries, and recovery.
    Identify durable or externally consumed interfaces and generated files. Keep existing user changes intact.
-3. Run the smallest existing tests and checks that cover the contract before editing. Add a regression test when a behavior or failure path lacks proof. A refactor
-   starts only after its preservation boundary and verification path are clear.
+3. Choose checks proportional to the behavior at risk. Run useful existing checks before editing and add a regression test when it provides value. Establish the
+   preservation boundary and verification approach before the refactor.
 
 ## Choose boundaries
 

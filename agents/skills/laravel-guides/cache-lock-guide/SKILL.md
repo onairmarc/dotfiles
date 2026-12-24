@@ -5,9 +5,9 @@ description: Apply this skill when implementing concurrency guards, mutex patter
 
 ## Cache Lock Rule
 
-Prefer `Cache::lock()` over `lockForUpdate()` for distributed mutex and idempotency guards.
-
-DB transactions are still appropriate for atomicity of writes, but the concurrency guard itself should be a cache lock.
+Choose the simplest mechanism that protects the concurrency invariant. Use a transaction or `lockForUpdate()` for short database-only work when enough and
+supported by the database engine; use `Cache::lock()` when coordination must extend outside the database transaction. A lock alone does not make later retries
+idempotent.
 
 **Correct pattern:**
 
@@ -20,10 +20,13 @@ Cache::lock("resource.{$this->id}.action", ttl: 10)->block(5, function (): void 
 });
 ```
 
-**Do not use:**
+**For database-only work, a row lock may be enough if the database engine supports it:**
 
 ```php
-Model::where('id', $this->id)->lockForUpdate()->first(); // ❌ prefer Cache::lock
+DB::transaction(function (): void {
+    $model = Model::where('id', $this->id)->lockForUpdate()->first();
+    // Check and update state within the transaction.
+});
 ```
 
 **Common lock key conventions used in this codebase:**

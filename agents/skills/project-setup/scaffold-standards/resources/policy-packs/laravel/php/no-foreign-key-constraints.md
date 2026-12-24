@@ -10,7 +10,7 @@ events, and audit trails never see the deletion. Defining the relationship in El
 
 - No `->constrained()`, `->foreign(...)`, or raw `FOREIGN KEY` SQL in any migration.
 - Within a module, declare model relationships and enforce referenced-record existence and deletion behavior in the owning application code. A relationship
-  declaration alone does not enforce either. Across modules, store the published identifier and use the owning module's service; never import its model.
+  declaration alone does not enforce either. Across modules, use the owning operation when it protects a real invariant or established boundary.
 - Index the referencing column explicitly — dropping the constraint must not drop the index that made the join fast.
 - Deletion cascades are expressed as model events or an explicit service call, never as `onDelete('cascade')`.
 

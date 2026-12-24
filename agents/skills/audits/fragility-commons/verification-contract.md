@@ -6,9 +6,8 @@ eligible for remediation.
 
 The verification confirms:
 
-- Each remediated finding has its required behavior and focused test coverage.
-- Simplified flows still handle every proved error path.
-- No eligible proved fragility finding remains in changed code or directly affected callers and callees.
+- Each material remediated finding has its required behavior and proportionate verification.
+- Simplified flows handle material, likely failure paths; reasonable residual risks are recorded.
 
-When verification finds a problem, remediate every accepted finding in the current work. Add or update focused failure-path tests, run the affected scoped test
-suite, and repeat verification until no eligible proved finding remains. If remediation requires a user decision, stop and ask that decision directly.
+When verification finds a material problem, make the smallest in-scope fix and run checks proportional to the risk. If remediation requires a user decision,
+stop and ask that decision directly.

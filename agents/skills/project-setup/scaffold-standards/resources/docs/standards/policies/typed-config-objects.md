@@ -3,7 +3,7 @@
 A typed configuration object reads each configuration value **once at construction** and assigns it to a **typed property**. Consumers read the property. It
 does not expose a getter method that wraps a settings lookup per read.
 
-This is the shape [Configuration Access](./configuration-access.md) requires; it is a separate policy so plan review and code review can flag the specific
+When a typed configuration object is useful, this is its preferred shape. This policy lets plan review and code review flag the specific
 anti-pattern of a configuration class that is a bag of one-line getters. The point of a typed configuration object is to state the configuration contract **as
 data** — a flat list of typed properties that reads like the schema it represents. A wall of `fooHost(): string { return settings("..."); }` methods re-reads
 the container on every call, forces every call site to add parentheses, and hides the actual shape behind boilerplate. Properties make the contract the property

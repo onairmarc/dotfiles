@@ -1,6 +1,6 @@
 # Typed configuration in Laravel Go
 
-Load configuration into typed fields at application setup and read those fields rather than wrapping configuration lookups in getters.
+Use the framework's configuration API for simple local settings. Load related settings into typed fields when a shared contract or multiple consumers justify it.
 
 Laravel Go exposes framework settings as a typed `config.Config`; application-specific settings belong with the services that use them. A typed field makes the
 contract visible and avoids repeated environment reads and string-keyed access throughout the application.
@@ -8,7 +8,7 @@ contract visible and avoids repeated environment reads and string-keyed access t
 **Rules:**
 
 - Read environment values when configuring the framework or constructing the service that owns them, using the installed version's typed environment accessors.
-- Store application settings in typed fields assigned during construction. Consumers read those fields; do not add methods that only forward a settings lookup.
+- When typed fields are useful, assign them during construction. Do not add methods that only forward a settings lookup.
 - A method is appropriate when it computes or derives a value rather than only reading a field.
 - Obtain framework configuration and application services through the context or the configuration passed to startup hooks. Treat shared configuration as
   read-only after application construction.

@@ -12,8 +12,7 @@ When the second implementation actually arrives, the abstraction is easy to extr
 - Do not introduce an interface with a single implementation unless mocking it is the explicit goal.
 - Do not introduce a configuration flag for behavior that has only one production value.
 - Do not introduce a fallback, compatibility shim, or default branch for cases that cannot occur.
-- Do not add an abstraction for a single caller. Wait for the pattern to repeat before extracting it.
-  {{GEN:if `module-isolation.md` was written, append to this bullet: "**Exception:** a cross-module service method is required from the first caller — see [Module Isolation](./module-isolation.md). That abstraction is a boundary, not speculation." Omit the exception entirely if that policy was not written.}}
+- Add an abstraction only when it protects a real boundary or makes the code clearer; do not extract solely for a hypothetical future caller.
 - Delete dead code rather than commenting it out. Version control remembers.
 - A bug fix does not need surrounding refactor or cleanup; keep the diff scoped to what was asked.
 

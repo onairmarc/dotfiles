@@ -1,8 +1,7 @@
 # Typed Config Classes
 
-A Laravel config file under `config/` exists for exactly one purpose: to load environment variables into the framework. It is not the application's
-configuration surface. **Class-based configs are what the application actually uses** — a typed config class loads each value into a **public typed property in
-the constructor**, and application code reads that property. Never scattered `config('...')` calls, and never a method that wraps a framework config accessor.
+A Laravel config file under `config/` loads environment variables into the framework. Application code may read a setting through the framework API directly;
+use a typed config class when a shared contract or multiple consumers justify it.
 
 `env()` outside the config directory returns `null` the moment configuration is cached, which is exactly how it behaves in production and never locally — so
 `config/*.php` is the only place `env()` may appear, and its whole job is that hand-off. Scattered `config('some.key')` calls give no type safety, no
@@ -15,8 +14,7 @@ class's real work, so a constructor is expected here, unlike a DTO.
 - `env(...)` may be called only inside files under `config/`. Application code, modules, and tests never call it.
 - Files under `config/` do nothing but map environment variables to keys. No logic, no derived values, no service resolution — just `env('VAR', $default)` with a
   sensible default, which is what runs when the variable is unset.
-- Application code reads configuration through a typed config class; each value is a **public typed property** assigned in the constructor from a single
-  `Config::string|integer|boolean|array(...)` read.
+- Application code may read configuration directly. When a typed config class is useful, assign its typed properties from framework config reads.
 - No method that only wraps a framework config accessor — `config(...)`, `Config::get(...)`, `Config::string(...)`, or any facade/helper equivalent. Consumers
   read `$config->initialSyncDays`, never `$config->initialSyncDays()`.
 - A method is justified only when its body does real work beyond a config read — deriving from multiple keys, formatting, a computed default.

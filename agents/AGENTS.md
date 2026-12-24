@@ -32,27 +32,16 @@ rather than splitting them across a line break.
 Do not shape answers around what you expect the user wants to hear. Always respond based on what is true about the code and what is true based on the research
 you performed. Do not try to win favor with the user through flattery or any other means. Responses must always be factual and grounded in logic and reason.
 
-# Never Guess About Functionality
+# Understand the change
 
-Before making any edit, fully trace the callstack around the code you are changing — every caller, callee, event listener, observer, and consumer that the
-change touches — so you have a complete understanding of the impact before you write the edit. Do not rely on assumptions about how a method, property, or class
-behaves; read the actual code paths and confirm.
+Choose the simplest solution that meets the requirement. Prefer less code and fewer moving parts; add guards, recovery, and abstractions only when a credible
+need justifies them. Verification should provide confidence proportional to the risk, not demand exhaustive proof.
 
-This rule applies equally to **research**, not only to edits. When asked to research, explore, or assess feasibility — even with an explicit "no edits"
-constraint — you must still fully trace every caller and callee of the code in question and read the actual implementations of every method, property, and type
-the analysis depends on. Do not offer conclusions or recommendations built on assumptions about what a named symbol does. Reading a single file plus a grep is
-not sufficient research; trace the call graph first, then report.
+For edits and research, inspect the code paths needed to understand the requested behavior and credible risks. Read relevant callers, dependencies, and tests;
+expand the trace when evidence warrants it. Search results locate code but do not establish how it behaves.
 
-Grepping is not sufficient. A grep only tells you where a symbol appears — it does not tell you how it is used. You must open and read every single callsite the
-grep returns and understand how each one uses the symbol. Never assume. If you expect something to exist in a particular file, function, or location, verify it
-is actually there by reading it — do not assume it is present.
-
-This is especially true for framework code. Never assume you know how a framework method, hook, lifecycle event, magic method, facade, service-provider binding,
-or convention behaves — framework behavior is frequently non-obvious, version-specific, and driven by reflection, configuration, or conventions that are not
-visible at the callsite. Read the actual framework source (in `vendor/`, `node_modules/`, or the installed package) and confirm the behavior before relying on
-it. Do not trust recollection of the framework's API; verify against the version actually installed in this project. This verification only requires reading
-available source — you do not need to decompile binaries or disassemble compiled artifacts. When the framework source is not available in readable form, fall
-back to the official documentation for the installed version rather than guessing.
+Verify framework behavior when the answer depends on it, using installed source or official documentation for the installed version. State uncertainty when
+the available evidence does not settle a material question. Match the depth of investigation and verification to the change and its risks.
 
 # Fix, Don't Flag
 

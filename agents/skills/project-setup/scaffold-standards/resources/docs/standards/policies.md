@@ -50,14 +50,14 @@ the read-side diagnostic playbook.
 | [Canonical methods](./policies/canonical-methods.md)                       | One owner per domain and one operation per task; preserve required redundancy and failover.           | BLOCK    |
 | [Forwarding and compatibility](./policies/forwarding-and-compatibility.md) | Prefer direct calls; keep entry points that own behavior, boundaries, or supported contracts.         | WARN     |
 | [No Magic Values](./policies/no-magic-values.md)                           | Domain values (status, type, role, channel) live in an enum or named constant, never inline.          | WARN     |
-| [Strong Typing](./policies/strong-typing.md)                               | Explicit declared types everywhere; no loosely-keyed maps as a data-transfer shape.                   | BLOCK    |
+| [Strong Typing](./policies/strong-typing.md)                               | Use clear types and simple data shapes; add named types when useful.                                  | BLOCK    |
 
 ## Data, configuration, and transfer shapes
 
 | Policy                                                       | Summary                                                                                      | Severity |
 |--------------------------------------------------------------|----------------------------------------------------------------------------------------------|----------|
-| [Data Transfer Objects](./policies/data-transfer-objects.md) | Typed transfer shapes at serialization boundaries; declarative field lists.                  | WARN     |
-| [Configuration Access](./policies/configuration-access.md)   | Environment variables are read only at the configuration layer; app code reads typed config. | BLOCK    |
+| [Data Transfer Objects](./policies/data-transfer-objects.md) | Use dedicated transfer types when contracts or reuse justify them.                           | WARN     |
+| [Configuration Access](./policies/configuration-access.md)   | Read environment variables at the configuration layer; use simple configuration access.    | BLOCK    |
 | [Typed Config Objects](./policies/typed-config-objects.md)   | Config objects load values into typed properties once, not per-read getters.                 | BLOCK    |
 
 ## Logging, errors, and validation
@@ -65,7 +65,7 @@ the read-side diagnostic playbook.
 | Policy                                                 | Summary                                                                                               | Severity |
 |--------------------------------------------------------|-------------------------------------------------------------------------------------------------------|----------|
 | [Structured Logging](./policies/structured-logging.md) | Static message template plus typed context; no stdout debug output in committed code.                 | BLOCK    |
-| [Error Handling](./policies/error-handling.md)         | Errors are for exceptional cases; catch narrowly, never swallow; expected outcomes are return values. | BLOCK    |
+| [Error Handling](./policies/error-handling.md)         | Catch narrowly, report consequential failures, and use explicit fallbacks for harmless conditions.    | BLOCK    |
 | [Input Validation](./policies/input-validation.md)     | Validate once at the boundary; internal callees assume validated input.                               | WARN     |
 
 ## Concurrency and background work
@@ -78,7 +78,7 @@ the read-side diagnostic playbook.
 
 | Policy                                                         | Summary                                                                                                                                                      | Severity |
 |----------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|
-| [Testing](./policies/testing.md)                               | Every behavioral change ships {{TEST_FRAMEWORK}} coverage; prefer data-driven tests for one contract with multiple inputs.                                   | BLOCK    |
+| [Testing](./policies/testing.md)                               | Choose verification proportional to the change and its risks.                                                                                                | BLOCK    |
 | [Test suite performance](./policies/test-suite-performance.md) | Avoid repeated expensive setup; use the lightest harness that exercises the behavior under test.                                                             | BLOCK    |
 | [Test Data Factories](./policies/test-data-factories.md)       | Test data comes from the shared factory/builder surface, not bespoke per-file helpers.                                                                       | BLOCK    |
 | [Test Helper Classes](./policies/test-helper-classes.md)       | Shared test logic lives on named helper types, never as file-level globals.                                                                                  | BLOCK    |

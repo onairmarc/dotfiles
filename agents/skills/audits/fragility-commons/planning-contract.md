@@ -7,9 +7,8 @@ implementation begins:
 - The target simplified representation or flow when simplification is selected.
 - The exact error boundary, recovery behavior, cleanup, logging, and caller or user-visible result.
 - How partial work is prevented, rolled back, retained, or made retryable.
-- Focused tests that reproduce the proved failure path and assert the required behavior.
+- Proportionate checks, including a focused failure-path test when it adds value.
 
-Analyze the proposed target flow for fragility during planning. State every proved error path the new flow can receive and how it is handled. Do not defer this
-analysis to the implementation agent.
+Analyze material, likely failure paths in the proposed flow. Describe the required handling and any reasonable residual risk.
 
-The plan maps each remediation slice and acceptance criterion to the finding IDs it resolves. A slice is not complete until its failure-path tests pass.
+The plan maps each remediation slice and acceptance criterion to the finding IDs it resolves and names proportionate checks.

@@ -70,7 +70,7 @@ pass finds a real omission within the change set, add an explicit subsystem row 
 
 For each accepted recommendation, in priority order:
 
-1. Trace the full callstack — every caller, callee, event listener, observer, and consumer the change touches — before writing any edit.
+1. Trace the paths needed to understand the proposed edit and its credible risks before editing. Expand the trace when evidence warrants it.
 2. Implement the simplification. Edit only the minimum set of files required. Do not introduce unrelated changes.
 3. Run the test suite scoped to the module (s) containing the changed files — never the whole-repo suite — plus static analysis, after each fix. When the change
    spans several modules, run each touched module's suite separately. If tests fail, fix the root cause — do not disable tests or suppress warnings.

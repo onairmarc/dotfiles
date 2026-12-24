@@ -1,21 +1,19 @@
 # Background Jobs
 
-Every unit of background work is idempotent and safe to retry, declares its retry policy explicitly, and inherits its ambient context rather than
-re-establishing it.
+Assess the consequences of retrying background work. Make consequential effects replay-safe and override retry defaults when those defaults are unsuitable.
 
 Worker crashes, deploys, and network blips will replay a job. A job that double-charges a card, double-sends an email, or double-applies a ledger entry on retry
-is a defect, not bad luck. An explicit retry policy makes the failure behavior a decision rather than whatever the framework's default happens to be this
-version. Ambient context — the tenant, the account, the request correlation id — is propagated by the dispatch machinery; re-establishing it inside the handler
+is a defect, not bad luck. Review retry defaults for consequential work. Ambient context — the tenant, the account, the request correlation id — is propagated
+by the dispatch machinery; re-establishing it inside the handler
 is both redundant and dangerous, because a recycled worker can pin the wrong value.
 
 **Rules:**
 
-- A retry after a successful effect must not repeat it, even if the worker crashed before acknowledging the job. Use an atomic state transition or an operation
-  the recipient can safely replay. A [concurrency guard](./concurrency-guards.md) prevents overlap; it cannot deduplicate a later attempt.
-- Retry count, backoff, and timeout behavior are declared explicitly on every job rather than inherited from a framework default.
+- Prevent harmful repeated effects after a worker fails to acknowledge success. Use a replay-safe operation or deduplication when needed; a lock alone does not
+  deduplicate a later attempt.
+- Use framework retry and timeout defaults when suitable; override them when the job's needs warrant it.
 - Keep inherited context for work in the dispatching scope. When a job crosses scopes, set the correct context for each iteration and restore it afterward.
-- Jobs take typed transfer objects or primitive scalars as their payload — never a live, serialized domain object whose state will be stale on retry. See
-  [Data Transfer Objects](./data-transfer-objects.md).
+- Choose job payloads based on the state and serialization semantics the work needs. See [Data Transfer Objects](./data-transfer-objects.md).
 - Let failures propagate so the retry machinery engages; do not catch-and-swallow to force a false success. See [Error Handling](./error-handling.md).
 - Avoid routine job-start and job-completion logs. Report actionable failures once per [Error Handling](./error-handling.md); log business events where they
   occur.

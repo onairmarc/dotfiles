@@ -13,7 +13,7 @@ complexity that a comparably safe deletion-first design can remove.
 3. State whether that minimum change adds, removes, or keeps complexity the same. Count concepts, state, ownership boundaries, dependencies, configuration, and
    control-flow paths, rather than lines alone.
 4. Independently apply [`deletion-first.md`](deletion-first.md). Use its option instead of the additive or complexity-neutral minimum change only when it achieves
-   the same outcome, leaves all other system behavior unchanged, and does not materially expand touched call paths, migration work, validation scope, or regression
+   the same outcome, preserves the behavior at risk, and does not materially expand touched call paths, migration work, validation scope, or regression
    risk.
 5. Otherwise, use the minimum safe change. Do not widen the change merely to reduce code, and do not preserve complexity solely because the smallest diff is
    easier.
@@ -23,8 +23,7 @@ complexity that a comparably safe deletion-first design can remove.
 
 ## Evidence and outcomes
 
-For each evaluation, record the required outcome, the minimum safe change, its complexity effect, the deletion-first alternative, and proof that all other
-system behavior remains unchanged. Explain why the chosen option is safer and simpler. Include exact file and line references, affected callers and interfaces,
-migration and regression risks, and validation.
+For each evaluation, record the required outcome, the minimum safe change, its complexity effect, the deletion-first alternative, and the behavior at risk.
+Explain the choice and cite relevant code, risks, and checks. Match verification to the change; do not claim untested behavior is proven unchanged.
 
 Record an explicit skip when no change is needed or the current design is already the smallest clear design for the required outcome.

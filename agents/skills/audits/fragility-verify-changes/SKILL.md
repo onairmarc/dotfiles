@@ -19,10 +19,9 @@ change meets the relevance gate.
    lens in `audit-commons/workflow-lenses.md` once per scoped subsystem, focusing on eligible failure paths.
 3. Check coverage, registrations, duplicate chains, proof, and omissions within the established scope. Confirm previously remediated findings and their focused
    tests.
-4. For every accepted finding, make the smallest correct remediation and focused test changes in this execution. Run the affected scoped tests, then repeat
-   verification until no eligible proved finding remains. Do not create or request another plan or invoke a planning workflow.
+4. For material accepted findings, make the smallest in-scope remediation and run proportionate checks. Record reasonable residual risks. Do not create or
+   request another plan or invoke a planning workflow.
 5. If remediation needs a user decision, stop and ask that decision directly. Report reviewed boundaries, findings, skips, fixes, tests, and any incomplete
    verification.
 
-Complete only when each scoped subsystem has a validated finding or explicit skip, all accepted findings are remediated and tested, and re-verification is
-clean.
+Complete when each scoped subsystem has a validated finding or explicit skip, material findings are addressed, and checks and residual risks are reported.
