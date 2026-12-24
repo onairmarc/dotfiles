@@ -1,5 +1,6 @@
-import {readdirSync, readFileSync} from "node:fs";
+import {readFileSync} from "node:fs";
 import {dirname, join} from "node:path";
+import {runLegacy} from "./legacy.ts";
 
 type Node = { file: string; parents: string[]; children: string[] };
 
@@ -173,6 +174,15 @@ const format = read(join(planning, "planning-commons/plan-format.md"));
 const names = ["Delivery constraints", "Parallel execution", "Plan-file deletion"];
 const required = ["Dependencies", "Context", ...names, "Steps", "Acceptance Criteria"];
 
+function dependencies(file: string, value: string) {
+    const match = /^\*\*Blocked by:\*\* (.+)\n+\*\*Blocks:\*\* (.+)$/.exec(value);
+    if (!match) {
+        throw Error(`${file}: malformed dependencies`);
+    }
+    const list = (text: string) => text === "none" ? [] : text.split(",").map(item => item.trim());
+    return {parents: list(match[1]), children: list(match[2])};
+}
+
 export function assignment(path: string, text: string, guardrails: string[], evidence: string, progress?: Progress) {
     const checklist = sections(text).get("Execution checklist") ?? "";
     const length = checklistLength(checklist);
@@ -279,14 +289,7 @@ export function check(plans: Record<string, string>, runner: string, done: strin
             checklistLength(parts.get("Execution checklist") ?? "");
         }
 
-        const dependencies = parts.get("Dependencies")!;
-        const match = /^\*\*Blocked by:\*\* (.+)\n+\*\*Blocks:\*\* (.+)$/.exec(dependencies);
-        if (!match) {
-            throw Error(`${file}: malformed dependencies`);
-        }
-
-        const list = (s: string) => s === "none" ? [] : s.split(",").map(value => value.trim());
-        return {file, parents: list(match[1]), children: list(match[2])};
+        return {file, ...dependencies(file, parts.get("Dependencies")!)};
     });
 
     if (done.length) {
@@ -296,29 +299,19 @@ export function check(plans: Record<string, string>, runner: string, done: strin
     return order(nodes, done);
 }
 
+export function inspect(plans: Record<string, string>, runner: string, done: string[] = [], groundwork?: string, legacy = false) {
+    const sequence = check(plans, runner, done, groundwork, legacy);
+    const inventory = Object.keys(plans).sort().map(file => {
+        const text = plans[file];
+        const {parents, children} = dependencies(file, sections(text).get("Dependencies")!);
+        return {
+            file, sequence: Number(file.slice(0, 2)), title: text.split("\n")[0].slice(2).trim(),
+            blockedBy: parents, blocks: children,
+        };
+    });
+    return {inventory, done, order: sequence};
+}
+
 if (import.meta.main) {
-    const [action, input, ...args] = Bun.argv.slice(2);
-    if (action === "split") {
-        console.log(JSON.stringify(split(JSON.parse(input)), null, 2));
-    } else if (action === "outline") {
-        console.log(JSON.stringify(outline(read(input))));
-    } else if (action === "blocks") {
-        console.log(blocks(input).join("\n\n---\n\n"));
-    } else if (action === "check") {
-        const [runner, options = "{}"] = args;
-        const {done, groundwork, legacy} = JSON.parse(options);
-        const files = readdirSync(input).filter(f => f.endsWith(".md") && !["plan.md", ".agent-instructions.md"].includes(f));
-        console.log(check(Object.fromEntries(files.map(f => [f, read(join(input, f))])), runner, done, groundwork, legacy));
-    } else if (action === "assignment") {
-        const [evidence, json = "{}"] = args;
-        const {guardrails = [], progress} = JSON.parse(json);
-
-        if (!/^\d\d-.*\.md$/.test(input.split(/[/\\]/).pop()!) || !evidence) {
-            throw Error("Supply a sub-plan and evidence");
-        }
-
-        console.log(assignment(input, read(input), guardrails, evidence, progress));
-    } else {
-        throw Error("Expected split, blocks, check, or assignment");
-    }
+    runLegacy("plans", Bun.argv.slice(2));
 }

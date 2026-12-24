@@ -87,7 +87,7 @@ whose name starts with one of the given prefixes, record:
 - Package name
 - The constraint (s) on `framework-package` (or any matching wildcard if a wildcard prefix like `illuminate/*` is given)
 
-For a Composer lockfile, `bun "$(cd -P <skill-dir> && pwd -P)/../../../sdk/dependencies.ts" --composer-graph '<lockfile>'` can build the package `require`
+For a Composer lockfile, `ai dependencies composer-graph '<lockfile>'` can build the package `require`
 graph, including development
 packages. Keep the lockfile's constraints for classification. If Bun is unavailable or the helper rejects the input, build the graph from the lockfile manually
 and resolve malformed or duplicate package records before proceeding. Do not infer framework version compatibility from the graph.
@@ -153,7 +153,7 @@ Use Step 1's graph. If the lockfile changed or freshness is uncertain, rebuild i
 tracked package, follow every branch through untracked packages to the first tracked dependencies. Track visited nodes, report cycles, and exclude redundant
 transitive links. In manual mode use the proposed package set.
 
-Use `bun "$(cd -P <skill-dir> && pwd -P)/../../../sdk/dependencies.ts" '{"a":["bridge"],"bridge":["b"],"b":[]}' a b` with the actual reachable graph
+Use `ai dependencies analyze '{"a":["bridge"],"bridge":["b"],"b":[]}' a b` with the actual reachable graph
 from Step 1 and tracked names.
 It returns tiers and `[blocker, blocked]` pairs. If Bun is unavailable or the graph exceeds argument limits, use the same traversal above. Resolve cycles
 and missing tracked packages before proposing links.

@@ -280,7 +280,7 @@ shape (statement, rationale, rules, example, severity) and give it an index row.
 **Project-specific standards.** Fill `technology-stack.md` from the manifests and lockfiles, then make version-bearing docs link to it rather than restating a
 version. Write `decisions/README.md` without an ADR until the project has a significant accepted decision; do not invent one during scaffolding.
 
-Render selected templates with `bun "$(cd -P <skill-dir> && pwd -P)/../../../sdk/scaffold.ts" render '<template>' '<JSON>'`.
+Render selected templates with `ai scaffold render '<template>' '<JSON>'`.
 Supply `{"values":{"PROJECT_NAME":"Example"},"generated":[]}`
 with all actual simple values and one approved replacement per `GEN` token in order (empty string for intentional omissions). Pass only nonsensitive data,
 quoted as literal arguments. The helper prints proposed text. Review, apply conditional omissions and collision decisions, then use approved file tools.
@@ -346,7 +346,7 @@ modules in the root `README.md` Architecture section. Every `{{ROOT_RELATIVE}}/A
 
 ## Review-Lens Phase
 
-Run `bun "$(cd -P <skill-dir> && pwd -P)/../../../sdk/scaffold.ts" check '<root>' '<JSON>'` on the generated surface each round. Supply the confirmed
+Run `ai scaffold check '<root>' '<JSON>'` on the generated surface each round. Supply the confirmed
 selection, with paths relative to root:
 
 ```json

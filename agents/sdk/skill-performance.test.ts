@@ -1,16 +1,17 @@
 import {afterEach, expect, test} from "bun:test";
-import {mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync} from "node:fs";
+import {chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {dirname, join} from "node:path";
-import {assignment, blocks, check, outline, split} from "../../agents/sdk/plans.ts";
-import {inventory} from "../../agents/sdk/inventory.ts";
-import {render, validate} from "../../agents/sdk/scaffold.ts";
-import {analyze, composerGraph} from "../../agents/sdk/dependencies.ts";
-import {discover} from "../../agents/sdk/discovery.ts";
-import {matchTests} from "../../agents/sdk/test-inventory.ts";
-import * as sdk from "../../agents/sdk/index.ts";
+import {assignment, blocks, check, inspect, outline, split} from "./plans.ts";
+import {preflight} from "./plan-execution.ts";
+import {inventory} from "./inventory.ts";
+import {render, validate} from "./scaffold.ts";
+import {analyze, composerGraph} from "./dependencies.ts";
+import {discover} from "./discovery.ts";
+import {matchTests} from "./test-inventory.ts";
+import * as sdk from "./index.ts";
 
-const root = join(import.meta.dir, "../../agents/skills");
+const root = join(import.meta.dir, "../skills");
 
 test("dependency tiers preserve bridges, remove redundant links, and reject cycles", () => {
     const graph = {a: ["b", "c"], b: ["bridge"], bridge: ["other", "c"], other: ["bridge"], c: []};
@@ -48,7 +49,9 @@ function fixture() {
     return dir;
 }
 afterEach(() => {
-    for (const dir of dirs.splice(0)) rmSync(dir, {recursive: true, force: true});
+    for (const dir of dirs.splice(0)) {
+        rmSync(dir, {recursive: true, force: true});
+    }
 });
 
 test("inventory follows directory links once and validates metadata", () => {
@@ -102,6 +105,13 @@ test("SDK commands work through an installed skill link from another directory",
     expect(JSON.parse(run("dependencies.ts", '{"a":[]} ', "a"))).toEqual({tiers: [["a"]], blockers: []});
     expect(JSON.parse(run("test-inventory.ts", '{"candidates":[],"existing":[],"changed":[]}'))).toEqual([]);
     expect(run("plans.ts", "blocks", "bun test")).toContain("## Delivery constraints");
+    expect(JSON.parse(run("cli.ts", "inventory", root)).length).toBe(skills.length);
+    expect(JSON.parse(run("cli.ts", "discovery", root)).length).toBe(skills.length);
+    expect(run("cli.ts", "scaffold", "render", template, '{"values":{"NAME":"world"},"generated":[]}')).toBe("Hello world");
+    expect(JSON.parse(run("cli.ts", "dependencies", "analyze", '{"a":[]}', "a"))).toEqual({tiers: [["a"]], blockers: []});
+    expect(JSON.parse(run("cli.ts", "test-inventory", '{"candidates":[],"existing":[],"changed":[]}'))).toEqual([]);
+    expect(run("cli.ts", "plans", "blocks", "bun test")).toContain("## Delivery constraints");
+    expect(run("cli.ts", "plans", "--help")).toContain("preflight");
     expect(sdk.plans.outline("## First")).toEqual([{heading: "First", line: 1}]);
     const invalid = Bun.spawnSync([
         "bash", "-c", 'SDK="$(cd -P "$1" && pwd -P)/../../../sdk"; exec bun "$SDK/dependencies.ts" "$2" "$3"',
@@ -131,7 +141,9 @@ for (const [name, boundaries] of Object.entries(routes)) {
         }
         const ranges = [...router.matchAll(/(\d+)–(\d+|end)/g)].map(([, a, b]) => [Number(a), b === "end" ? lines.length : Number(b)]);
         const uncovered = lines.flatMap((line, i) => {
-            if (i < 5 || !line.trim() || line === "---" || (name === "livewire-upgrade-analysis" && i >= 273 && i < 534)) return [];
+            if (i < 5 || !line.trim() || line === "---" || (name === "livewire-upgrade-analysis" && i >= 273 && i < 534)) {
+                return [];
+            }
             return ranges.some(([start, end]) => start <= i + 1 && i + 1 <= end) ? [] : [i + 1];
         });
         expect(uncovered).toEqual([]);
@@ -164,13 +176,80 @@ test("split, validate, resume and assemble a full assignment without executing i
     const partial = assignment("dir/02-second.md", plans["02-second.md"], [], "changed", {
         mode: "partial", status: ["verified complete", "unverified"], completed: "done items", remaining: "open items",
     });
-    for (const value of ["done items", "open items", "[unverified]", "dir/.agent-instructions.md"]) expect(partial).toContain(value);
+    for (const value of ["done items", "open items", "[unverified]", "dir/.agent-instructions.md"]) {
+        expect(partial).toContain(value);
+    }
     const retry = assignment("dir/02-second.md", plans["02-second.md"], [], "changed", {
         mode: "retry", status: ["incomplete", "unverified"], failure: "failed $&", diagnosis: "repeat step",
     });
-    for (const value of ["failed $&", "repeat step", "[incomplete]"]) expect(retry).toContain(value);
+    for (const value of ["failed $&", "repeat step", "[incomplete]"]) {
+        expect(retry).toContain(value);
+    }
     expect(() => assignment("old.md", plans["02-second.md"], [], "changed", {mode: "retry", status: []})).toThrow("Missing status");
     expect(() => assignment("old.md", content, [], "none")).toThrow("legacy");
+});
+
+test("plan inspection returns validated inventory and preserves completed dependencies", () => {
+    const result = inspect(plans, runner, ["02-second.md"]);
+    expect(result.order).toEqual(["01-first.md", "03-third.md"]);
+    expect(result.done).toEqual(["02-second.md"]);
+    expect(result.inventory[0]).toEqual({
+        file: "01-first.md", sequence: 1, title: "01-first.md", blockedBy: ["02-second.md"], blocks: [],
+    });
+    expect(() => inspect(plans, runner, ["unknown.md"])).toThrow("Unknown");
+});
+
+test("execution preflight detects branch, detached HEAD, ambiguous main and Qlty prerequisites", () => {
+    const dir = fixture();
+    const git = (...args: string[]) => {
+        const result = Bun.spawnSync(["git", "-C", dir, ...args]);
+        expect(result.exitCode).toBe(0);
+    };
+    git("init", "-b", "main");
+    git("-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "--allow-empty", "-m", "initial");
+    const bin = join(dir, "bin");
+    mkdirSync(bin);
+    let result = preflight(dir, bin);
+    expect(result.branch).toMatchObject({name: "main", main: "main", action: "create_branch"});
+    expect(result.qlty).toEqual({cliAvailable: false, configPresent: false, qualified: false, baseline: "not_run"});
+    writeFileSync(join(bin, "qlty"), "#!/bin/sh\nexit 0\n");
+    chmodSync(join(bin, "qlty"), 0o755);
+    expect(preflight(dir, bin).qlty).toMatchObject({cliAvailable: true, configPresent: false, qualified: false});
+    mkdirSync(join(dir, ".qlty"));
+    writeFileSync(join(dir, ".qlty", "qlty.toml"), "");
+    expect(preflight(dir, "").qlty).toMatchObject({cliAvailable: false, configPresent: true, qualified: false});
+    expect(preflight(dir, "bin").qlty?.qualified).toBe(true);
+    git("checkout", "-b", "feature");
+    result = preflight(dir, bin);
+    expect(result.branch).toMatchObject({name: "feature", main: "main", action: "continue"});
+    expect(result.qlty?.qualified).toBe(true);
+    git("branch", "master");
+    expect(preflight(dir, bin).branch).toMatchObject({main: null, action: "stop"});
+    const ambiguous = Bun.spawnSync(["bun", join(import.meta.dir, "cli.ts"), "plans", "preflight", dir]);
+    expect(ambiguous.exitCode).toBe(1);
+    expect(JSON.parse(ambiguous.stdout.toString())).toMatchObject({branch: {main: null, action: "stop"}});
+    git("symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/main");
+    expect(preflight(dir, bin).branch).toMatchObject({main: "main", mainSource: "origin/HEAD", action: "continue"});
+    git("checkout", "--detach");
+    expect(preflight(dir, bin).branch).toMatchObject({detached: true, action: "stop"});
+    expect(preflight(join(dir, "missing"), bin).ok).toBe(false);
+});
+
+test("plan inspection CLI returns structured success and failure", () => {
+    const dir = fixture();
+    for (const [file, text] of Object.entries(plans)) {
+        writeFileSync(join(dir, file), text);
+    }
+    writeFileSync(join(dir, "plan.md"), "must not be read");
+    writeFileSync(join(dir, ".agent-instructions.md"), "must not be read");
+    const run = () => Bun.spawnSync(["bun", join(import.meta.dir, "cli.ts"), "plans", "inspect", dir, runner, "{}"]);
+    const valid = run();
+    expect(valid.exitCode).toBe(0);
+    expect(JSON.parse(valid.stdout.toString())).toMatchObject({ok: true, order: ["02-second.md", "01-first.md", "03-third.md"]});
+    writeFileSync(join(dir, "04-invalid.md"), "invalid");
+    const invalid = run();
+    expect(invalid.exitCode).not.toBe(0);
+    expect(JSON.parse(invalid.stdout.toString())).toMatchObject({ok: false, error: expect.stringContaining("Invalid")});
 });
 
 test("require ordered checklists for new splits and preserve exact block spacing", () => {
@@ -187,7 +266,7 @@ test("reject cycles, missing blockers, duplicate edges, incomplete plans and cha
     expect(() => split([{slug: "one", blockedBy: ["one"]}])).toThrow("cycle");
     expect(() => split([slices[0]])).toThrow("Unknown dependency");
     expect(() => split([...slices, {slug: "more", blockedBy: ["first", "first"]}])).toThrow("Duplicate edge");
-    for (const [from, to] of [["02-second.md", "none"], ["## Documentation", "## Other"], ["bun test", "other"], ["Never run different", "Run different"]]) {
+    for (const [from, to] of [["02-second.md", "none"], ["## Documentation", "## Other"], ["observable.", "unobservable."], ["Never run different", "Run different"]]) {
         const broken = plans["01-first.md"].replace(from, to);
         expect(broken).not.toBe(plans["01-first.md"]);
         expect(() => check({...plans, "01-first.md": broken}, runner)).toThrow();
@@ -213,7 +292,9 @@ test("scaffold verification checks the selected policies, modules and links", ()
     const policies = Object.fromEntries(files.map(file => [file, "BLOCK" as const]));
     const selection = {docs: "docs", planning: "plans", policies, mandatory: [], modules: [], replacements: {}};
     const rows = files.map(f => `| [policy](./policies/${f}) | BLOCK |`).join("\n");
-    for (const file of files) put(`docs/policies/${file}`, "> Severity for plan review: **BLOCK**.");
+    for (const file of files) {
+        put(`docs/policies/${file}`, "> Severity for plan review: **BLOCK**.");
+    }
     const index = `## Mandatory policies (always read)\n${rows}\n## Policies\n${rows}`;
     put("docs/policies.md", index);
     expect(validate(dir, selection)).toEqual([]);

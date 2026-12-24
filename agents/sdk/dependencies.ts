@@ -1,4 +1,4 @@
-import {readFileSync} from "node:fs";
+import {runLegacy} from "./legacy.ts";
 
 export function analyze(graph: Record<string, string[]>, tracked: string[]) {
     const pending = new Set(tracked);
@@ -88,14 +88,5 @@ export function composerGraph(lock: unknown) {
 }
 
 if (import.meta.main) {
-    const [graph, ...tracked] = Bun.argv.slice(2);
-    if (graph === "--composer-graph") {
-        if (tracked.length !== 1) {
-            throw Error("Supply one Composer lockfile");
-        }
-
-        console.log(JSON.stringify(composerGraph(JSON.parse(readFileSync(tracked[0], "utf8")))));
-    } else {
-        console.log(JSON.stringify(analyze(JSON.parse(graph), tracked)));
-    }
+    runLegacy("dependencies", Bun.argv.slice(2));
 }

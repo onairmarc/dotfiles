@@ -30,7 +30,7 @@ Verify `$TARGET` exists. If it does not, abort with an error.
 
 ## Directory audit
 
-Run `bun "$(cd -P <token-optimization-skill-dir> && pwd -P)/../../../sdk/discovery.ts" '<directory>'` to inventory skill metadata, files, and candidate
+Run `ai discovery '<directory>'` to inventory skill metadata, files, and candidate
 Markdown links. The helper lists
 candidates, not optimization findings; its link scan is not a complete Markdown or instruction parser. Verify missing links in context, including examples.
 If Bun or the helper is unavailable, enumerate skill directories and their files manually. Resolve inventory failures or report the affected scope as

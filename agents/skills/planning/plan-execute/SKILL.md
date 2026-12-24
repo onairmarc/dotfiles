@@ -90,8 +90,8 @@ Pre-execution: N complete (skipped), M partial, P pending
 
 ## Step 2 — Build the execution order
 
-Run `bun "$(cd -P <planning-commons> && pwd -P)/../../../sdk/plans.ts" check '<dir>' '<real runner>' '{"done":[]}'` using only verified complete filenames
-in `done`. Include the
+Run `ai plans inspect '<dir>' '<real runner>' '{"done":[]}'` using only verified complete filenames
+in `done`. The JSON result contains the validated inventory, dependency fields, completed filenames, and execution order. Include the
 `groundwork` filename in that JSON only for justified groundwork. Set `"legacy":true` only for older splits that predate execution checklists and build
 missing lists manually. Compare with Step 1. Stop on structural errors. If Bun or the helper is unavailable,
 apply the same checks manually. Never pass the master plan to the helper.
@@ -142,13 +142,21 @@ check or resolve a failure that persists.
 ### Preflight — Prepare execution
 
 Before the first coding sub-agent dispatch, complete these steps:
+If an available helper fails, resolve the error or stop; do not treat missing output as a passed check.
 
-1. Run `git rev-parse --abbrev-ref HEAD`. If the current branch is main, create a descriptive branch off main and tell the user its name. Otherwise work on the
-   current branch. Stop if detached. Do not switch branches, merge, or use a worktree after this check.
-2. Discover applicable guardrail skills from the repository's actual stack and planned changes, including UI routes when applicable. Check Qlty prerequisites using
-   the indexed reference; record the baseline when available. Do not install or configure Qlty.
-3. Read [shared agent instructions](resources/agent-instructions.md) and write `$PLAN_DIR/.agent-instructions.md` using its mandatory blocks and conditional
-   guardrails. Confirm the file exists before dispatch.
+1. Run `ai plans preflight '<repository directory>'`. Its JSON reports the repository root, branch,
+   main-branch source, action, and Qlty prerequisites. It uses `origin/HEAD` when available; otherwise it accepts `main` or `master` only when exactly one is a
+   local branch. Stop if detached. If the main branch is ambiguous or unknown, establish it from repository evidence before proceeding. If the current branch is
+   main, create a descriptive branch off main and tell the user its name. Otherwise work on the current branch. Recheck the branch before dispatch. Do not switch
+   branches, merge, or use a worktree after this check. If Bun or the helper is unavailable, perform the same checks manually.
+2. Discover applicable guardrail skills from the repository's actual stack and planned changes, including UI routes when applicable. Use the Qlty prerequisite
+   result, or check the indexed reference manually if the helper is unavailable. When qualified, run `qlty smells --all` from the repository root and retain the
+   baseline and command result; qualification alone is not a successful scan. Do not install or configure Qlty.
+3. Read [shared agent instructions](resources/agent-instructions.md). Prepare JSON with `conventions` (project-wide setup and conventions), `guardrails` (an
+   array of objects with `path`, `trigger`, and `rule`), and `qlty` (the preflight qualification boolean). Run
+   `ai plans instructions '<input-file>'` and write its output to
+   `$PLAN_DIR/.agent-instructions.md`. Use `-` as the input file to supply JSON on stdin. Verify the generated instructions include the applicable rules and
+   conditional Qlty block, and confirm the file exists before dispatch. If Bun or the helper is unavailable, assemble the instructions manually from the template.
 
 ### 3a — Spawn sub-agents
 
@@ -164,8 +172,12 @@ resources so concurrent commands do not interfere. All agents work in the same c
 Give each sub-agent exactly one sub-plan file path. A full assignment ends after that file's acceptance criteria and scoped verification pass; a focused retry
 ends after its assigned checkpoint. Do not ask it to inspect, implement, or continue to another sub-plan, even when the next plan is unblocked.
 
-Record the relevant working-tree state before each dispatch or swarm wave so reported file changes can be compared with it. In a shared working tree, use
-assigned file ownership and each agent's evidence to attribute changes; do not assume every difference came from one agent.
+Before each dispatch or swarm wave, run `ai plans snapshot '<repository directory>'` and retain the
+JSON outside the working tree. Capture a second snapshot after the wave and compare the saved JSON files with
+`ai plans compare-snapshots '<before-file>' '<after-file>'`. Record the comparison in the ledger.
+The snapshot captures staged, unstaged, and untracked paths, including content changes to already-dirty files. It doesn't inspect ignored files or recursively
+snapshot submodule contents; inspect those separately when relevant. A difference doesn't establish which agent made it: use assigned file ownership and each
+agent's evidence. If Bun or the helper is unavailable, record and compare the relevant working-tree state manually.
 
 Each agent prompt must be self-contained. Use the appropriate template based on the sub-plan's status from Step 1b. For whole-sub-plan assignments, derive
 exhaustive, ordered, step-by-step instructions from the assigned sub-plan and include them in the prompt alongside its file path. Cover all applicable
@@ -187,7 +199,7 @@ are missing or incomplete, it must stop and ask the orchestration agent for comp
 
 Use the verified `## Execution checklist` as the ordered steps in the ledger and whole assignments. Complete any gaps from the authoritative sub-plan,
 including for older plans without that section. For whole assignments with a complete checklist, run
-`bun "$(cd -P <planning-commons> && pwd -P)/../../../sdk/plans.ts" assignment '<sub-plan path>' '<current evidence>' '{"guardrails":["path"]}'` with all
+`ai plans assignment '<sub-plan path>' '<current evidence>' '{"guardrails":["path"]}'` with all
 applicable paths. For partial or
 retry assignments add a `progress` object with `mode` (`partial` or `retry`) and a `status` array in checklist order (`verified complete`, `incomplete`,
 or `unverified`). For partial include `completed` and `remaining` text. For retry include `failure`, `diagnosis`, and any `clarification` instructions.
@@ -208,6 +220,11 @@ tree. Evidence from a test run before later relevant edits does not prove the fi
 
 Inspect the returned agent result before spawning the next sub-plan.
 
+Save the raw result outside the working tree and run
+`ai plans parse-result '<result-file>'` (or pass `-` and the raw result on stdin). Use its
+field and issue report to identify format problems and possible test failures. Review the raw result and test evidence against the assigned requirements; a clean
+parse isn't proof of work, passing tests, or acceptance. If Bun or the helper is unavailable, perform these checks manually.
+
 Treat any of the following as an immediate failed attempt:
 
 - Result contains `[Tool result missing due to internal error]`
@@ -227,12 +244,23 @@ another agent that owns the same writable files or shared resources.
 **On success:** record the sub-plan as complete only when all assignments are resolved, integration is complete, and all sub-plan acceptance criteria and
 required verification have current evidence. Then proceed to the next sub-plan.
 
+Keep a chronological `failed`/`passed` attempt array for each sub-plan in the ledger, recording a failed or incomplete attempt as `failed`. Before a retry, pass
+that sub-plan's array as JSON to `ai plans retry-gate '<input-file>'` (or use `-` for stdin). If
+`diagnosisRequired` is true, apply the retry procedure's diagnosis gate before dispatch. This count doesn't choose a retry or establish progress. If the helper is
+unavailable, count consecutive failures manually.
+
 ---
 
 ## Step 4 — Final report
 
 After every sub-plan is done or verified `complete`, perform Step 5 and report implementation and verification outcomes separately, followed by a
 one-line-per-item status list. Do not report execution complete when a sub-plan is incomplete.
+
+Before Step 5, pass JSON containing `inventory` (all discovered filenames) and `records` (a filename-to-status object) to
+`ai plans completion '<input-file>'` (or use `-` for stdin). Use `done` only for work accepted
+under Step 3c and `verified_complete` only for work verified under Step 1b; use `pending`, `partial`, or `failed` otherwise. Proceed to the deletion policy review
+only when `eligibleForPolicyReview` is true. This check doesn't independently verify evidence or authorize deletion. If the helper is unavailable, account for
+every inventoried file manually and apply the same gate.
 
 ```
 Execution complete — <$PLAN_DIR> — N sub-plans

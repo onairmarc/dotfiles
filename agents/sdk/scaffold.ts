@@ -1,5 +1,6 @@
 import {existsSync, readdirSync, readFileSync, statSync} from "node:fs";
 import {dirname, join, resolve} from "node:path";
+import {runLegacy} from "./legacy.ts";
 
 type Selection = {
     docs: string;
@@ -148,19 +149,5 @@ export function validate(root: string, selection: Selection) {
 }
 
 if (import.meta.main) {
-    const [action, path, json] = Bun.argv.slice(2);
-    const input = JSON.parse(json);
-
-    if (action === "render") {
-        console.log(render(read(path), input.values, input.generated));
-    } else if (action === "check") {
-        const errors = validate(path, input);
-        if (errors.length) {
-            throw Error(errors.join("\n"));
-        }
-
-        console.log("Scaffold checks passed");
-    } else {
-        throw Error("Expected render or check");
-    }
+    runLegacy("scaffold", Bun.argv.slice(2));
 }

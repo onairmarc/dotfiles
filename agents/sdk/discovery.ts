@@ -1,6 +1,7 @@
 import {existsSync, readdirSync, readFileSync, realpathSync, statSync} from "node:fs";
 import {dirname, join, resolve} from "node:path";
 import {inventory} from "./inventory.ts";
+import {runLegacy} from "./legacy.ts";
 
 export function discover(root: string) {
     const skills = inventory(root);
@@ -67,10 +68,5 @@ export function discover(root: string) {
 }
 
 if (import.meta.main) {
-    const root = Bun.argv[2];
-    if (!root) {
-        throw Error("Supply a skills directory");
-    }
-
-    console.log(JSON.stringify(discover(root)));
+    runLegacy("discovery", Bun.argv.slice(2));
 }

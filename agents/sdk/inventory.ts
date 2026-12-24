@@ -1,5 +1,6 @@
 import {existsSync, readdirSync, readFileSync, realpathSync, statSync} from "node:fs";
 import {join, resolve} from "node:path";
+import {runLegacy} from "./legacy.ts";
 
 export function inventory(root: string) {
     const seen = new Set<string>();
@@ -44,5 +45,5 @@ export function inventory(root: string) {
 }
 
 if (import.meta.main) {
-    console.log(JSON.stringify(inventory(Bun.argv[2])));
+    runLegacy("inventory", Bun.argv.slice(2));
 }
