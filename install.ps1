@@ -103,15 +103,16 @@ else
     Write-Host "[+] Dotfiles directory already exists at $DotfilesDirectory." -ForegroundColor Green
 }
 
-# Symlink ~/.zshrc and ~/.bashrc to repo .zshrc
-$Target = Join-Path $DotfilesDirectory ".zshrc"
-foreach ($name in @(".zshrc", ".bashrc", ".bash_profile"))
+# Symlink shell startup files to the repository.
+foreach ($name in @(".zshrc", ".bashrc", ".bash_profile", ".zshenv"))
 {
+    $targetName = if ($name -eq ".zshenv") { ".zshenv" } else { ".zshrc" }
+    $Target = Join-Path $DotfilesDirectory $targetName
     $rc = Join-Path $env:USERPROFILE $name
     $item = Get-Item -LiteralPath $rc -Force -ErrorAction SilentlyContinue
     if ($item -and $item.LinkType -eq "SymbolicLink" -and $item.Target -eq $Target)
     {
-        Write-Host "[+] $rc already symlinked to repo .zshrc." -ForegroundColor Green
+        Write-Host "[+] $rc already symlinked to $Target." -ForegroundColor Green
         continue
     }
     if ($item)

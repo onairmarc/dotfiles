@@ -52,13 +52,15 @@ else
     echo "[+] Dotfiles directory already exists at $DF_ROOT_DIRECTORY."
 fi
 
-# Symlink ~/.zshrc and ~/.bashrc to repo .zshrc
-for rc in "$HOME/.zshrc" "$HOME/.bashrc"; do
+# Symlink shell startup files to the repository.
+for name in .zshrc .bashrc .zshenv; do
+    rc="$HOME/$name"
     target="$DF_ROOT_DIRECTORY/.zshrc"
+    [ "$name" != .zshenv ] || target="$DF_ROOT_DIRECTORY/.zshenv"
     if [ -L "$rc" ]; then
         current="$(readlink "$rc")"
         if [ "$current" = "$target" ]; then
-            echo "[+] $rc already symlinked to repo .zshrc."
+            echo "[+] $rc already symlinked to $target."
             continue
         fi
         rm "$rc"
