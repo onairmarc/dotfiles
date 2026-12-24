@@ -189,7 +189,7 @@ Run the interactive review loop in `~/.agents/skills/planning-commons/review-loo
 - Only judgment calls and scope questions (Step 3) go to `question`; **apply mechanical updates and confirmed reconciliations directly to the plan** without
   asking. When writing answers back, mark fully implemented items as done (with a short note citing the implementing file (s)/commit), rewrite stale references to
   the current code, replace invalidated assumptions with the current factual state, add steps/context for newly relevant code, re-annotate dependencies to real
-  ordering constraints, and express any new implementation work as a code example (see the **Code examples** guideline below).
+  ordering constraints, and include code examples where needed to settle material decisions (see the **Code examples** guideline below).
 
 Re-read and re-run the lenses against the codebase after each round — new drift may surface once obvious issues are fixed — and always write to disk before the
 next `question` call. When no drift remains, proceed to Step 5.
@@ -238,12 +238,12 @@ Then ask:
 - **Prefer precision to brevity.** A longer, accurate step is better than a short, ambiguous one.
 - **Do not over-question.** Mechanical renames and obvious deletions of completed scaffolding do not need to be confirmed. Reserve questions for genuine judgment
   calls.
-- **Code examples over prose for implementation.** Prose describes _what_ a step does and _why_ a decision was made. Whenever a step (new or rewritten) describes
-  _how_ code should be implemented, replace or augment that prose with a code example:
+- **Use code examples for material contracts, non-obvious logic, compatibility boundaries, or otherwise ambiguous decisions.** Precise prose may describe routine
+  implementation details when the outcome, constraints, and acceptance criteria are clear:
     - The example must be representative but not a full feature implementation — include enough structure, method signatures, types, and key logic that the coding
       agent can accurately infer what is needed from the plan and the example together.
-    - **Migrations and model changes:** show only the changed or added portions (new columns, method bodies, relations), not the entire file. Exception: if the step
-      creates a brand-new migration or model, provide the complete file.
+    - **Migrations and model changes:** show the changed or added portions needed to settle the decision. Include the complete file only when its full shape is a
+      requirement.
     - If you are not sure what the code should look like, ask the user rather than guessing.
 
 ---

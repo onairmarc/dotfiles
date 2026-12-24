@@ -113,7 +113,7 @@ test("SDK commands work through an installed skill link from another directory",
 
 const routes: Record<string, Record<number, string>> = {
     "tanstack-optimization": {99: "Step 2", 119: "Coexistence", 131: "Query", 155: "Table", 167: "Router", 179: "Form", 191: "Virtual", 203: "Step 3", 272: "Step 4"},
-    "react-optimization": {75: "Step 1.5", 91: "Step 1.6", 219: "Waterfalls", 229: "Server", 240: "Client", 249: "Inertia", 295: "Step 3", 360: "Step 4"},
+    "react-optimization": {74: "Step 1.5", 90: "Step 1.6", 214: "Waterfalls", 224: "Server", 235: "Client", 244: "Inertia", 290: "Step 3", 355: "Step 4"},
     "cs-optimization": {70: "Step 1.5", 87: "Step 2", 110: "Persistence", 119: "O(N)", 229: "Step 3", 292: "Step 4"},
     "avalonia-optimization": {81: "Step 2", 142: "AXAML", 153: "Step 3", 221: "Step 4"},
     "laravel-optimization": {119: "Database", 133: "Routing", 139: "Architecture", 150: "Disambiguation", 185: "Step 3", 228: "Step 4"},

@@ -13,7 +13,8 @@ Reject, narrow, or demote recommendations that are vague, duplicate another find
 
 Record skips as completed coverage. Deduplicate overlapping findings and assign each accepted recommendation to one authoritative subsystem.
 
-Continue opening bounded review batches until every inventory row is complete.
+Continue opening bounded review batches until every inventory row is complete. Resume any truncated worker result from its remaining findings and coverage; do not
+mark its row complete until those are returned and validated.
 
 ---
 

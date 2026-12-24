@@ -15,11 +15,10 @@ project with **every** token resolved to real content.
 **Full-automation contract.** When the run finishes, the written files contain **no `{{…}}` tokens and no `TODO` markers** — nothing is left for the human to
 fill in later. The skill closes every gap one of three ways, in this order of preference:
 
-1. **Detection** — read it from the repo (manifests, CI, tooling config).
-2. **Agent knowledge** — author it from what is idiomatic for the detected language/stack (e.g. the concrete casing rules for the language, the standard test-file
-   location, the conventional error model), then confirm the generated block with the user before writing.
-3. **Interview** — ask the user via `question` for anything neither detection nor agent knowledge can settle (project name, tagline, production log sink,
-   project-specific rules).
+1. **Detection** — use facts read from the repo (manifests, CI, tooling config), with their source, without a separate confirmation.
+2. **Agent knowledge** — draft routine wording from verified project facts and present it for review in the finished draft.
+3. **Interview** — confirm new or changed policies, uncertain facts, and project decisions via `question` before writing. Preserve the per-file collision
+   decisions, pack approvals, and other explicit approval gates below.
 
 If a section would otherwise be empty, the skill drives a question to fill it — it never emits a placeholder or a TODO.
 
@@ -206,12 +205,12 @@ project-specific policy file authored on the spot, in the same shape as the temp
 The templates carry two kinds of token, both of which MUST be gone from the output:
 
 - **`{{VALUE}}` tokens** — a single discrete value (project name, a command, a library). Resolve by detection first, then by asking.
-- **`{{GEN:…}}` tokens** — a whole block of prose/table content the agent must **author** from the detected stack plus interview answers (for example
-  `{{GEN:concrete casing rules for the language}}`). These are where the language-specific substance is written. Author the block, then confirm it with the user
-  before it is written to disk.
+- **`{{GEN:…}}` tokens** — a whole block of prose/table content authored from verified project facts and interview answers. Cite detected facts and include
+  routine wording in the finished draft for review. Confirm new or changed policies, uncertain facts, and project decisions before writing.
 
-Interview the user with `question` to settle everything detection and agent knowledge cannot. Lead every option with what you detected so the user usually just
-confirms. Batch into a small number of questions (the tool allows up to 4 per call). Resolve at least the following `{{VALUE}}` tokens:
+Interview the user with `question` to settle project decisions and facts that remain uncertain. For detected values in the table, cite the source instead of
+requesting separate confirmation; ask when detection is ambiguous or the value is a project decision. Apply the same rule to template requests to confirm
+detected facts, while preserving their explicit questions for project choices. Batch independent questions. Resolve at least the following `{{VALUE}}` tokens:
 
 | Value token                   | Resolve by                                                                                                                                                                                                                                |
 |-------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -389,6 +388,7 @@ Report, in a short summary (not by dumping file contents):
 - The sub-projects discovered: how many got skeleton `AGENTS.md` + `README.md` and which were deep-dived (or that the repo is single-project and the phase was
   skipped).
 - The list of files written, skipped, or merged.
+- Paths to the finished draft and the sources used for detected facts, so the user can review routine generated wording.
 - How many review-lens rounds ran and that the final pass was clean.
 - Confirmation that the written files are complete — no tokens, no TODO markers, every section carries real project-specific content.
 
@@ -400,7 +400,8 @@ Report, in a short summary (not by dumping file contents):
 - [ ] Every existing destination file was surfaced and its skip/overwrite/merge decision honored — nothing was blind-overwritten.
 - [ ] **No written file contains a `{{` token or the string `TODO`** — every value was detected/asked and every `{{GEN:…}}` block was authored into real content
   (or its section was removed as not applicable). Nothing was left for the human to complete, and no value was fabricated.
-- [ ] Every `{{GEN:…}}` block that the agent authored from stack knowledge (not from an explicit user answer) was confirmed with the user before it was written.
+- [ ] Detected facts have sources; new or changed policies, uncertain facts, and project decisions were confirmed before writing. Routine wording is presented
+  for review in the finished draft.
 - [ ] Every Tier 2 conditional policy was decided explicitly — gated in or out against its stated gate, with the decision confirmed by the user rather than
   assumed.
 - [ ] Any policy pack was confirmed with the user before adoption, its `Supersedes` column was honored (superseded core policies not written, skipped pack

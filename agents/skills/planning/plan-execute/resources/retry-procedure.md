@@ -19,9 +19,10 @@ the raw result and completed work. Keep the sub-plan incomplete while retries re
    checkpoints may run concurrently under Step 3a's swarm rules. Checkpoint success does not complete the sub-plan. Wait for all agents, integrate their work, and
    accept the sub-plan only after every acceptance criterion and required verification has current evidence against the combined state. Preserve intermediate
    changes.
-6. Stop implementation only on user cancellation or a confirmed blocker that prevents further in-scope work. Report the evidence, attempts, and remaining work;
-   preserve the plan directory and changes. Uncertainty, task size, an agent's voluntary stop, or the lack of a new approach is not a confirmed blocker. If the
-   blocker needs a user decision, broader scope, destructive action, or new permission, ask for that specific decision, not permission to retry.
+6. When repeated attempts yield no new evidence or state change, choose a different bounded approach or stop retrying that sub-plan and report it incomplete,
+   including the attempts, evidence, and remaining work. Preserve the plan directory and changes. Continue independent work within the current sub-plan where
+   possible; keep sub-plans sequential and dependents blocked. If a confirmed blocker needs a user decision, broader scope, destructive action, or new permission,
+   ask for that specific decision, not permission to retry. Never treat incomplete verification as passing.
 
 For audit retries, carry forward a concrete coverage ledger: reviewed paths or subsystem boundaries, evidence-backed skips, accepted findings, and exact
 remaining work. Record each completed batch before context can be lost. A no-finding review is valid when the audit's coverage and lens criteria are met; do not

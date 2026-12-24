@@ -20,10 +20,12 @@ change relevance gate. Record the specific causal link for every accepted findin
    interfaces, dependencies, error boundaries, callers, framework registrations, and tests. Read outside the boundary when needed for proof, not for unrelated
    findings.
 2. Review bounded, non-overlapping subsystems. Use fresh read-only workers where available. Trace failure modes only where the code proves they exist, including
-   throws, rejections, error results, cancellation, cleanup, callbacks, and partial success. Each worker returns at most two findings or an explicit skip.
+   throws, rejections, error results, cancellation, cleanup, callbacks, and partial success. Each worker returns every material finding, ranked and concise, or an
+   explicit skip. If a result cannot fit, report remaining findings and coverage as incomplete for continuation.
 3. Independently retrace each candidate as results arrive where supported. Finish all reviews before ranking. Reject speculative, duplicate, intentional,
-   irrelevant, or incomplete chains. Record accepted findings and evidence-backed
-   skips. Apply each lens in `audit-commons/workflow-lenses.md` once per scoped subsystem to eligible failure paths, not general improvements.
+   irrelevant, or incomplete chains. Resume incomplete worker results until all remaining findings and coverage are returned and validated. Record accepted
+   findings and evidence-backed skips. Apply each lens in `audit-commons/workflow-lenses.md` once per scoped subsystem to eligible failure paths, not general
+   improvements.
 4. Check coverage, registrations, duplicate chains, proof, report completeness, and ranking. Review every proved omission within the established scope; do not
    expand scope because inspection revealed another subsystem.
 5. Build the report in `~/.agents/skills/fragility-commons/report-format.md` and return it to the caller. Include each finding's proof, causal relevance, smallest

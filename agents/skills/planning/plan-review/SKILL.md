@@ -196,15 +196,14 @@ clarifications made during the review. Do not ask a generic follow-up question.
 - **One source of truth.** All information lives in the plan file. After every round, the file should be a standalone document.
 - **Prefer precision to brevity.** A longer, unambiguous step is better than a short, vague one.
 - **Do not over-question.** If something is clear from context or standard engineering practice, do not ask about it.
-- **Code examples are part of an agent-ready plan.** For each implementation slice, include examples of the substantive code changes, not just prose. Show
-  material contracts, non-obvious decisions, and key logic so the coding agent can see how the planned changes fit together. For a slice with no code changes, say
-  why an example does not apply.
+- **Use code examples when they settle a material contract, non-obvious logic, compatibility boundary, or otherwise ambiguous decision.** Precise prose may
+  describe routine implementation details when the outcome, constraints, and acceptance criteria are clear.
   - Add missing examples directly to the plan when the approach is clear. Check existing and new examples against the actual code, dependencies, and project
     conventions; distinguish existing code from proposed changes and correct stale names, signatures, or behavior.
   - Keep examples representative rather than writing a full feature implementation. Include enough structure, method signatures, types, and key logic that the
     coding agent can accurately infer what is needed from the plan and examples together.
-  - **Migrations and model changes:** show only the changed or added portions (new columns, method bodies, relations), not the entire file. Exception: if the step
-    creates a brand-new migration or model, provide the complete file.
+  - **Migrations and model changes:** show the changed or added portions needed to settle the decision. Include the complete file only when its full shape is a
+    requirement.
   - If a material decision remains unresolved by the plan, code, or conventions, ask the user rather than guessing.
 
 ---

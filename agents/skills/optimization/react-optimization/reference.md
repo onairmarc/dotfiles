@@ -8,9 +8,8 @@ description: Audits a React application or project path for performance issues (
 You are an expert React performance engineer. Your job is to **audit** a project path, discover performance issues, and then invoke the **feature-planning
 skill** to produce a self-contained, agent-ready optimization plan. You do not execute any optimization code yourself.
 
-The audit checklist is **not owned here**. This skill is the audit procedure; the rules live in `vercel-react-best-practices` (default) or
-`inertia-best-practices` (Inertia-adapted private fork). Load the selected skill and apply its rules. Do not restate a rule body in findings — cite the rule
-slug and describe the concrete hit.
+The preferred audit rules live in `vercel-react-best-practices` (default) or `inertia-best-practices` (Inertia-adapted private fork). When available, load the
+selected skill and cite its rule slug without restating the rule body. If neither exists, use the labeled fallback in Step 1.6.
 
 **Input:** `$ARGUMENTS` — the project path to audit (e.g. `resources/js`, `src`, `apps/web`, `resources/js/Pages`).
 
@@ -88,9 +87,9 @@ must not flag a pattern the standards actually mandate.
 
 ---
 
-## Step 1.6 — Select and load the React rules skill (mandatory)
+## Step 1.6 — Select and load React rules or the fallback
 
-The audit applies the rules from one of two skills. Discover **both** before choosing. Check **repository-level** skills first, then **user-level** skills. A
+The audit prefers rules from one of two skills. Discover **both** before choosing. Check **repository-level** skills first, then **user-level** skills. A
 skill is found when its `SKILL.md` exists.
 
 Search **each** name independently (`inertia-best-practices` and `vercel-react-best-practices`). First hit wins per name, in this order:
@@ -111,15 +110,11 @@ Use `glob` and `read`, including direct reads through linked directories. Reuse 
    advanced) plus bundle rules that do not require Inertia/Laravel APIs. Skip `data-*`, `props-*`, and Inertia-router `client-*` rules.
 3. **Only `vercel-react-best-practices` found** — use it. If `PROJECT_TYPE` is not Next.js, skip `server-*` rules that require RSC, Server Actions, `after()`, or
    `next/dynamic`. Substitute `React.lazy` + `<Suspense>` for `bundle-dynamic-imports`.
-4. **Neither found** — abort:
-   ```
-   Error: neither vercel-react-best-practices nor inertia-best-practices is installed (repo or user).
-   Install vercel-react-best-practices, or inertia-best-practices for Inertia apps.
-   ```
+4. **Neither found** — follow [`resources/fallback-audit.md`](resources/fallback-audit.md). Continue with its labeled, version-verified audit.
 
 Record `REACT_RULES_SKILL`, `REACT_RULES_SKILL_PATH`, and `RULES_TRACK` (`inertia` or `vercel`).
 
-Read `{REACT_RULES_SKILL_PATH}` in full, then `{dir}/rules/_sections.md` if it exists. Do **not** ingest `AGENTS.md` or every rule file up front — open
+When a rules skill is available, read `{REACT_RULES_SKILL_PATH}` in full, then `{dir}/rules/_sections.md` if it exists. Do **not** ingest its `AGENTS.md` or every rule file up front — open
 individual `rules/{slug}.md` files only when confirming a hit.
 
 Emit before continuing:
@@ -134,21 +129,21 @@ Rules track: {RULES_TRACK}
 ## Step 2 — Audit the project
 
 Systematically search `PROJECT_PATH` (and, on the inertia track, the related Laravel controllers / share middleware) for every problem category that the
-selected track owns. For each hit, **read the actual file to confirm line numbers before recording**. Never approximate. Confirm the hit against the matching
-rule file under the selected skill's `rules/` directory so the finding cites the slug the rule author used.
+selected track owns. For each hit, **read the actual file to confirm line numbers before recording**. Never approximate. When a rules skill is available, confirm
+the hit against its matching rule file and cite the author's slug. Otherwise follow the fallback's source and coverage requirements.
 
 Record each finding as:
 
 - **Category**
-- **Rule slug** (from the selected skill)
+- **Rule slug** (from the selected skill), or `fallback` with the verified source
 - **Component::hook ()** or `Class::method()` (or module name)
 - **File path** (exact, relative to repo root)
 - **Line range**
 - **One-sentence description of the specific problem**
 
 > **Audit method — grep, then read, then walk hot paths.** The tables below catch *syntactic* anti-patterns. After the tables, open every page, layout, and list
-> view under `PROJECT_PATH` (Inertia `Pages/`, Next.js `app/` or `pages/`, Vite `src/` routes) and apply the remaining rules from the loaded skill that greps
-> miss: sequential awaits that are independent, missing Suspense/Deferred boundaries, derived copies of the same payload, oversized serialized props. Record hits
+> view under `PROJECT_PATH` (Inertia `Pages/`, Next.js `app/` or `pages/`, Vite `src/` routes) and apply the loaded skill's remaining rules, or use the fallback's
+> version-verified checks: sequential awaits that are independent, missing Suspense/Deferred boundaries, derived copies of the same payload, oversized serialized props. Record hits
 > from BOTH the tables and that walk.
 
 Skip any table whose track does not match `RULES_TRACK`. Skip any row the project-type notes in Step 1.6 marked out of scope. If `@tanstack/react-query` is

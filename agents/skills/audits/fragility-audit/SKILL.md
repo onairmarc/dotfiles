@@ -28,13 +28,15 @@ on individual completions when supported. Wait for all reviews before final synt
 Require each worker to trace synchronous throws, rejected async work, typed error results, validation failures, cancellation, transaction and cleanup failures,
 event and callback failures, and partial-success paths only when the code proves they exist. Require the proof contract for every candidate.
 
-Workers return at most two findings or `skip`. Each finding includes its proof chain, current handling, concrete outcome, simplification assessment, smallest
-remediation scope, focused tests, severity, confidence, and dependencies.
+Workers return every material finding, ranked and concise, or `skip`. Each finding includes its proof chain, current handling, concrete outcome, simplification
+assessment, smallest remediation scope, focused tests, severity, confidence, and dependencies. If a result cannot fit, report remaining findings and coverage as
+incomplete for continuation.
 
 ## 3. Validate and synthesize
 
 Independently retrace every finding. Reject, narrow, or merge findings that are speculative, duplicate another chain, misunderstand intentional behavior, or
-lack a concrete outcome. Record explicit skips and rejected candidates as completed coverage.
+lack a concrete outcome. Resume incomplete worker results until all remaining findings and coverage are returned and validated. Record explicit skips and
+rejected candidates as completed coverage.
 
 Read `audit-commons/workflow-lenses.md`. Apply each required lens once for every scoped subsystem and record its result as an accepted finding or explicit skip.
 A simpler design that removes a proved failure path takes precedence over adding recovery complexity without materially expanding the requested audit scope.

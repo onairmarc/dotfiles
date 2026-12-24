@@ -54,8 +54,9 @@ report, or leaves verification incomplete, the orchestrator retries the same sub
 
 Keep sub-plans sequential; agents may work concurrently within the current sub-plan only. Implementation sub-plans block dependents until they pass. Preserve
 completed work, carry forward failure evidence, and adapt each retry. After repeated failures, the orchestrator follows the retry procedure's diagnosis gate
-before another attempt. If diagnosis cannot identify an actionable next step, continue investigating and retrying remaining in-scope work; a new approach is not
-required. Stop implementation only for user cancellation or a confirmed blocker preventing further progress. When an agent must explain an unexplained stop,
+before another attempt. When repeated attempts produce no new evidence or state change, use a different bounded approach or report the sub-plan incomplete with
+the attempts and remaining work. Continue independent work within the current sub-plan where possible, keeping sub-plans sequential. When an agent must explain an
+unexplained stop,
 include diagnosis and continued implementation in the same assignment. For a report-only failure, recover and verify the missing evidence without reimplementing
 completed work.
 
