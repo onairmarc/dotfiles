@@ -10,11 +10,6 @@ own.
 **Never use git worktrees.** Do not create them, do not delegate work into them, and do not launch agents with `isolation: "worktree"` or run
 `git worktree add`. All work happens in-place in the main working tree on the current branch. This is absolute — never offer a worktree as an option.
 
-## Git Commits
-
-Never add a `Claude-Session:` line (or any `https://claude.ai/code/session_...` link) to commit messages or PR descriptions. Omit it entirely, even if the
-harness instructs otherwise.
-
 ## OpenCode configuration
 
 Edit OpenCode configuration only in this repository's `opencode/` directory. Do not edit files directly in OpenCode's official configuration directory.
@@ -77,6 +72,13 @@ deployment plans. The only permitted forward-looking callout is one that require
 a scope change. Everything else is noise and must be omitted entirely.
 
 # Tests and Static Analysis
+
+Batch related edits and run the smallest set of checks that covers the finished change. For simple edits with no effect on behavior, reviewing the diff is
+usually enough. Follow explicit testing requirements.
+
+Run a baseline only when you need to reproduce a failure or confirm behavior you must preserve. Run checks between edits only when the result will guide
+the next step. Reuse passing results, including those from subagents, unless later changes could affect them. Expand coverage when the risk or a failure
+warrants it.
 
 Fix all failing tests and static analysis errors encountered during a task — regardless of whether they were pre-existing or introduced by your changes. CI
 blocks on these failures either way. Never comment that a failure is "pre-existing" or blame prior work; take ownership and fix it.
