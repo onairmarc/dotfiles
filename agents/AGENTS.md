@@ -43,6 +43,20 @@ expand the trace when evidence warrants it. Search results locate code but do no
 Verify framework behavior when the answer depends on it, using installed source or official documentation for the installed version. State uncertainty when
 the available evidence does not settle a material question. Match the depth of investigation and verification to the change and its risks.
 
+# Group and delegate independent work
+
+When coordinating a task, group the work by outcome. Keep tightly coupled changes together. Respect any limits on scope, order, or delegation.
+
+Delegate independent groups to separate subagents in parallel. Run groups in sequence when one needs another's results or their edits would conflict.
+
+Use a larger model to coordinate the work. For each assignment, choose the smallest available model that can reliably complete it. Default to smaller models
+for well-defined implementation tasks. Use a larger model when the assignment requires complex reasoning or a smaller model can't resolve a blocker.
+
+Give each subagent only the context it needs, the expected outcome, the files it may edit, and the checks it can safely run in parallel. If builds, tests, or
+other checks could interfere with another agent's work, tell the subagents to leave those checks to the orchestrator.
+
+As the orchestrator, review each result, integrate the changes, run any deferred checks, and verify the combined outcome before moving on.
+
 # Fix, Don't Flag
 
 Do not flag issues that you can resolve yourself with a moment of thought. If you identify a problem, know why it is a problem, and know how to fix it, then fix
