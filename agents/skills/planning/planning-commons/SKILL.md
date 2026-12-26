@@ -63,6 +63,13 @@ Read the `delivery-constraints` skill before creating, reviewing, resyncing, spl
 `plan-review`, `plan-resync`, `plan-split`, and `plan-execute`, not vision-only or PM discovery/review work. Preserve the constraints in emitted artifacts and
 execution instructions as required by the plan format and calling workflow.
 
+### Platform verification availability
+
+Plan and run applicable tests in available environments. For an unavailable operating system or session type, follow the project's documentation-review
+requirements and record the missing runtime evidence. Do not turn environment availability alone into a local implementation or sub-plan dependency gate
+unless the user explicitly requests that gate. Do not describe documentation review as a runtime pass, disregard an actual test failure, or remove a runtime
+safeguard that rejects an unsupported or unsafe deployment.
+
 ### Configured Qlty code smells
 
 Read [qlty-smells.md](qlty-smells.md) before the readiness check for planning, reviewing, resyncing, splitting, or executing code changes. Applies to the five
