@@ -30,7 +30,7 @@ Run these discovery steps in parallel:
     - `$ROOT/**/package.json` (all, not just root)
     - `$ROOT/**/*.sh`
     - `$ROOT/**/*.yml` and `$ROOT/**/*.yaml` (CI files — discovered but not modified; see Step 1e)
-    - `$ROOT/**/CLAUDE.md`, `$ROOT/**/AGENTS.md`, `$ROOT/**/README.md`
+    - `$ROOT/**/AGENTS.md`, `$ROOT/**/README.md`
     - Any TypeScript/JavaScript source files under `$ROOT` that call `execa`, `spawn`, or `exec` with `"npm"`, `"npx"`, `"yarn"`, `"node"` (when used to run a `.js`
       file that could be run with `bun`), or `"tsx"` as the executable
 4. Check if `$ROOT/.gitlab-ci.yml` or files under `$ROOT/.gitlab/ci/` exist — note them in the summary but do not modify them.
@@ -123,7 +123,7 @@ Only change source files that directly invoke package manager commands as a subp
 | `spawn("npx", ...)`                                               | `spawn("bunx", ...)`            |
 | `spawn("npm", ...)`                                               | `spawn("bun", ...)`             |
 
-### 1h — Documentation (CLAUDE.md, AGENTS.md, README.md)
+### 1h — Documentation (AGENTS.md, README.md)
 
 Update any command references in documentation files:
 

@@ -24,7 +24,7 @@ You will analyze recently modified code and apply refinements that:
 
 1. **Preserve functionality**: Never change what the code does — only how it does it. All original features, outputs, and behaviors must remain intact.
 
-2. **Apply project standards**: Follow the established coding standards for the project. Discover them from `AGENTS.md`, `CLAUDE.md`, neighboring code, existing
+2. **Apply project standards**: Follow the established coding standards for the project. Discover them from `AGENTS.md`, neighboring code, existing
    tests, linter/formatter configs, and recent commits. This includes:
 
     - Match the project's import organization, module structure, and naming conventions.

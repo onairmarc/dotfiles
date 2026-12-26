@@ -157,7 +157,6 @@ Before auditing, orient yourself:
 
 9. **Read project conventions** — if any of the following exist, read them:
     - `AGENTS.md`
-    - `CLAUDE.md`
     - `docs/policies.md`
 
 ---
@@ -467,7 +466,7 @@ For each implementation step:
 
 ## Documentation updates
 
-- `CLAUDE.md` / `AGENTS.md`: update Livewire version reference from 3 → 4.
+- `AGENTS.md`: update Livewire version reference from 3 → 4.
 - Remove any Volt-related setup instructions if Volt is removed.
 - Update any developer onboarding docs that reference `/livewire/` asset URLs.
 ```

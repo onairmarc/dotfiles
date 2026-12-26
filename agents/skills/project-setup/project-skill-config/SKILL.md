@@ -1,6 +1,6 @@
 ---
 name: project-skill-config
-description: Detects user-level skills that do not apply to the current repository and disables them in the repo's .claude/settings.json via skillOverrides. Discovers skills dynamically at invocation, analyzes the repo's tech stack, reasons about relevance, and asks for confirmation before writing.
+description: Identify skills that don't apply to the repository's tech stack. Ask for confirmation before applying supported project overrides.
 ---
 
 # Project Skill Config
@@ -14,7 +14,8 @@ Disable user-level skills that don't apply to this repository.
 Set these variables for use throughout the skill:
 
 - `$REPO_ROOT` — current working directory (the repository root)
-- `$REPO_SETTINGS` — `$REPO_ROOT/.claude/settings.json`
+- `$REPO_SETTINGS` — the repository settings file, if the installed tool documents support for `skillOverrides` with `"on"` and `"off"` values.
+  If you can't verify the path and JSON format, skip Steps 4 and 4b, report recommendations in Step 5, and stop.
 - `$USER_SKILLS_DIR` — the installed user skill root (`~/.agents/skills/` by default, or the configured location)
 
 ---
@@ -68,10 +69,9 @@ Check for these files at `$REPO_ROOT`:
 
 Check for `Dockerfile`, `.gitlab-ci.yml`, `.github/workflows/*.yml`. Note build tool names if present.
 
-### 2d — Read AGENTS.md and CLAUDE.md if present
+### 2d — Read AGENTS.md if present
 
-Read `$REPO_ROOT/AGENTS.md`, `$REPO_ROOT/CLAUDE.md` or `$REPO_ROOT/.claude/CLAUDE.md` if either exists. Extract any tech stack statements (e.g., "This is a
-Laravel 11 application", "Built with .NET 8 and Avalonia").
+Read `$REPO_ROOT/AGENTS.md` if it exists. Extract any tech stack statements (e.g., "This is a Laravel 11 application", "Built with .NET 8 and Avalonia").
 
 Summarize what you found as `$STACK` — a brief description like "PHP / Laravel 11 / Livewire" or ".NET 8 / C# / Avalonia" or "TypeScript / Next.js / Bun".
 
@@ -159,7 +159,7 @@ Output a report in this format:
 
 | Skill | Current state                  |
 |-------|--------------------------------|
-| ...   | already "off" in settings.json |
+| ...   | already "off" in settings      |
 
 ### Skills kept enabled
 
@@ -217,7 +217,7 @@ Wait for both answers before proceeding.
 
 ---
 
-## Step 7 — Write settings.json
+## Step 7 — Write repository settings
 
 If the user chose **No, skip** for both questions: stop. Output "No changes made."
 
@@ -227,7 +227,7 @@ If the user approved either or both:
 
 If `$REPO_SETTINGS` exists: read it and parse the JSON. Preserve all existing keys.
 
-If it does not exist: start with `{}`. Ensure the `.claude/` directory exists — if not, note that it will be created.
+If it does not exist, start with `{}`.
 
 ### 7b — Merge skillOverrides
 
@@ -264,7 +264,7 @@ Reevaluation changes (N): <skill: off→on>, <skill: on→off>, <skill: removed 
 
 - Never disable skills that are general-purpose or whose applicability is uncertain.
 - Never disable skills explicitly set to `"on"` in existing settings.
-- Never modify user-level skill files or global `~/.claude/settings.json`.
+- Never modify user-level skill files or global settings.
 - One repo, one invocation — this skill operates only on `$REPO_ROOT`.
 - If the detected stack is ambiguous (e.g., a mono-repo with multiple languages), err on the side of keeping skills enabled. Disable only where the evidence is
   clear.

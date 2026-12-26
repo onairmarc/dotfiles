@@ -89,10 +89,6 @@ The actionable rules belong in the owning skills, chiefly `ui-no-slop`, rather t
 
 ### Model-provider guidance
 
-- [Improving Frontend Design Through Skills](https://claude.com/resources/articles/improving-frontend-design-through-skills): on-demand design context and
-  examples of how instructions steer visual choices.
-- [Anthropic frontend design skill source](https://github.com/anthropics/claude-code/blob/main/plugins/frontend-design/skills/frontend-design/SKILL.md): the
-  requested upstream reference could not be fetched during this review; no claims about its current content are adopted.
 - [Harness Design for Long-Running Application Development](https://www.anthropic.com/research/harness-design-long-running-apps): separate design quality,
   originality, craft, and functionality; inspect and interact with rendered work. Its multi-agent experiment reports added cost and doesn't require delegation
   here.

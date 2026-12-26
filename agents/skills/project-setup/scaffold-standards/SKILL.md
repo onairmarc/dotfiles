@@ -77,9 +77,7 @@ The templates live at `<skill_dir>/resources/`, mirroring the destination layout
    and ask the user, per artifact, whether to **skip** (leave the existing file untouched), **overwrite**, or **merge** (open the existing file, read it, and fold
    the template's missing sections in without discarding the user's content). Never blind-overwrite an existing doc.
 5. **Read the existing docs layout** if the project already has a `docs/` tree — reuse its conventions (sidebar frontmatter style, existing standards filenames)
-   rather than fighting them. Treat an existing `CLAUDE.md` as an alias of `AGENTS.md`: if the repo has `CLAUDE.md` but no `AGENTS.md`, read it as the
-   already-answered agent-guidance input and confirm with the user whether to keep writing `CLAUDE.md` or migrate to `AGENTS.md` (default: migrate, leaving a
-   one-line `CLAUDE.md` pointer).
+   rather than fighting them.
 6. **Discover sub-projects.** Detect the module/package/project units this repo ships so each can get its own `AGENTS.md` + `README.md`. Discovery is stack-shaped:
 
    | Stack signal                         | Sub-project unit                                                          |

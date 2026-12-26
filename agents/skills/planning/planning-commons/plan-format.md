@@ -113,7 +113,7 @@ required final repository-wide `qlty smells --all` scan. Otherwise, state that Q
 
 List every doc that must be updated:
 
-- CLAUDE.md / AGENTS.md (if architecture, project structure, or policies change)
+- AGENTS.md (if architecture, project structure, or policies change)
 - Developer docs (if implementation details change)
 - User-facing docs (if user-facing behavior changes)
 - Package or module READMEs (for new or significantly changed components)
