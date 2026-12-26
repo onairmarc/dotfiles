@@ -1,3 +1,9 @@
+# .zshenv handles non-interactive shells.
+case $- in
+  *i*) ;;
+  *) return 0 ;;
+esac
+
 # DF_ROOT_DIRECTORY: env-var-with-fallback (matches install.sh / install.ps1)
 : "${DF_ROOT_DIRECTORY:=$HOME/Documents/GitHub/dotfiles}"
 export DF_ROOT_DIRECTORY
@@ -45,6 +51,6 @@ export PATH=~/.opencode/bin:$PATH
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 
-if [ is_mac == "true" ]; then
+if is_mac && [ -f "$HOME/.config/laravel-cli/env.sh" ]; then
     . "$HOME/.config/laravel-cli/env.sh"
 fi
