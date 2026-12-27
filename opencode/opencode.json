@@ -73,7 +73,9 @@
                 "shorthands": {
                     "dni": "do not implement",
                     "dnr": "do not write a research document, report your findings in the session directly.",
-                    "optimize_skills": "look at all of the @agents/skills/ I have created. Without changing their outcomes, identify what opportinities we have to make everything run faster. do not implement and do not write a research document, report your findings in the session directly."
+                    "optimize_skills": "look at all of the @agents/skills/ I have created. Without changing their outcomes, identify what opportinities we have to make everything run faster. do not implement and do not write a research document, report your findings in the session directly.",
+                    "elegant": "given everything you have learned about this system and codebase, make the code more elegant and beautiful to the standards of Taylor Otwell.",
+                    "elegant_breaking": "given everything you have learned about this system and codebase, make the code more elegant and beautiful to the standards of Taylor Otwell. Breaking/changng the APIs is okay so long as the outcome remains the same."
                 }
             }
         }
