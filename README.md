@@ -198,8 +198,8 @@ macOS only — exits with an error elsewhere.
 
 ## JetBrains
 
-Keymaps and code inspection profiles are stored in `JetBrains/`. The `copy_jetbrains_keymaps.ts` tool
-copies them to the correct JetBrains IDE config directories.
+`JetBrains/` stores keymaps, inspection profiles, color schemes, and layouts. `tools/copy_jetbrains_keymaps.ts` copies keymaps only.
+Install [MB IDE Tools](JetBrains/plugin/README.md) once per IDE to make Markdown inspection scopes available in new and existing projects.
 
 ## Raycast backgrounds
 

@@ -1,0 +1,12 @@
+<idea-plugin>
+    <id>com.marcbeinder.idetools</id>
+    <name>MB IDE Tools</name>
+    <version>1.0.0</version>
+    <vendor>Marc Beinder</vendor>
+    <description>Supplies Markdown file scopes for inspection profiles in new and existing projects.</description>
+    <idea-version since-build="263"/>
+    <depends>com.intellij.modules.platform</depends>
+    <extensions defaultExtensionNs="com.intellij">
+        <customScopesProvider implementation="com.marcbeinder.idetools.MarkdownScopes"/>
+    </extensions>
+</idea-plugin>
